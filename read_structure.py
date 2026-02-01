@@ -36,6 +36,7 @@ class DirectoryScanner:
             'ext_counts': {}
         }
         self.output_lines = []  # 用于收集输出内容
+        self.found_files = []   # 用于存储搜索到的文件
         
     def scan_directory_structure(self, include_content=False, content_extensions=None, choice_number=1):
         """
@@ -90,13 +91,13 @@ class DirectoryScanner:
             
             if success:
                 # 只在终端显示简要信息
-                print(f"? 扫描完成！结果已保存到: {output_file}")
+                print(f"扫描完成！结果已保存到: {output_file}")
                 print(f"  目录数量: {self.stats['total_dirs']}")
                 print(f"  文件数量: {self.stats['total_files']}")
                 print(f"  总大小: {self._format_size(self.stats['total_size'])}")
                 return True, output_file
             else:
-                print(f"? 保存文件失败")
+                print(f"保存文件失败")
                 return False, None
             
         except Exception as e:
@@ -104,6 +105,197 @@ class DirectoryScanner:
             import traceback
             traceback.print_exc()  # 打印详细错误信息
             return False, None
+    
+    def search_and_select_files(self, search_name, include_content=True):
+        """
+        搜索指定文件名并让用户选择要读取的文件
+        
+        Args:
+            search_name: 要搜索的文件名（不带后缀）
+            include_content: 是否读取选中文件的内容
+            
+        Returns:
+            (是否成功, 输出文件名)
+        """
+        self.output_lines = []  # 清空输出
+        self.found_files = []   # 清空搜索结果
+        
+        print(f"\n正在搜索文件: '{search_name}'")
+        print(f"搜索目录: {self.source_dir}")
+        print("-" * 60)
+        
+        # 搜索文件
+        search_count = self._search_files_recursive(self.source_dir, search_name)
+        
+        if search_count == 0:
+            print(f"\n未找到文件名为 '{search_name}' 的文件")
+            return False, None
+        
+        print(f"\n找到 {search_count} 个匹配的文件:")
+        for i, file_info in enumerate(self.found_files, 1):
+            print(f"  [{i:2d}] {file_info['path']}")
+        
+        # 让用户选择要读取的文件
+        print(f"\n请选择要读取的文件:")
+        print("  输入 'all' 或留空: 读取所有文件")
+        print("  输入单个数字: 读取指定文件")
+        print("  输入多个数字(逗号分隔): 读取多个文件，如 '1,3,5'")
+        print("  输入范围: 如 '1-5'")
+        print("  输入 'none': 不读取任何文件内容")
+        
+        selection = input("\n请选择: ").strip()
+        
+        selected_files = []
+        
+        if selection.lower() in ['all', '']:
+            # 选择所有文件
+            selected_files = self.found_files
+            print(f"将读取所有 {len(selected_files)} 个文件")
+        elif selection.lower() == 'none':
+            # 不读取任何文件
+            selected_files = []
+            include_content = False
+            print("不读取任何文件内容")
+        else:
+            # 解析选择
+            selected_indices = self._parse_selection(selection, len(self.found_files))
+            if selected_indices:
+                selected_files = [self.found_files[i-1] for i in selected_indices]
+                print(f"选择了 {len(selected_files)} 个文件:")
+                for idx in selected_indices:
+                    file_info = self.found_files[idx-1]
+                    print(f"  [{idx:2d}] {file_info['path']}")
+            else:
+                print("选择无效，将读取所有文件")
+                selected_files = self.found_files
+        
+        # 生成输出
+        self.output_lines.append(f"文件搜索报告")
+        self.output_lines.append(f"生成时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        self.output_lines.append(f"搜索文件名: {search_name}")
+        self.output_lines.append(f"搜索目录: {self.source_dir}")
+        self.output_lines.append(f"找到文件数量: {len(self.found_files)}")
+        self.output_lines.append(f"读取文件数量: {len(selected_files)}")
+        self.output_lines.append(f"{'=' * 60}")
+        
+        # 写入所有找到的文件
+        self.output_lines.append(f"\n所有找到的文件 ({len(self.found_files)} 个):")
+        for i, file_info in enumerate(self.found_files, 1):
+            self.output_lines.append(f"[{i:3d}] {file_info['path']} ({self._format_size(file_info['size'])})")
+        
+        # 读取选中的文件内容
+        if selected_files and include_content:
+            self.output_lines.append(f"\n{'=' * 60}")
+            self.output_lines.append(f"选中的文件内容 ({len(selected_files)} 个):")
+            self.output_lines.append(f"{'=' * 60}")
+            
+            for i, file_info in enumerate(selected_files, 1):
+                self.output_lines.append(f"\n文件 [{i}/{len(selected_files)}]: {file_info['path']}")
+                self.output_lines.append(f"{'-' * 80}")
+                
+                # 读取文件内容 - 使用改进的编码检测
+                content = self._read_file_content_with_encoding(Path(file_info['path']))
+                if content:
+                    lines = content.split('\n')
+                    for j, line in enumerate(lines[:100]):  # 最多显示100行
+                        self.output_lines.append(f"{j+1:4d}: {line}")
+                    if len(lines) > 100:
+                        self.output_lines.append(f"... (只显示前100行，共{len(lines)}行)")
+                else:
+                    self.output_lines.append("[无法读取文件内容]")
+                
+                self.output_lines.append(f"{'-' * 80}")
+        
+        # 生成输出文件名
+        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        source_dir_str = str(self.source_dir)
+        base_name = os.path.basename(source_dir_str.rstrip('/\\'))
+        if not base_name or base_name == '.':
+            base_name = 'current_directory'
+        
+        output_file = f"{base_name}_search_{search_name}_{timestamp}.txt"
+        
+        # 保存到文件
+        try:
+            with open(output_file, 'w', encoding='utf-8') as f:
+                for line in self.output_lines:
+                    f.write(line + "\n")
+            
+            print(f"\n搜索完成！结果已保存到: {output_file}")
+            print(f"  找到文件: {len(self.found_files)} 个")
+            print(f"  读取文件: {len(selected_files)} 个")
+            
+            return True, output_file
+            
+        except Exception as e:
+            print(f"保存文件失败: {e}")
+            return False, None
+    
+    def _search_files_recursive(self, current_dir, search_name):
+        """递归搜索指定文件名的文件"""
+        count = 0
+        try:
+            for item in os.listdir(str(current_dir)):
+                item_path = current_dir / item
+                
+                try:
+                    if os.path.isdir(str(item_path)):
+                        # 递归搜索子目录
+                        count += self._search_files_recursive(item_path, search_name)
+                    else:
+                        # 检查文件名是否匹配（不带扩展名）
+                        file_name_without_ext = os.path.splitext(item)[0]
+                        if file_name_without_ext.lower() == search_name.lower():
+                            # 找到匹配的文件
+                            file_info = self._create_file_info(item_path)
+                            self.found_files.append(file_info)
+                            count += 1
+                except PermissionError:
+                    continue  # 跳过权限不足的文件/目录
+                except Exception:
+                    continue  # 跳过其他错误
+                    
+        except PermissionError:
+            pass  # 跳过权限不足的目录
+        except Exception:
+            pass  # 跳过其他错误
+            
+        return count
+    
+    def _parse_selection(self, selection, max_index):
+        """解析用户的选择输入"""
+        selected_indices = set()
+        
+        # 移除所有空格
+        selection = selection.replace(' ', '')
+        
+        # 处理逗号分隔的列表
+        parts = selection.split(',')
+        
+        for part in parts:
+            if not part:
+                continue
+                
+            if '-' in part:
+                # 处理范围，如 "1-5"
+                try:
+                    start_str, end_str = part.split('-', 1)
+                    start = int(start_str)
+                    end = int(end_str)
+                    if 1 <= start <= end <= max_index:
+                        selected_indices.update(range(start, end + 1))
+                except (ValueError, IndexError):
+                    pass
+            else:
+                # 处理单个数字
+                try:
+                    idx = int(part)
+                    if 1 <= idx <= max_index:
+                        selected_indices.add(idx)
+                except ValueError:
+                    pass
+        
+        return sorted(selected_indices)
     
     def _scan_recursive(self, current_dir, parent_node, include_content, content_extensions):
         """递归扫描目录"""
@@ -140,7 +332,7 @@ class DirectoryScanner:
                         if include_content:
                             # 检查是否需要读取此文件的内容
                             if content_extensions is None or file_info['extension'] in content_extensions:
-                                content = self._read_file_content(item_path)
+                                content = self._read_file_content_with_encoding(item_path)
                                 if content is not None:
                                     file_info['content_preview'] = content[:1000] + "..." if len(content) > 1000 else content
                                     file_info['content_length'] = len(content)
@@ -226,29 +418,53 @@ class DirectoryScanner:
                 'error': '无法获取文件信息'
             }
     
-    def _read_file_content(self, file_path):
-        """读取文件内容"""
+    def _read_file_content_with_encoding(self, file_path):
+        """
+        读取文件内容，自动检测编码
+        使用改进的编码检测方法，避免中文乱码
+        """
         try:
             # 检查文件大小，避免读取过大文件
-            file_size = os.path.getsize(str(file_path))  # 转换为字符串
+            file_size = os.path.getsize(str(file_path))
             if file_size > 5 * 1024 * 1024:  # 5MB限制
                 return f"[文件过大({self._format_size(file_size)})，跳过内容读取]"
             
-            # 尝试多种编码
-            for encoding in ['utf-8', 'gbk', 'latin-1', 'iso-8859-1']:
+            # 优先尝试UTF-8和GBK编码
+            encodings_to_try = ['utf-8', 'gbk', 'gb2312', 'gb18030', 'big5', 'latin-1']
+            
+            # 首先读取二进制内容
+            with open(str(file_path), 'rb') as f:
+                raw_content = f.read()
+            
+            # 尝试各种编码
+            for encoding in encodings_to_try:
                 try:
-                    with open(str(file_path), 'r', encoding=encoding, errors='ignore') as f:  # 转换为字符串
-                        content = f.read()
-                        # 如果是文本文件，返回内容
-                        if self._is_text_file(content):
-                            return content
-                        else:
-                            return f"[二进制文件，大小: {self._format_size(file_size)}]"
+                    content = raw_content.decode(encoding, errors='strict')
+                    # 如果是文本文件，返回内容
+                    if self._is_text_file(content):
+                        return content
                 except UnicodeDecodeError:
                     continue
-            return "[无法读取文件内容]"
+            
+            # 如果严格解码失败，尝试宽松模式
+            for encoding in encodings_to_try:
+                try:
+                    content = raw_content.decode(encoding, errors='replace')
+                    # 如果是文本文件，返回内容
+                    if self._is_text_file(content):
+                        return content
+                except Exception:
+                    continue
+            
+            # 如果所有编码都失败，返回二进制标识
+            return f"[二进制文件，大小: {self._format_size(file_size)}]"
+            
         except Exception as e:
             return f"[读取错误: {str(e)}]"
+    
+    def _read_file_content(self, file_path):
+        """读取文件内容（兼容旧版本）"""
+        return self._read_file_content_with_encoding(file_path)
     
     def _is_text_file(self, content):
         """判断是否为文本文件"""
@@ -257,7 +473,7 @@ class DirectoryScanner:
         
         # 计算非文本字符的比例
         control_chars = sum(1 for c in content if ord(c) < 32 and c not in '\n\r\t\f')
-        return control_chars / len(content) < 0.1
+        return control_chars / len(content) < 0.3  # 提高容忍度
     
     def _format_size(self, size):
         """格式化文件大小"""
@@ -361,14 +577,72 @@ def parse_extensions(input_str):
     return extensions
 
 
-def interactive_mode():
-    """交互式模式 - 静默保存版本"""
-    print("目录结构扫描工具 - 静默保存模式")
+def search_file_mode():
+    """搜索文件模式 - 新功能"""
+    print("\n" + "=" * 60)
+    print("文件搜索与内容读取工具")
     print("=" * 60)
     print(f"当前目录: {os.getcwd()}")
     print("=" * 60)
     
-    # 1. 询问要扫描的目录
+    # 1. 询问要搜索的目录
+    print("\n1. 选择要搜索的目录:")
+    print(f"   当前目录: {os.getcwd()}")
+    use_current = input("   是否使用当前目录？(y/n): ").lower().strip()
+    
+    if use_current in ['y', 'yes', '是', '']:
+        source_dir = os.getcwd()
+    else:
+        source_dir = input("   请输入要搜索的目录绝对路径: ").strip()
+        if not source_dir:
+            source_dir = os.getcwd()
+    
+    if not os.path.isdir(source_dir):
+        print(f"错误: 目录 '{source_dir}' 不存在")
+        return
+    
+    # 2. 询问要搜索的文件名
+    print("\n2. 输入要搜索的文件名:")
+    print("   注意: 输入文件名不带扩展名，会搜索所有同名文件（不同扩展名）")
+    print("   示例: 输入 'config' 会搜索 config.txt, config.json, config.py 等")
+    
+    search_name = input("   请输入要搜索的文件名: ").strip()
+    
+    if not search_name:
+        print("错误: 文件名不能为空")
+        return
+    
+    # 3. 创建扫描器并搜索
+    scanner = DirectoryScanner(source_dir)
+    success, output_file = scanner.search_and_select_files(search_name)
+    
+    if success:
+        print(f"\n搜索完成！结果已保存到: {output_file}")
+    else:
+        print("\n搜索失败")
+
+
+def interactive_mode():
+    """交互式模式 - 简化版"""
+    print("\n" + "=" * 60)
+    print("目录结构扫描工具")
+    print("=" * 60)
+    print(f"当前目录: {os.getcwd()}")
+    print("=" * 60)
+    
+    # 询问选择哪种功能
+    print("\n请选择功能:")
+    print("   [1] 扫描目录结构")
+    print("   [2] 搜索指定文件并读取内容")
+    
+    function_choice = input("\n请选择功能 (1/2): ").strip()
+    
+    if function_choice == '2':
+        # 使用新功能：搜索文件
+        search_file_mode()
+        return
+    
+    # 继续原有的扫描目录功能
     print("\n1. 选择要扫描的目录:")
     print(f"   当前目录: {os.getcwd()}")
     use_current = input("   是否使用当前目录？(y/n): ").lower().strip()
@@ -406,12 +680,12 @@ def interactive_mode():
         include_content = False
         content_extensions = None
         choice_number = "1"
-        print("   → 模式1: 仅扫描目录结构")
+        print("   模式1: 仅扫描目录结构")
     elif choice == '2':
         include_content = True
         content_extensions = None
         choice_number = "2"
-        print("   → 模式2: 扫描目录并读取所有文件内容")
+        print("   模式2: 扫描目录并读取所有文件内容")
     elif choice == '3':
         include_content = True
         print("\n   请输入要读取内容的文件扩展名（以点开头，多个用逗号分隔）")
@@ -420,32 +694,32 @@ def interactive_mode():
         content_extensions = parse_extensions(ext_input)
         choice_number = "3"
         if content_extensions:
-            print(f"   → 模式3: 读取以下类型文件: {', '.join(sorted(content_extensions))}")
+            print(f"   模式3: 读取以下类型文件: {', '.join(sorted(content_extensions))}")
     elif choice == '4':
         include_content = True
         content_extensions = {'.py', '.txt'}
         choice_number = "4"
-        print("   → 模式4: 仅扫描Python和文本文件 (.py, .txt)")
+        print("   模式4: 仅扫描Python和文本文件 (.py, .txt)")
     elif choice == '5':
         include_content = True
         content_extensions = {'.py', '.java', '.c', '.cpp', '.js', '.ts', '.cs', '.go', '.rs'}
         choice_number = "5"
-        print("   → 模式5: 仅扫描源代码文件")
+        print("   模式5: 仅扫描源代码文件")
     elif choice == '6':
         include_content = True
         content_extensions = {'.json', '.yaml', '.yml', '.xml', '.ini', '.cfg', '.conf', '.properties'}
         choice_number = "6"
-        print("   → 模式6: 仅扫描配置文件")
+        print("   模式6: 仅扫描配置文件")
     elif choice == '7':
         include_content = True
         content_extensions = {'.md', '.txt', '.pdf', '.doc', '.docx', '.rtf', '.odt'}
         choice_number = "7"
-        print("   → 模式7: 仅扫描文档文件")
+        print("   模式7: 仅扫描文档文件")
     elif choice == '8':
         include_content = False  # 图片文件不读取内容
         content_extensions = {'.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tiff', '.svg'}
         choice_number = "8"
-        print("   → 模式8: 仅扫描图片文件（不读取内容）")
+        print("   模式8: 仅扫描图片文件（不读取内容）")
     elif choice == '9':
         include_content = True
         print("\n   请自定义要扫描的文件类型:")
@@ -456,9 +730,9 @@ def interactive_mode():
         content_extensions = parse_extensions(ext_input)
         choice_number = "9"
         if content_extensions:
-            print(f"   → 模式9: 自定义类型: {', '.join(sorted(content_extensions))}")
+            print(f"   模式9: 自定义类型: {', '.join(sorted(content_extensions))}")
     else:
-        print("   → 无效选择，使用默认模式1")
+        print("   无效选择，使用默认模式1")
         include_content = False
         choice_number = "1"
     
@@ -488,14 +762,14 @@ def interactive_mode():
     )
     
     if success:
-        print(f"\n√ 扫描完成！文件已保存为: {output_file}")
+        print(f"\n扫描完成！文件已保存为: {output_file}")
     else:
-        print("\n× 扫描失败")
+        print("\n扫描失败")
 
 
 def quick_scan_mode():
     """快速扫描模式 - 使用默认参数"""
-    print("快速扫描模式")
+    print("\n快速扫描模式")
     print("-" * 40)
     print(f"扫描目录: {os.getcwd()}")
     print("模式: 仅目录结构 (模式1)")
@@ -516,9 +790,9 @@ def quick_scan_mode():
     )
     
     if success:
-        print(f"\n? 扫描完成！文件已保存为: {output_file}")
+        print(f"\n扫描完成！文件已保存为: {output_file}")
     else:
-        print("\n? 扫描失败")
+        print("\n扫描失败")
 
 
 def command_line_mode():
@@ -526,7 +800,7 @@ def command_line_mode():
     import argparse
     
     parser = argparse.ArgumentParser(
-        description='目录结构扫描工具 - 静默保存模式',
+        description='目录结构扫描工具 - 支持文件搜索',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 使用示例:
@@ -534,6 +808,7 @@ def command_line_mode():
   %(prog)s --quick            # 快速扫描当前目录（模式1）
   %(prog)s C:/MyProject -m 2  # 扫描指定目录（模式2）
   %(prog)s -m 3 -e .py,.txt   # 扫描当前目录（模式3）并读取指定文件
+  %(prog)s --search config    # 搜索名为config的文件并读取内容
   
 模式说明:
   1: 仅目录结构   2: 所有文件内容   3: 自定义类型
@@ -551,6 +826,9 @@ def command_line_mode():
     parser.add_argument('-e', '--ext', type=str, default='',
                        help='模式3或9时，指定文件扩展名（多个用逗号分隔）')
     
+    parser.add_argument('--search', type=str, metavar='FILENAME',
+                       help='搜索指定文件名（不带扩展名）并读取内容')
+    
     parser.add_argument('--quick', action='store_true',
                        help='快速模式（使用模式1扫描当前目录）')
     
@@ -559,6 +837,27 @@ def command_line_mode():
     # 快速模式
     if args.quick:
         quick_scan_mode()
+        return
+    
+    # 如果指定了搜索模式
+    if args.search:
+        source_dir = args.directory if args.directory else os.getcwd()
+        
+        if not os.path.isdir(source_dir):
+            print(f"错误: 目录 '{source_dir}' 不存在")
+            sys.exit(1)
+        
+        print(f"搜索文件: '{args.search}'")
+        print(f"搜索目录: {source_dir}")
+        
+        scanner = DirectoryScanner(source_dir)
+        success, output_file = scanner.search_and_select_files(args.search)
+        
+        if success:
+            print(f"\n搜索完成！文件已保存为: {output_file}")
+        else:
+            print("\n搜索失败")
+        
         return
     
     # 如果没有任何参数，使用交互式模式
@@ -625,9 +924,9 @@ def command_line_mode():
     )
     
     if success:
-        print(f"\n√ 扫描完成！文件已保存为: {output_file}")
+        print(f"\n扫描完成！文件已保存为: {output_file}")
     else:
-        print("\n× 扫描失败")
+        print("\n扫描失败")
 
 
 def main():
