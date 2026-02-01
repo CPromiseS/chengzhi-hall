@@ -197,10 +197,13 @@ class DirectoryScanner:
                 content = self._read_file_content_with_encoding(Path(file_info['path']))
                 if content:
                     lines = content.split('\n')
-                    for j, line in enumerate(lines[:100]):  # 最多显示100行
-                        self.output_lines.append(f"{j+1:4d}: {line}")
-                    if len(lines) > 100:
-                        self.output_lines.append(f"... (只显示前100行，共{len(lines)}行)")
+                    total_lines = len(lines)
+                    
+                    # 添加行号，显示完整的文件内容
+                    for j, line in enumerate(lines):
+                        self.output_lines.append(f"{j+1:6d}: {line}")
+                    
+                    self.output_lines.append(f"\n文件总行数: {total_lines}")
                 else:
                     self.output_lines.append("[无法读取文件内容]")
                 
@@ -334,7 +337,8 @@ class DirectoryScanner:
                             if content_extensions is None or file_info['extension'] in content_extensions:
                                 content = self._read_file_content_with_encoding(item_path)
                                 if content is not None:
-                                    file_info['content_preview'] = content[:1000] + "..." if len(content) > 1000 else content
+                                    # 这里也读取完整内容，不截断
+                                    file_info['content_preview'] = content  # 改为完整内容
                                     file_info['content_length'] = len(content)
                         
                         parent_node['contents'].append(file_info)
@@ -418,16 +422,22 @@ class DirectoryScanner:
                 'error': '无法获取文件信息'
             }
     
-    def _read_file_content_with_encoding(self, file_path):
+    def _read_file_content_with_encoding(self, file_path, max_size_mb=50):
         """
         读取文件内容，自动检测编码
         使用改进的编码检测方法，避免中文乱码
+        
+        Args:
+            file_path: 文件路径
+            max_size_mb: 最大文件大小限制（MB），默认50MB
         """
         try:
-            # 检查文件大小，避免读取过大文件
+            # 检查文件大小
             file_size = os.path.getsize(str(file_path))
-            if file_size > 5 * 1024 * 1024:  # 5MB限制
-                return f"[文件过大({self._format_size(file_size)})，跳过内容读取]"
+            max_size_bytes = max_size_mb * 1024 * 1024
+            
+            if file_size > max_size_bytes:
+                return f"[文件过大({self._format_size(file_size)})，超过{max_size_mb}MB限制]"
             
             # 优先尝试UTF-8和GBK编码
             encodings_to_try = ['utf-8', 'gbk', 'gb2312', 'gb18030', 'big5', 'latin-1']
@@ -536,14 +546,13 @@ class DirectoryScanner:
             content_prefix = prefix + ("    " if is_last else "│   ") + "    "
             file_obj.write(f"{content_prefix}[文件内容开始]\n")
             
-            # 分行写入内容
+            # 分行写入内容 - 写入完整内容
             lines = content.split('\n')
-            for i, line in enumerate(lines[:30]):  # 文件最多显示30行
-                file_obj.write(f"{content_prefix}{line}\n")
+            for i, line in enumerate(lines):
+                file_obj.write(f"{content_prefix}{i+1:6d}: {line}\n")
             
-            if len(lines) > 30:
-                file_obj.write(f"{content_prefix}... (只显示前30行，共{len(lines)}行)\n")
-            
+            # 显示文件总行数
+            file_obj.write(f"{content_prefix}文件总行数: {len(lines)}\n")
             file_obj.write(f"{content_prefix}[文件内容结束]\n")
         
         if node['type'] == 'directory' and 'contents' in node:
@@ -707,7 +716,7 @@ def interactive_mode():
         print("   模式5: 仅扫描源代码文件")
     elif choice == '6':
         include_content = True
-        content_extensions = {'.json', '.yaml', '.yml', '.xml', '.ini', '.cfg', '.conf', '.properties'}
+        content_extensions = {'.json', '.yaml', '.yml', '.xml', '.ini', '.cfg, .conf', '.properties'}
         choice_number = "6"
         print("   模式6: 仅扫描配置文件")
     elif choice == '7':
@@ -831,6 +840,9 @@ def command_line_mode():
     
     parser.add_argument('--quick', action='store_true',
                        help='快速模式（使用模式1扫描当前目录）')
+    
+    parser.add_argument('--max-size', type=int, default=50,
+                       help='最大读取文件大小(MB)，默认50MB')
     
     args = parser.parse_args()
     
