@@ -1,4 +1,4 @@
-# coding: gb2312
+# coding: utf-8
 
 import os
 import sys
@@ -9,10 +9,10 @@ import json
 class DirectoryScanner:
     def __init__(self, source_dir=None):
         """
-        ³õÊ¼»¯Ä¿Â¼É¨ÃèÆ÷
+        åˆå§‹åŒ–ç›®å½•æ‰«æå™¨
         
         Args:
-            source_dir: Ô´Ä¿Â¼µÄ¾ø¶ÔÂ·¾¶£¬NoneÔòÊ¹ÓÃµ±Ç°Ä¿Â¼
+            source_dir: æºç›®å½•çš„ç»å¯¹è·¯å¾„ï¼ŒNoneåˆ™ä½¿ç”¨å½“å‰ç›®å½•
         """
         if source_dir is None:
             source_dir = os.getcwd()
@@ -35,50 +35,50 @@ class DirectoryScanner:
             'total_size': 0,
             'ext_counts': {}
         }
-        self.output_lines = []  # ÓÃÓÚÊÕ¼¯Êä³öÄÚÈİ
-        self.found_files = []   # ÓÃÓÚ´æ´¢ËÑË÷µ½µÄÎÄ¼ş
+        self.output_lines = []  # ç”¨äºæ”¶é›†è¾“å‡ºå†…å®¹
+        self.found_files = []   # ç”¨äºå­˜å‚¨æœç´¢åˆ°çš„æ–‡ä»¶
         
     def scan_directory_structure(self, include_content=False, content_extensions=None, choice_number=1):
         """
-        É¨ÃèÄ¿Â¼½á¹¹²¢Ö±½Ó±£´æµ½ÎÄ¼ş
+        æ‰«æç›®å½•ç»“æ„å¹¶ç›´æ¥ä¿å­˜åˆ°æ–‡ä»¶
         
         Args:
-            include_content: ÊÇ·ñ¶ÁÈ¡ÎÄ¼şÄÚÈİ
-            content_extensions: ĞèÒª¶ÁÈ¡ÄÚÈİµÄÎÄ¼şÀ©Õ¹Ãû£¬None±íÊ¾ËùÓĞÎÄ¼ş
-            choice_number: Ñ¡Ôñ±àºÅ£¬ÓÃÓÚÎÄ¼şÃûºó×º
+            include_content: æ˜¯å¦è¯»å–æ–‡ä»¶å†…å®¹
+            content_extensions: éœ€è¦è¯»å–å†…å®¹çš„æ–‡ä»¶æ‰©å±•åï¼ŒNoneè¡¨ç¤ºæ‰€æœ‰æ–‡ä»¶
+            choice_number: é€‰æ‹©ç¼–å·ï¼Œç”¨äºæ–‡ä»¶ååç¼€
             
         Returns:
-            (ÊÇ·ñ³É¹¦, Êä³öÎÄ¼şÃû)
+            (æ˜¯å¦æˆåŠŸ, è¾“å‡ºæ–‡ä»¶å)
         """
-        self.output_lines = []  # Çå¿ÕÊä³ö
+        self.output_lines = []  # æ¸…ç©ºè¾“å‡º
         
-        # ÊÕ¼¯ËùÓĞÊä³öµ½ÁĞ±í
-        self.output_lines.append(f"ÕıÔÚÉ¨ÃèÄ¿Â¼: {self.source_dir}")
+        # æ”¶é›†æ‰€æœ‰è¾“å‡ºåˆ°åˆ—è¡¨
+        self.output_lines.append(f"æ­£åœ¨æ‰«æç›®å½•: {self.source_dir}")
         self.output_lines.append("-" * 60)
         
         try:
             self._scan_recursive(self.source_dir, self.structure, include_content, content_extensions)
             
-            # ¸üĞÂ¸ùÄ¿Â¼ĞÅÏ¢
+            # æ›´æ–°æ ¹ç›®å½•ä¿¡æ¯
             self.structure['size'] = self.stats['total_size']
             self.structure['file_count'] = self.stats['total_files']
             self.structure['dir_count'] = self.stats['total_dirs']
             
-            self.output_lines.append(f"\nÉ¨ÃèÍê³É£¡")
-            self.output_lines.append(f"  Ä¿Â¼ÊıÁ¿: {self.stats['total_dirs']}")
-            self.output_lines.append(f"  ÎÄ¼şÊıÁ¿: {self.stats['total_files']}")
-            self.output_lines.append(f"  ×Ü´óĞ¡: {self._format_size(self.stats['total_size'])}")
+            self.output_lines.append(f"\næ‰«æå®Œæˆï¼")
+            self.output_lines.append(f"  ç›®å½•æ•°é‡: {self.stats['total_dirs']}")
+            self.output_lines.append(f"  æ–‡ä»¶æ•°é‡: {self.stats['total_files']}")
+            self.output_lines.append(f"  æ€»å¤§å°: {self._format_size(self.stats['total_size'])}")
             
             if self.stats['ext_counts']:
-                self.output_lines.append(f"  ÎÄ¼şÀàĞÍ·Ö²¼:")
+                self.output_lines.append(f"  æ–‡ä»¶ç±»å‹åˆ†å¸ƒ:")
                 for ext, count in sorted(self.stats['ext_counts'].items(), key=lambda x: x[1], reverse=True)[:10]:
-                    ext_display = ext if ext else '(ÎŞÀ©Õ¹Ãû)'
-                    self.output_lines.append(f"    {ext_display:10s}: {count:6d} ¸ö")
+                    ext_display = ext if ext else '(æ— æ‰©å±•å)'
+                    self.output_lines.append(f"    {ext_display:10s}: {count:6d} ä¸ª")
             
-            # Éú³ÉÊä³öÎÄ¼şÃû
+            # ç”Ÿæˆè¾“å‡ºæ–‡ä»¶å
             timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
             
-            # ĞŞ¸´ÕâÀï£º½«Path¶ÔÏó×ª»»Îª×Ö·û´®ÔÙ´¦Àí
+            # ä¿®å¤è¿™é‡Œï¼šå°†Pathå¯¹è±¡è½¬æ¢ä¸ºå­—ç¬¦ä¸²å†å¤„ç†
             source_dir_str = str(self.source_dir)
             base_name = os.path.basename(source_dir_str.rstrip('/\\'))
             if not base_name or base_name == '.':
@@ -86,130 +86,130 @@ class DirectoryScanner:
             
             output_file = f"{base_name}_structure_{timestamp}_{choice_number}.txt"
             
-            # Ö±½Ó±£´æµ½ÎÄ¼ş£¨²»Ñ¯ÎÊ£©
+            # ç›´æ¥ä¿å­˜åˆ°æ–‡ä»¶ï¼ˆä¸è¯¢é—®ï¼‰
             success = self._save_to_file(output_file, include_content)
             
             if success:
-                # Ö»ÔÚÖÕ¶ËÏÔÊ¾¼òÒªĞÅÏ¢
-                print(f"É¨ÃèÍê³É£¡½á¹ûÒÑ±£´æµ½: {output_file}")
-                print(f"  Ä¿Â¼ÊıÁ¿: {self.stats['total_dirs']}")
-                print(f"  ÎÄ¼şÊıÁ¿: {self.stats['total_files']}")
-                print(f"  ×Ü´óĞ¡: {self._format_size(self.stats['total_size'])}")
+                # åªåœ¨ç»ˆç«¯æ˜¾ç¤ºç®€è¦ä¿¡æ¯
+                print(f"æ‰«æå®Œæˆï¼ç»“æœå·²ä¿å­˜åˆ°: {output_file}")
+                print(f"  ç›®å½•æ•°é‡: {self.stats['total_dirs']}")
+                print(f"  æ–‡ä»¶æ•°é‡: {self.stats['total_files']}")
+                print(f"  æ€»å¤§å°: {self._format_size(self.stats['total_size'])}")
                 return True, output_file
             else:
-                print(f"±£´æÎÄ¼şÊ§°Ü")
+                print(f"ä¿å­˜æ–‡ä»¶å¤±è´¥")
                 return False, None
             
         except Exception as e:
-            print(f"É¨Ãè¹ı³ÌÖĞ³ö´í: {e}")
+            print(f"æ‰«æè¿‡ç¨‹ä¸­å‡ºé”™: {e}")
             import traceback
-            traceback.print_exc()  # ´òÓ¡ÏêÏ¸´íÎóĞÅÏ¢
+            traceback.print_exc()  # æ‰“å°è¯¦ç»†é”™è¯¯ä¿¡æ¯
             return False, None
     
     def search_and_select_files(self, search_name, include_content=True):
         """
-        ËÑË÷Ö¸¶¨ÎÄ¼şÃû²¢ÈÃÓÃ»§Ñ¡ÔñÒª¶ÁÈ¡µÄÎÄ¼ş
+        æœç´¢æŒ‡å®šæ–‡ä»¶åå¹¶è®©ç”¨æˆ·é€‰æ‹©è¦è¯»å–çš„æ–‡ä»¶
         
         Args:
-            search_name: ÒªËÑË÷µÄÎÄ¼şÃû£¨²»´øºó×º£©
-            include_content: ÊÇ·ñ¶ÁÈ¡Ñ¡ÖĞÎÄ¼şµÄÄÚÈİ
+            search_name: è¦æœç´¢çš„æ–‡ä»¶åï¼ˆä¸å¸¦åç¼€ï¼‰
+            include_content: æ˜¯å¦è¯»å–é€‰ä¸­æ–‡ä»¶çš„å†…å®¹
             
         Returns:
-            (ÊÇ·ñ³É¹¦, Êä³öÎÄ¼şÃû)
+            (æ˜¯å¦æˆåŠŸ, è¾“å‡ºæ–‡ä»¶å)
         """
-        self.output_lines = []  # Çå¿ÕÊä³ö
-        self.found_files = []   # Çå¿ÕËÑË÷½á¹û
+        self.output_lines = []  # æ¸…ç©ºè¾“å‡º
+        self.found_files = []   # æ¸…ç©ºæœç´¢ç»“æœ
         
-        print(f"\nÕıÔÚËÑË÷ÎÄ¼ş: '{search_name}'")
-        print(f"ËÑË÷Ä¿Â¼: {self.source_dir}")
+        print(f"\næ­£åœ¨æœç´¢æ–‡ä»¶: '{search_name}'")
+        print(f"æœç´¢ç›®å½•: {self.source_dir}")
         print("-" * 60)
         
-        # ËÑË÷ÎÄ¼ş
+        # æœç´¢æ–‡ä»¶
         search_count = self._search_files_recursive(self.source_dir, search_name)
         
         if search_count == 0:
-            print(f"\nÎ´ÕÒµ½ÎÄ¼şÃûÎª '{search_name}' µÄÎÄ¼ş")
+            print(f"\næœªæ‰¾åˆ°æ–‡ä»¶åä¸º '{search_name}' çš„æ–‡ä»¶")
             return False, None
         
-        print(f"\nÕÒµ½ {search_count} ¸öÆ¥ÅäµÄÎÄ¼ş:")
+        print(f"\næ‰¾åˆ° {search_count} ä¸ªåŒ¹é…çš„æ–‡ä»¶:")
         for i, file_info in enumerate(self.found_files, 1):
             print(f"  [{i:2d}] {file_info['path']}")
         
-        # ÈÃÓÃ»§Ñ¡ÔñÒª¶ÁÈ¡µÄÎÄ¼ş
-        print(f"\nÇëÑ¡ÔñÒª¶ÁÈ¡µÄÎÄ¼ş:")
-        print("  ÊäÈë 'all' »òÁô¿Õ: ¶ÁÈ¡ËùÓĞÎÄ¼ş")
-        print("  ÊäÈëµ¥¸öÊı×Ö: ¶ÁÈ¡Ö¸¶¨ÎÄ¼ş")
-        print("  ÊäÈë¶à¸öÊı×Ö(¶ººÅ·Ö¸ô): ¶ÁÈ¡¶à¸öÎÄ¼ş£¬Èç '1,3,5'")
-        print("  ÊäÈë·¶Î§: Èç '1-5'")
-        print("  ÊäÈë 'none': ²»¶ÁÈ¡ÈÎºÎÎÄ¼şÄÚÈİ")
+        # è®©ç”¨æˆ·é€‰æ‹©è¦è¯»å–çš„æ–‡ä»¶
+        print(f"\nè¯·é€‰æ‹©è¦è¯»å–çš„æ–‡ä»¶:")
+        print("  è¾“å…¥ 'all' æˆ–ç•™ç©º: è¯»å–æ‰€æœ‰æ–‡ä»¶")
+        print("  è¾“å…¥å•ä¸ªæ•°å­—: è¯»å–æŒ‡å®šæ–‡ä»¶")
+        print("  è¾“å…¥å¤šä¸ªæ•°å­—(é€—å·åˆ†éš”): è¯»å–å¤šä¸ªæ–‡ä»¶ï¼Œå¦‚ '1,3,5'")
+        print("  è¾“å…¥èŒƒå›´: å¦‚ '1-5'")
+        print("  è¾“å…¥ 'none': ä¸è¯»å–ä»»ä½•æ–‡ä»¶å†…å®¹")
         
-        selection = input("\nÇëÑ¡Ôñ: ").strip()
+        selection = input("\nè¯·é€‰æ‹©: ").strip()
         
         selected_files = []
         
         if selection.lower() in ['all', '']:
-            # Ñ¡ÔñËùÓĞÎÄ¼ş
+            # é€‰æ‹©æ‰€æœ‰æ–‡ä»¶
             selected_files = self.found_files
-            print(f"½«¶ÁÈ¡ËùÓĞ {len(selected_files)} ¸öÎÄ¼ş")
+            print(f"å°†è¯»å–æ‰€æœ‰ {len(selected_files)} ä¸ªæ–‡ä»¶")
         elif selection.lower() == 'none':
-            # ²»¶ÁÈ¡ÈÎºÎÎÄ¼ş
+            # ä¸è¯»å–ä»»ä½•æ–‡ä»¶
             selected_files = []
             include_content = False
-            print("²»¶ÁÈ¡ÈÎºÎÎÄ¼şÄÚÈİ")
+            print("ä¸è¯»å–ä»»ä½•æ–‡ä»¶å†…å®¹")
         else:
-            # ½âÎöÑ¡Ôñ
+            # è§£æé€‰æ‹©
             selected_indices = self._parse_selection(selection, len(self.found_files))
             if selected_indices:
                 selected_files = [self.found_files[i-1] for i in selected_indices]
-                print(f"Ñ¡ÔñÁË {len(selected_files)} ¸öÎÄ¼ş:")
+                print(f"é€‰æ‹©äº† {len(selected_files)} ä¸ªæ–‡ä»¶:")
                 for idx in selected_indices:
                     file_info = self.found_files[idx-1]
                     print(f"  [{idx:2d}] {file_info['path']}")
             else:
-                print("Ñ¡ÔñÎŞĞ§£¬½«¶ÁÈ¡ËùÓĞÎÄ¼ş")
+                print("é€‰æ‹©æ— æ•ˆï¼Œå°†è¯»å–æ‰€æœ‰æ–‡ä»¶")
                 selected_files = self.found_files
         
-        # Éú³ÉÊä³ö
-        self.output_lines.append(f"ÎÄ¼şËÑË÷±¨¸æ")
-        self.output_lines.append(f"Éú³ÉÊ±¼ä: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-        self.output_lines.append(f"ËÑË÷ÎÄ¼şÃû: {search_name}")
-        self.output_lines.append(f"ËÑË÷Ä¿Â¼: {self.source_dir}")
-        self.output_lines.append(f"ÕÒµ½ÎÄ¼şÊıÁ¿: {len(self.found_files)}")
-        self.output_lines.append(f"¶ÁÈ¡ÎÄ¼şÊıÁ¿: {len(selected_files)}")
+        # ç”Ÿæˆè¾“å‡º
+        self.output_lines.append(f"æ–‡ä»¶æœç´¢æŠ¥å‘Š")
+        self.output_lines.append(f"ç”Ÿæˆæ—¶é—´: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        self.output_lines.append(f"æœç´¢æ–‡ä»¶å: {search_name}")
+        self.output_lines.append(f"æœç´¢ç›®å½•: {self.source_dir}")
+        self.output_lines.append(f"æ‰¾åˆ°æ–‡ä»¶æ•°é‡: {len(self.found_files)}")
+        self.output_lines.append(f"è¯»å–æ–‡ä»¶æ•°é‡: {len(selected_files)}")
         self.output_lines.append(f"{'=' * 60}")
         
-        # Ğ´ÈëËùÓĞÕÒµ½µÄÎÄ¼ş
-        self.output_lines.append(f"\nËùÓĞÕÒµ½µÄÎÄ¼ş ({len(self.found_files)} ¸ö):")
+        # å†™å…¥æ‰€æœ‰æ‰¾åˆ°çš„æ–‡ä»¶
+        self.output_lines.append(f"\næ‰€æœ‰æ‰¾åˆ°çš„æ–‡ä»¶ ({len(self.found_files)} ä¸ª):")
         for i, file_info in enumerate(self.found_files, 1):
             self.output_lines.append(f"[{i:3d}] {file_info['path']} ({self._format_size(file_info['size'])})")
         
-        # ¶ÁÈ¡Ñ¡ÖĞµÄÎÄ¼şÄÚÈİ
+        # è¯»å–é€‰ä¸­çš„æ–‡ä»¶å†…å®¹
         if selected_files and include_content:
             self.output_lines.append(f"\n{'=' * 60}")
-            self.output_lines.append(f"Ñ¡ÖĞµÄÎÄ¼şÄÚÈİ ({len(selected_files)} ¸ö):")
+            self.output_lines.append(f"é€‰ä¸­çš„æ–‡ä»¶å†…å®¹ ({len(selected_files)} ä¸ª):")
             self.output_lines.append(f"{'=' * 60}")
             
             for i, file_info in enumerate(selected_files, 1):
-                self.output_lines.append(f"\nÎÄ¼ş [{i}/{len(selected_files)}]: {file_info['path']}")
+                self.output_lines.append(f"\næ–‡ä»¶ [{i}/{len(selected_files)}]: {file_info['path']}")
                 self.output_lines.append(f"{'-' * 80}")
                 
-                # ¶ÁÈ¡ÎÄ¼şÄÚÈİ - Ê¹ÓÃ¸Ä½øµÄ±àÂë¼ì²â
+                # è¯»å–æ–‡ä»¶å†…å®¹ - ä½¿ç”¨æ”¹è¿›çš„ç¼–ç æ£€æµ‹
                 content = self._read_file_content_with_encoding(Path(file_info['path']))
                 if content:
                     lines = content.split('\n')
                     total_lines = len(lines)
                     
-                    # Ìí¼ÓĞĞºÅ£¬ÏÔÊ¾ÍêÕûµÄÎÄ¼şÄÚÈİ
+                    # æ·»åŠ è¡Œå·ï¼Œæ˜¾ç¤ºå®Œæ•´çš„æ–‡ä»¶å†…å®¹
                     for j, line in enumerate(lines):
                         self.output_lines.append(f"{j+1:6d}: {line}")
                     
-                    self.output_lines.append(f"\nÎÄ¼ş×ÜĞĞÊı: {total_lines}")
+                    self.output_lines.append(f"\næ–‡ä»¶æ€»è¡Œæ•°: {total_lines}")
                 else:
-                    self.output_lines.append("[ÎŞ·¨¶ÁÈ¡ÎÄ¼şÄÚÈİ]")
+                    self.output_lines.append("[æ— æ³•è¯»å–æ–‡ä»¶å†…å®¹]")
                 
                 self.output_lines.append(f"{'-' * 80}")
         
-        # Éú³ÉÊä³öÎÄ¼şÃû
+        # ç”Ÿæˆè¾“å‡ºæ–‡ä»¶å
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         source_dir_str = str(self.source_dir)
         base_name = os.path.basename(source_dir_str.rstrip('/\\'))
@@ -218,24 +218,24 @@ class DirectoryScanner:
         
         output_file = f"{base_name}_search_{search_name}_{timestamp}.txt"
         
-        # ±£´æµ½ÎÄ¼ş
+        # ä¿å­˜åˆ°æ–‡ä»¶
         try:
             with open(output_file, 'w', encoding='utf-8') as f:
                 for line in self.output_lines:
                     f.write(line + "\n")
             
-            print(f"\nËÑË÷Íê³É£¡½á¹ûÒÑ±£´æµ½: {output_file}")
-            print(f"  ÕÒµ½ÎÄ¼ş: {len(self.found_files)} ¸ö")
-            print(f"  ¶ÁÈ¡ÎÄ¼ş: {len(selected_files)} ¸ö")
+            print(f"\næœç´¢å®Œæˆï¼ç»“æœå·²ä¿å­˜åˆ°: {output_file}")
+            print(f"  æ‰¾åˆ°æ–‡ä»¶: {len(self.found_files)} ä¸ª")
+            print(f"  è¯»å–æ–‡ä»¶: {len(selected_files)} ä¸ª")
             
             return True, output_file
             
         except Exception as e:
-            print(f"±£´æÎÄ¼şÊ§°Ü: {e}")
+            print(f"ä¿å­˜æ–‡ä»¶å¤±è´¥: {e}")
             return False, None
     
     def _search_files_recursive(self, current_dir, search_name):
-        """µİ¹éËÑË÷Ö¸¶¨ÎÄ¼şÃûµÄÎÄ¼ş"""
+        """é€’å½’æœç´¢æŒ‡å®šæ–‡ä»¶åçš„æ–‡ä»¶"""
         count = 0
         try:
             for item in os.listdir(str(current_dir)):
@@ -243,36 +243,36 @@ class DirectoryScanner:
                 
                 try:
                     if os.path.isdir(str(item_path)):
-                        # µİ¹éËÑË÷×ÓÄ¿Â¼
+                        # é€’å½’æœç´¢å­ç›®å½•
                         count += self._search_files_recursive(item_path, search_name)
                     else:
-                        # ¼ì²éÎÄ¼şÃûÊÇ·ñÆ¥Åä£¨²»´øÀ©Õ¹Ãû£©
+                        # æ£€æŸ¥æ–‡ä»¶åæ˜¯å¦åŒ¹é…ï¼ˆä¸å¸¦æ‰©å±•åï¼‰
                         file_name_without_ext = os.path.splitext(item)[0]
                         if file_name_without_ext.lower() == search_name.lower():
-                            # ÕÒµ½Æ¥ÅäµÄÎÄ¼ş
+                            # æ‰¾åˆ°åŒ¹é…çš„æ–‡ä»¶
                             file_info = self._create_file_info(item_path)
                             self.found_files.append(file_info)
                             count += 1
                 except PermissionError:
-                    continue  # Ìø¹ıÈ¨ÏŞ²»×ãµÄÎÄ¼ş/Ä¿Â¼
+                    continue  # è·³è¿‡æƒé™ä¸è¶³çš„æ–‡ä»¶/ç›®å½•
                 except Exception:
-                    continue  # Ìø¹ıÆäËû´íÎó
+                    continue  # è·³è¿‡å…¶ä»–é”™è¯¯
                     
         except PermissionError:
-            pass  # Ìø¹ıÈ¨ÏŞ²»×ãµÄÄ¿Â¼
+            pass  # è·³è¿‡æƒé™ä¸è¶³çš„ç›®å½•
         except Exception:
-            pass  # Ìø¹ıÆäËû´íÎó
+            pass  # è·³è¿‡å…¶ä»–é”™è¯¯
             
         return count
     
     def _parse_selection(self, selection, max_index):
-        """½âÎöÓÃ»§µÄÑ¡ÔñÊäÈë"""
+        """è§£æç”¨æˆ·çš„é€‰æ‹©è¾“å…¥"""
         selected_indices = set()
         
-        # ÒÆ³ıËùÓĞ¿Õ¸ñ
+        # ç§»é™¤æ‰€æœ‰ç©ºæ ¼
         selection = selection.replace(' ', '')
         
-        # ´¦Àí¶ººÅ·Ö¸ôµÄÁĞ±í
+        # å¤„ç†é€—å·åˆ†éš”çš„åˆ—è¡¨
         parts = selection.split(',')
         
         for part in parts:
@@ -280,7 +280,7 @@ class DirectoryScanner:
                 continue
                 
             if '-' in part:
-                # ´¦Àí·¶Î§£¬Èç "1-5"
+                # å¤„ç†èŒƒå›´ï¼Œå¦‚ "1-5"
                 try:
                     start_str, end_str = part.split('-', 1)
                     start = int(start_str)
@@ -290,7 +290,7 @@ class DirectoryScanner:
                 except (ValueError, IndexError):
                     pass
             else:
-                # ´¦Àíµ¥¸öÊı×Ö
+                # å¤„ç†å•ä¸ªæ•°å­—
                 try:
                     idx = int(part)
                     if 1 <= idx <= max_index:
@@ -301,14 +301,14 @@ class DirectoryScanner:
         return sorted(selected_indices)
     
     def _scan_recursive(self, current_dir, parent_node, include_content, content_extensions):
-        """µİ¹éÉ¨ÃèÄ¿Â¼"""
+        """é€’å½’æ‰«æç›®å½•"""
         try:
-            # »ñÈ¡Ä¿Â¼ÄÚÈİ²¢ÅÅĞò£¨Ä¿Â¼ÔÚÇ°£¬ÎÄ¼şÔÚºó£©
+            # è·å–ç›®å½•å†…å®¹å¹¶æ’åºï¼ˆç›®å½•åœ¨å‰ï¼Œæ–‡ä»¶åœ¨åï¼‰
             items = []
             try:
                 items = os.listdir(current_dir)
             except PermissionError:
-                parent_node['error'] = 'È¨ÏŞ²»×ã'
+                parent_node['error'] = 'æƒé™ä¸è¶³'
                 return
             
             items.sort(key=lambda x: (not os.path.isdir(os.path.join(str(current_dir), x)), x.lower()))
@@ -318,51 +318,51 @@ class DirectoryScanner:
                 
                 try:
                     if os.path.isdir(str(item_path)):
-                        # ´¦ÀíÄ¿Â¼
+                        # å¤„ç†ç›®å½•
                         self.stats['total_dirs'] += 1
                         dir_info = self._create_directory_info(item_path)
                         parent_node['contents'].append(dir_info)
                         
-                        # µİ¹éÉ¨Ãè×ÓÄ¿Â¼
+                        # é€’å½’æ‰«æå­ç›®å½•
                         self._scan_recursive(item_path, dir_info, include_content, content_extensions)
                         
                     else:
-                        # ´¦ÀíÎÄ¼ş
+                        # å¤„ç†æ–‡ä»¶
                         self.stats['total_files'] += 1
                         file_info = self._create_file_info(item_path)
                         
-                        # Èç¹ûĞèÒª¶ÁÈ¡ÄÚÈİ
+                        # å¦‚æœéœ€è¦è¯»å–å†…å®¹
                         if include_content:
-                            # ¼ì²éÊÇ·ñĞèÒª¶ÁÈ¡´ËÎÄ¼şµÄÄÚÈİ
+                            # æ£€æŸ¥æ˜¯å¦éœ€è¦è¯»å–æ­¤æ–‡ä»¶çš„å†…å®¹
                             if content_extensions is None or file_info['extension'] in content_extensions:
                                 content = self._read_file_content_with_encoding(item_path)
                                 if content is not None:
-                                    # ÕâÀïÒ²¶ÁÈ¡ÍêÕûÄÚÈİ£¬²»½Ø¶Ï
-                                    file_info['content_preview'] = content  # ¸ÄÎªÍêÕûÄÚÈİ
+                                    # è¿™é‡Œä¹Ÿè¯»å–å®Œæ•´å†…å®¹ï¼Œä¸æˆªæ–­
+                                    file_info['content_preview'] = content  # æ”¹ä¸ºå®Œæ•´å†…å®¹
                                     file_info['content_length'] = len(content)
                         
                         parent_node['contents'].append(file_info)
                         
-                        # ¸üĞÂÍ³¼Æ
+                        # æ›´æ–°ç»Ÿè®¡
                         self.stats['total_size'] += file_info.get('size', 0)
                         
-                        # Í³¼ÆÀ©Õ¹Ãû
+                        # ç»Ÿè®¡æ‰©å±•å
                         ext = file_info.get('extension', '')
                         if ext not in self.stats['ext_counts']:
                             self.stats['ext_counts'][ext] = 0
                         self.stats['ext_counts'][ext] += 1
                         
                 except PermissionError:
-                    # È¨ÏŞ²»×ã£¬Ìø¹ı
+                    # æƒé™ä¸è¶³ï¼Œè·³è¿‡
                     error_info = {
                         'name': item_name,
                         'type': 'error',
-                        'error': 'È¨ÏŞ²»×ã'
+                        'error': 'æƒé™ä¸è¶³'
                     }
                     parent_node['contents'].append(error_info)
                     
                 except Exception as e:
-                    # ÆäËû´íÎó
+                    # å…¶ä»–é”™è¯¯
                     error_info = {
                         'name': item_name,
                         'type': 'error',
@@ -371,14 +371,14 @@ class DirectoryScanner:
                     parent_node['contents'].append(error_info)
                     
         except PermissionError:
-            parent_node['error'] = 'È¨ÏŞ²»×ã'
+            parent_node['error'] = 'æƒé™ä¸è¶³'
         except Exception as e:
             parent_node['error'] = str(e)
     
     def _create_directory_info(self, dir_path):
-        """´´½¨Ä¿Â¼ĞÅÏ¢"""
+        """åˆ›å»ºç›®å½•ä¿¡æ¯"""
         try:
-            stat_info = os.stat(str(dir_path))  # ×ª»»Îª×Ö·û´®
+            stat_info = os.stat(str(dir_path))  # è½¬æ¢ä¸ºå­—ç¬¦ä¸²
             return {
                 'name': dir_path.name,
                 'path': str(dir_path),
@@ -393,14 +393,14 @@ class DirectoryScanner:
                 'name': dir_path.name,
                 'path': str(dir_path),
                 'type': 'directory',
-                'error': 'ÎŞ·¨»ñÈ¡Ä¿Â¼ĞÅÏ¢',
+                'error': 'æ— æ³•è·å–ç›®å½•ä¿¡æ¯',
                 'contents': []
             }
     
     def _create_file_info(self, file_path):
-        """´´½¨ÎÄ¼şĞÅÏ¢"""
+        """åˆ›å»ºæ–‡ä»¶ä¿¡æ¯"""
         try:
-            stat_info = os.stat(str(file_path))  # ×ª»»Îª×Ö·û´®
+            stat_info = os.stat(str(file_path))  # è½¬æ¢ä¸ºå­—ç¬¦ä¸²
             size = stat_info.st_size
             extension = os.path.splitext(file_path.name)[1].lower()
             
@@ -419,74 +419,74 @@ class DirectoryScanner:
                 'name': file_path.name,
                 'path': str(file_path),
                 'type': 'file',
-                'error': 'ÎŞ·¨»ñÈ¡ÎÄ¼şĞÅÏ¢'
+                'error': 'æ— æ³•è·å–æ–‡ä»¶ä¿¡æ¯'
             }
     
     def _read_file_content_with_encoding(self, file_path, max_size_mb=50):
         """
-        ¶ÁÈ¡ÎÄ¼şÄÚÈİ£¬×Ô¶¯¼ì²â±àÂë
-        Ê¹ÓÃ¸Ä½øµÄ±àÂë¼ì²â·½·¨£¬±ÜÃâÖĞÎÄÂÒÂë
+        è¯»å–æ–‡ä»¶å†…å®¹ï¼Œè‡ªåŠ¨æ£€æµ‹ç¼–ç 
+        ä½¿ç”¨æ”¹è¿›çš„ç¼–ç æ£€æµ‹æ–¹æ³•ï¼Œé¿å…ä¸­æ–‡ä¹±ç 
         
         Args:
-            file_path: ÎÄ¼şÂ·¾¶
-            max_size_mb: ×î´óÎÄ¼ş´óĞ¡ÏŞÖÆ£¨MB£©£¬Ä¬ÈÏ50MB
+            file_path: æ–‡ä»¶è·¯å¾„
+            max_size_mb: æœ€å¤§æ–‡ä»¶å¤§å°é™åˆ¶ï¼ˆMBï¼‰ï¼Œé»˜è®¤50MB
         """
         try:
-            # ¼ì²éÎÄ¼ş´óĞ¡
+            # æ£€æŸ¥æ–‡ä»¶å¤§å°
             file_size = os.path.getsize(str(file_path))
             max_size_bytes = max_size_mb * 1024 * 1024
             
             if file_size > max_size_bytes:
-                return f"[ÎÄ¼ş¹ı´ó({self._format_size(file_size)})£¬³¬¹ı{max_size_mb}MBÏŞÖÆ]"
+                return f"[æ–‡ä»¶è¿‡å¤§({self._format_size(file_size)})ï¼Œè¶…è¿‡{max_size_mb}MBé™åˆ¶]"
             
-            # ÓÅÏÈ³¢ÊÔUTF-8ºÍGBK±àÂë
+            # ä¼˜å…ˆå°è¯•UTF-8å’ŒGBKç¼–ç 
             encodings_to_try = ['utf-8', 'gbk', 'gb2312', 'gb18030', 'big5', 'latin-1']
             
-            # Ê×ÏÈ¶ÁÈ¡¶ş½øÖÆÄÚÈİ
+            # é¦–å…ˆè¯»å–äºŒè¿›åˆ¶å†…å®¹
             with open(str(file_path), 'rb') as f:
                 raw_content = f.read()
             
-            # ³¢ÊÔ¸÷ÖÖ±àÂë
+            # å°è¯•å„ç§ç¼–ç 
             for encoding in encodings_to_try:
                 try:
                     content = raw_content.decode(encoding, errors='strict')
-                    # Èç¹ûÊÇÎÄ±¾ÎÄ¼ş£¬·µ»ØÄÚÈİ
+                    # å¦‚æœæ˜¯æ–‡æœ¬æ–‡ä»¶ï¼Œè¿”å›å†…å®¹
                     if self._is_text_file(content):
                         return content
                 except UnicodeDecodeError:
                     continue
             
-            # Èç¹ûÑÏ¸ñ½âÂëÊ§°Ü£¬³¢ÊÔ¿íËÉÄ£Ê½
+            # å¦‚æœä¸¥æ ¼è§£ç å¤±è´¥ï¼Œå°è¯•å®½æ¾æ¨¡å¼
             for encoding in encodings_to_try:
                 try:
                     content = raw_content.decode(encoding, errors='replace')
-                    # Èç¹ûÊÇÎÄ±¾ÎÄ¼ş£¬·µ»ØÄÚÈİ
+                    # å¦‚æœæ˜¯æ–‡æœ¬æ–‡ä»¶ï¼Œè¿”å›å†…å®¹
                     if self._is_text_file(content):
                         return content
                 except Exception:
                     continue
             
-            # Èç¹ûËùÓĞ±àÂë¶¼Ê§°Ü£¬·µ»Ø¶ş½øÖÆ±êÊ¶
-            return f"[¶ş½øÖÆÎÄ¼ş£¬´óĞ¡: {self._format_size(file_size)}]"
+            # å¦‚æœæ‰€æœ‰ç¼–ç éƒ½å¤±è´¥ï¼Œè¿”å›äºŒè¿›åˆ¶æ ‡è¯†
+            return f"[äºŒè¿›åˆ¶æ–‡ä»¶ï¼Œå¤§å°: {self._format_size(file_size)}]"
             
         except Exception as e:
-            return f"[¶ÁÈ¡´íÎó: {str(e)}]"
+            return f"[è¯»å–é”™è¯¯: {str(e)}]"
     
     def _read_file_content(self, file_path):
-        """¶ÁÈ¡ÎÄ¼şÄÚÈİ£¨¼æÈİ¾É°æ±¾£©"""
+        """è¯»å–æ–‡ä»¶å†…å®¹ï¼ˆå…¼å®¹æ—§ç‰ˆæœ¬ï¼‰"""
         return self._read_file_content_with_encoding(file_path)
     
     def _is_text_file(self, content):
-        """ÅĞ¶ÏÊÇ·ñÎªÎÄ±¾ÎÄ¼ş"""
+        """åˆ¤æ–­æ˜¯å¦ä¸ºæ–‡æœ¬æ–‡ä»¶"""
         if len(content) == 0:
             return True
         
-        # ¼ÆËã·ÇÎÄ±¾×Ö·ûµÄ±ÈÀı
+        # è®¡ç®—éæ–‡æœ¬å­—ç¬¦çš„æ¯”ä¾‹
         control_chars = sum(1 for c in content if ord(c) < 32 and c not in '\n\r\t\f')
-        return control_chars / len(content) < 0.3  # Ìá¸ßÈİÈÌ¶È
+        return control_chars / len(content) < 0.3  # æé«˜å®¹å¿åº¦
     
     def _format_size(self, size):
-        """¸ñÊ½»¯ÎÄ¼ş´óĞ¡"""
+        """æ ¼å¼åŒ–æ–‡ä»¶å¤§å°"""
         for unit in ['B', 'KB', 'MB', 'GB', 'TB']:
             if size < 1024.0:
                 return f"{size:.1f} {unit}"
@@ -494,72 +494,72 @@ class DirectoryScanner:
         return f"{size:.1f} PB"
     
     def _save_to_file(self, output_file, include_content):
-        """½«½á¹û±£´æµ½ÎÄ¼ş"""
+        """å°†ç»“æœä¿å­˜åˆ°æ–‡ä»¶"""
         try:
             with open(output_file, 'w', encoding='utf-8') as f:
                 f.write("=" * 80 + "\n")
-                f.write(f"Ä¿Â¼½á¹¹É¨Ãè±¨¸æ\n")
-                f.write(f"Éú³ÉÊ±¼ä: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-                f.write(f"É¨ÃèÄ¿Â¼: {self.source_dir}\n")
-                f.write(f"É¨ÃèÄ£Ê½: {'°üº¬ÎÄ¼şÄÚÈİ' if include_content else '½öÄ¿Â¼½á¹¹'}\n")
+                f.write(f"ç›®å½•ç»“æ„æ‰«ææŠ¥å‘Š\n")
+                f.write(f"ç”Ÿæˆæ—¶é—´: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+                f.write(f"æ‰«æç›®å½•: {self.source_dir}\n")
+                f.write(f"æ‰«ææ¨¡å¼: {'åŒ…å«æ–‡ä»¶å†…å®¹' if include_content else 'ä»…ç›®å½•ç»“æ„'}\n")
                 f.write("=" * 80 + "\n\n")
                 
-                # Ğ´Èë»ù±¾ĞÅÏ¢
+                # å†™å…¥åŸºæœ¬ä¿¡æ¯
                 for line in self.output_lines:
                     f.write(line + "\n")
                 
-                # Ğ´ÈëÄ¿Â¼½á¹¹
+                # å†™å…¥ç›®å½•ç»“æ„
                 f.write("\n" + "=" * 80 + "\n")
-                f.write("ÏêÏ¸Ä¿Â¼½á¹¹\n")
+                f.write("è¯¦ç»†ç›®å½•ç»“æ„\n")
                 f.write("=" * 80 + "\n")
                 self._write_tree_to_file(f, self.structure, "", True, include_content)
             
             return True
         except Exception as e:
-            print(f"±£´æÎÄ¼şÊ±³ö´í: {e}")
+            print(f"ä¿å­˜æ–‡ä»¶æ—¶å‡ºé”™: {e}")
             return False
     
     def _write_tree_to_file(self, file_obj, node, prefix, is_last, include_content):
-        """µİ¹éĞ´ÈëÊ÷ĞÎ½á¹¹µ½ÎÄ¼ş"""
-        # µ±Ç°½ÚµãµÄÏÔÊ¾
-        connector = "©¸©¤©¤ " if is_last else "©À©¤©¤ "
+        """é€’å½’å†™å…¥æ ‘å½¢ç»“æ„åˆ°æ–‡ä»¶"""
+        # å½“å‰èŠ‚ç‚¹çš„æ˜¾ç¤º
+        connector = "â””â”€â”€ " if is_last else "â”œâ”€â”€ "
         display_name = node['name']
         
-        # Ìí¼ÓÎÄ¼şÏêÇé
+        # æ·»åŠ æ–‡ä»¶è¯¦æƒ…
         details = []
         if node['type'] == 'file':
             if 'size_formatted' in node:
-                details.append(f"´óĞ¡: {node['size_formatted']}")
+                details.append(f"å¤§å°: {node['size_formatted']}")
             if 'extension' in node and node['extension']:
-                details.append(f"ÀàĞÍ: {node['extension']}")
+                details.append(f"ç±»å‹: {node['extension']}")
             if 'modified' in node:
-                details.append(f"ĞŞ¸Ä: {node['modified'][:10]}")
+                details.append(f"ä¿®æ”¹: {node['modified'][:10]}")
         
         if details:
             display_name += f" ({', '.join(details)})"
         
         file_obj.write(f"{prefix}{connector}{display_name}\n")
         
-        # Èç¹û°üº¬ÄÚÈİÇÒÊÇÎÄ¼ş£¬Ğ´ÈëÄÚÈİÔ¤ÀÀ
+        # å¦‚æœåŒ…å«å†…å®¹ä¸”æ˜¯æ–‡ä»¶ï¼Œå†™å…¥å†…å®¹é¢„è§ˆ
         if include_content and node['type'] == 'file' and 'content_preview' in node:
             content = node['content_preview']
-            content_prefix = prefix + ("    " if is_last else "©¦   ") + "    "
-            file_obj.write(f"{content_prefix}[ÎÄ¼şÄÚÈİ¿ªÊ¼]\n")
+            content_prefix = prefix + ("    " if is_last else "â”‚   ") + "    "
+            file_obj.write(f"{content_prefix}[æ–‡ä»¶å†…å®¹å¼€å§‹]\n")
             
-            # ·ÖĞĞĞ´ÈëÄÚÈİ - Ğ´ÈëÍêÕûÄÚÈİ
+            # åˆ†è¡Œå†™å…¥å†…å®¹ - å†™å…¥å®Œæ•´å†…å®¹
             lines = content.split('\n')
             for i, line in enumerate(lines):
                 file_obj.write(f"{content_prefix}{i+1:6d}: {line}\n")
             
-            # ÏÔÊ¾ÎÄ¼ş×ÜĞĞÊı
-            file_obj.write(f"{content_prefix}ÎÄ¼ş×ÜĞĞÊı: {len(lines)}\n")
-            file_obj.write(f"{content_prefix}[ÎÄ¼şÄÚÈİ½áÊø]\n")
+            # æ˜¾ç¤ºæ–‡ä»¶æ€»è¡Œæ•°
+            file_obj.write(f"{content_prefix}æ–‡ä»¶æ€»è¡Œæ•°: {len(lines)}\n")
+            file_obj.write(f"{content_prefix}[æ–‡ä»¶å†…å®¹ç»“æŸ]\n")
         
         if node['type'] == 'directory' and 'contents' in node:
-            # ¸üĞÂÇ°×º
-            new_prefix = prefix + ("    " if is_last else "©¦   ")
+            # æ›´æ–°å‰ç¼€
+            new_prefix = prefix + ("    " if is_last else "â”‚   ")
             
-            # Ğ´Èë×Ó½Úµã
+            # å†™å…¥å­èŠ‚ç‚¹
             contents = node['contents']
             for i, child in enumerate(contents):
                 is_last_child = (i == len(contents) - 1)
@@ -567,13 +567,13 @@ class DirectoryScanner:
 
 
 def parse_extensions(input_str):
-    """½âÎöÎÄ¼şÀ©Õ¹Ãû"""
+    """è§£ææ–‡ä»¶æ‰©å±•å"""
     if not input_str:
         return None
     
     extensions = set()
-    # Ìæ»»¸÷ÖÖ·Ö¸ô·ûÎª¶ººÅ
-    input_str = input_str.replace('£¬', ',').replace('£»', ',').replace(';', ',')
+    # æ›¿æ¢å„ç§åˆ†éš”ç¬¦ä¸ºé€—å·
+    input_str = input_str.replace('ï¼Œ', ',').replace('ï¼›', ',').replace(';', ',')
     parts = input_str.split(',')
     
     for part in parts:
@@ -587,182 +587,182 @@ def parse_extensions(input_str):
 
 
 def search_file_mode():
-    """ËÑË÷ÎÄ¼şÄ£Ê½ - ĞÂ¹¦ÄÜ"""
+    """æœç´¢æ–‡ä»¶æ¨¡å¼ - æ–°åŠŸèƒ½"""
     print("\n" + "=" * 60)
-    print("ÎÄ¼şËÑË÷ÓëÄÚÈİ¶ÁÈ¡¹¤¾ß")
+    print("æ–‡ä»¶æœç´¢ä¸å†…å®¹è¯»å–å·¥å…·")
     print("=" * 60)
-    print(f"µ±Ç°Ä¿Â¼: {os.getcwd()}")
+    print(f"å½“å‰ç›®å½•: {os.getcwd()}")
     print("=" * 60)
     
-    # 1. Ñ¯ÎÊÒªËÑË÷µÄÄ¿Â¼
-    print("\n1. Ñ¡ÔñÒªËÑË÷µÄÄ¿Â¼:")
-    print(f"   µ±Ç°Ä¿Â¼: {os.getcwd()}")
-    use_current = input("   ÊÇ·ñÊ¹ÓÃµ±Ç°Ä¿Â¼£¿(y/n): ").lower().strip()
+    # 1. è¯¢é—®è¦æœç´¢çš„ç›®å½•
+    print("\n1. é€‰æ‹©è¦æœç´¢çš„ç›®å½•:")
+    print(f"   å½“å‰ç›®å½•: {os.getcwd()}")
+    use_current = input("   æ˜¯å¦ä½¿ç”¨å½“å‰ç›®å½•ï¼Ÿ(y/n): ").lower().strip()
     
-    if use_current in ['y', 'yes', 'ÊÇ', '']:
+    if use_current in ['y', 'yes', 'æ˜¯', '']:
         source_dir = os.getcwd()
     else:
-        source_dir = input("   ÇëÊäÈëÒªËÑË÷µÄÄ¿Â¼¾ø¶ÔÂ·¾¶: ").strip()
+        source_dir = input("   è¯·è¾“å…¥è¦æœç´¢çš„ç›®å½•ç»å¯¹è·¯å¾„: ").strip()
         if not source_dir:
             source_dir = os.getcwd()
     
     if not os.path.isdir(source_dir):
-        print(f"´íÎó: Ä¿Â¼ '{source_dir}' ²»´æÔÚ")
+        print(f"é”™è¯¯: ç›®å½• '{source_dir}' ä¸å­˜åœ¨")
         return
     
-    # 2. Ñ¯ÎÊÒªËÑË÷µÄÎÄ¼şÃû
-    print("\n2. ÊäÈëÒªËÑË÷µÄÎÄ¼şÃû:")
-    print("   ×¢Òâ: ÊäÈëÎÄ¼şÃû²»´øÀ©Õ¹Ãû£¬»áËÑË÷ËùÓĞÍ¬ÃûÎÄ¼ş£¨²»Í¬À©Õ¹Ãû£©")
-    print("   Ê¾Àı: ÊäÈë 'config' »áËÑË÷ config.txt, config.json, config.py µÈ")
+    # 2. è¯¢é—®è¦æœç´¢çš„æ–‡ä»¶å
+    print("\n2. è¾“å…¥è¦æœç´¢çš„æ–‡ä»¶å:")
+    print("   æ³¨æ„: è¾“å…¥æ–‡ä»¶åä¸å¸¦æ‰©å±•åï¼Œä¼šæœç´¢æ‰€æœ‰åŒåæ–‡ä»¶ï¼ˆä¸åŒæ‰©å±•åï¼‰")
+    print("   ç¤ºä¾‹: è¾“å…¥ 'config' ä¼šæœç´¢ config.txt, config.json, config.py ç­‰")
     
-    search_name = input("   ÇëÊäÈëÒªËÑË÷µÄÎÄ¼şÃû: ").strip()
+    search_name = input("   è¯·è¾“å…¥è¦æœç´¢çš„æ–‡ä»¶å: ").strip()
     
     if not search_name:
-        print("´íÎó: ÎÄ¼şÃû²»ÄÜÎª¿Õ")
+        print("é”™è¯¯: æ–‡ä»¶åä¸èƒ½ä¸ºç©º")
         return
     
-    # 3. ´´½¨É¨ÃèÆ÷²¢ËÑË÷
+    # 3. åˆ›å»ºæ‰«æå™¨å¹¶æœç´¢
     scanner = DirectoryScanner(source_dir)
     success, output_file = scanner.search_and_select_files(search_name)
     
     if success:
-        print(f"\nËÑË÷Íê³É£¡½á¹ûÒÑ±£´æµ½: {output_file}")
+        print(f"\næœç´¢å®Œæˆï¼ç»“æœå·²ä¿å­˜åˆ°: {output_file}")
     else:
-        print("\nËÑË÷Ê§°Ü")
+        print("\næœç´¢å¤±è´¥")
 
 
 def interactive_mode():
-    """½»»¥Ê½Ä£Ê½ - ¼ò»¯°æ"""
+    """äº¤äº’å¼æ¨¡å¼ - ç®€åŒ–ç‰ˆ"""
     print("\n" + "=" * 60)
-    print("Ä¿Â¼½á¹¹É¨Ãè¹¤¾ß")
+    print("ç›®å½•ç»“æ„æ‰«æå·¥å…·")
     print("=" * 60)
-    print(f"µ±Ç°Ä¿Â¼: {os.getcwd()}")
+    print(f"å½“å‰ç›®å½•: {os.getcwd()}")
     print("=" * 60)
     
-    # Ñ¯ÎÊÑ¡ÔñÄÄÖÖ¹¦ÄÜ
-    print("\nÇëÑ¡Ôñ¹¦ÄÜ:")
-    print("   [1] É¨ÃèÄ¿Â¼½á¹¹")
-    print("   [2] ËÑË÷Ö¸¶¨ÎÄ¼ş²¢¶ÁÈ¡ÄÚÈİ")
+    # è¯¢é—®é€‰æ‹©å“ªç§åŠŸèƒ½
+    print("\nè¯·é€‰æ‹©åŠŸèƒ½:")
+    print("   [1] æ‰«æç›®å½•ç»“æ„")
+    print("   [2] æœç´¢æŒ‡å®šæ–‡ä»¶å¹¶è¯»å–å†…å®¹")
     
-    function_choice = input("\nÇëÑ¡Ôñ¹¦ÄÜ (1/2): ").strip()
+    function_choice = input("\nè¯·é€‰æ‹©åŠŸèƒ½ (1/2): ").strip()
     
     if function_choice == '2':
-        # Ê¹ÓÃĞÂ¹¦ÄÜ£ºËÑË÷ÎÄ¼ş
+        # ä½¿ç”¨æ–°åŠŸèƒ½ï¼šæœç´¢æ–‡ä»¶
         search_file_mode()
         return
     
-    # ¼ÌĞøÔ­ÓĞµÄÉ¨ÃèÄ¿Â¼¹¦ÄÜ
-    print("\n1. Ñ¡ÔñÒªÉ¨ÃèµÄÄ¿Â¼:")
-    print(f"   µ±Ç°Ä¿Â¼: {os.getcwd()}")
-    use_current = input("   ÊÇ·ñÊ¹ÓÃµ±Ç°Ä¿Â¼£¿(y/n): ").lower().strip()
+    # ç»§ç»­åŸæœ‰çš„æ‰«æç›®å½•åŠŸèƒ½
+    print("\n1. é€‰æ‹©è¦æ‰«æçš„ç›®å½•:")
+    print(f"   å½“å‰ç›®å½•: {os.getcwd()}")
+    use_current = input("   æ˜¯å¦ä½¿ç”¨å½“å‰ç›®å½•ï¼Ÿ(y/n): ").lower().strip()
     
-    if use_current in ['y', 'yes', 'ÊÇ', '']:
+    if use_current in ['y', 'yes', 'æ˜¯', '']:
         source_dir = os.getcwd()
     else:
-        source_dir = input("   ÇëÊäÈëÒªÉ¨ÃèµÄÄ¿Â¼¾ø¶ÔÂ·¾¶: ").strip()
+        source_dir = input("   è¯·è¾“å…¥è¦æ‰«æçš„ç›®å½•ç»å¯¹è·¯å¾„: ").strip()
         if not source_dir:
             source_dir = os.getcwd()
     
     if not os.path.isdir(source_dir):
-        print(f"´íÎó: Ä¿Â¼ '{source_dir}' ²»´æÔÚ")
+        print(f"é”™è¯¯: ç›®å½• '{source_dir}' ä¸å­˜åœ¨")
         return
     
-    # 2. Ñ¯ÎÊÑ¡ÔñÄÄÖÖÄ£Ê½
-    print("\n2. ÇëÑ¡ÔñÉ¨ÃèÄ£Ê½:")
-    print("   [1] ½öÉ¨ÃèÄ¿Â¼½á¹¹£¨²»¶ÁÈ¡ÎÄ¼şÄÚÈİ£©")
-    print("   [2] É¨ÃèÄ¿Â¼½á¹¹²¢¶ÁÈ¡ËùÓĞÎÄ¼şÄÚÈİ")
-    print("   [3] É¨ÃèÄ¿Â¼½á¹¹²¢¶ÁÈ¡ÌØ¶¨ÀàĞÍÎÄ¼şµÄÄÚÈİ")
-    print("   [4] ½öÉ¨ÃèPythonºÍÎÄ±¾ÎÄ¼ş (.py, .txt)")
-    print("   [5] ½öÉ¨ÃèÔ´´úÂëÎÄ¼ş (.py, .java, .c, .cpp, .js)")
-    print("   [6] ½öÉ¨ÃèÅäÖÃÎÄ¼ş (.json, .yaml, .yml, .xml, .ini)")
-    print("   [7] ½öÉ¨ÃèÎÄµµÎÄ¼ş (.md, .txt, .pdf, .doc, .docx)")
-    print("   [8] ½öÉ¨ÃèÍ¼Æ¬ÎÄ¼ş (.jpg, .jpeg, .png, .gif, .bmp)")
-    print("   [9] ×Ô¶¨ÒåÎÄ¼şÀàĞÍ")
+    # 2. è¯¢é—®é€‰æ‹©å“ªç§æ¨¡å¼
+    print("\n2. è¯·é€‰æ‹©æ‰«ææ¨¡å¼:")
+    print("   [1] ä»…æ‰«æç›®å½•ç»“æ„ï¼ˆä¸è¯»å–æ–‡ä»¶å†…å®¹ï¼‰")
+    print("   [2] æ‰«æç›®å½•ç»“æ„å¹¶è¯»å–æ‰€æœ‰æ–‡ä»¶å†…å®¹")
+    print("   [3] æ‰«æç›®å½•ç»“æ„å¹¶è¯»å–ç‰¹å®šç±»å‹æ–‡ä»¶çš„å†…å®¹")
+    print("   [4] ä»…æ‰«æPythonå’Œæ–‡æœ¬æ–‡ä»¶ (.py, .txt)")
+    print("   [5] ä»…æ‰«ææºä»£ç æ–‡ä»¶ (.py, .java, .c, .cpp, .js)")
+    print("   [6] ä»…æ‰«æé…ç½®æ–‡ä»¶ (.json, .yaml, .yml, .xml, .ini)")
+    print("   [7] ä»…æ‰«ææ–‡æ¡£æ–‡ä»¶ (.md, .txt, .pdf, .doc, .docx)")
+    print("   [8] ä»…æ‰«æå›¾ç‰‡æ–‡ä»¶ (.jpg, .jpeg, .png, .gif, .bmp)")
+    print("   [9] è‡ªå®šä¹‰æ–‡ä»¶ç±»å‹")
     
-    choice = input("\n   ÇëÑ¡ÔñÄ£Ê½ (1-9): ").strip()
+    choice = input("\n   è¯·é€‰æ‹©æ¨¡å¼ (1-9): ").strip()
     
     include_content = False
     content_extensions = None
-    choice_number = "1"  # Ä¬ÈÏ
+    choice_number = "1"  # é»˜è®¤
     
     if choice == '1':
         include_content = False
         content_extensions = None
         choice_number = "1"
-        print("   Ä£Ê½1: ½öÉ¨ÃèÄ¿Â¼½á¹¹")
+        print("   æ¨¡å¼1: ä»…æ‰«æç›®å½•ç»“æ„")
     elif choice == '2':
         include_content = True
         content_extensions = None
         choice_number = "2"
-        print("   Ä£Ê½2: É¨ÃèÄ¿Â¼²¢¶ÁÈ¡ËùÓĞÎÄ¼şÄÚÈİ")
+        print("   æ¨¡å¼2: æ‰«æç›®å½•å¹¶è¯»å–æ‰€æœ‰æ–‡ä»¶å†…å®¹")
     elif choice == '3':
         include_content = True
-        print("\n   ÇëÊäÈëÒª¶ÁÈ¡ÄÚÈİµÄÎÄ¼şÀ©Õ¹Ãû£¨ÒÔµã¿ªÍ·£¬¶à¸öÓÃ¶ººÅ·Ö¸ô£©")
-        print("   Ê¾Àı: .txt,.py,.md,.java")
-        ext_input = input("   ĞèÒª¶ÁÈ¡ÄÄĞ©ÀàĞÍµÄÎÄ¼şÄÚÈİ: ").strip()
+        print("\n   è¯·è¾“å…¥è¦è¯»å–å†…å®¹çš„æ–‡ä»¶æ‰©å±•åï¼ˆä»¥ç‚¹å¼€å¤´ï¼Œå¤šä¸ªç”¨é€—å·åˆ†éš”ï¼‰")
+        print("   ç¤ºä¾‹: .txt,.py,.md,.java")
+        ext_input = input("   éœ€è¦è¯»å–å“ªäº›ç±»å‹çš„æ–‡ä»¶å†…å®¹: ").strip()
         content_extensions = parse_extensions(ext_input)
         choice_number = "3"
         if content_extensions:
-            print(f"   Ä£Ê½3: ¶ÁÈ¡ÒÔÏÂÀàĞÍÎÄ¼ş: {', '.join(sorted(content_extensions))}")
+            print(f"   æ¨¡å¼3: è¯»å–ä»¥ä¸‹ç±»å‹æ–‡ä»¶: {', '.join(sorted(content_extensions))}")
     elif choice == '4':
         include_content = True
         content_extensions = {'.py', '.txt'}
         choice_number = "4"
-        print("   Ä£Ê½4: ½öÉ¨ÃèPythonºÍÎÄ±¾ÎÄ¼ş (.py, .txt)")
+        print("   æ¨¡å¼4: ä»…æ‰«æPythonå’Œæ–‡æœ¬æ–‡ä»¶ (.py, .txt)")
     elif choice == '5':
         include_content = True
         content_extensions = {'.py', '.java', '.c', '.cpp', '.js', '.ts', '.cs', '.go', '.rs'}
         choice_number = "5"
-        print("   Ä£Ê½5: ½öÉ¨ÃèÔ´´úÂëÎÄ¼ş")
+        print("   æ¨¡å¼5: ä»…æ‰«ææºä»£ç æ–‡ä»¶")
     elif choice == '6':
         include_content = True
         content_extensions = {'.json', '.yaml', '.yml', '.xml', '.ini', '.cfg, .conf', '.properties'}
         choice_number = "6"
-        print("   Ä£Ê½6: ½öÉ¨ÃèÅäÖÃÎÄ¼ş")
+        print("   æ¨¡å¼6: ä»…æ‰«æé…ç½®æ–‡ä»¶")
     elif choice == '7':
         include_content = True
         content_extensions = {'.md', '.txt', '.pdf', '.doc', '.docx', '.rtf', '.odt'}
         choice_number = "7"
-        print("   Ä£Ê½7: ½öÉ¨ÃèÎÄµµÎÄ¼ş")
+        print("   æ¨¡å¼7: ä»…æ‰«ææ–‡æ¡£æ–‡ä»¶")
     elif choice == '8':
-        include_content = False  # Í¼Æ¬ÎÄ¼ş²»¶ÁÈ¡ÄÚÈİ
+        include_content = False  # å›¾ç‰‡æ–‡ä»¶ä¸è¯»å–å†…å®¹
         content_extensions = {'.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tiff', '.svg'}
         choice_number = "8"
-        print("   Ä£Ê½8: ½öÉ¨ÃèÍ¼Æ¬ÎÄ¼ş£¨²»¶ÁÈ¡ÄÚÈİ£©")
+        print("   æ¨¡å¼8: ä»…æ‰«æå›¾ç‰‡æ–‡ä»¶ï¼ˆä¸è¯»å–å†…å®¹ï¼‰")
     elif choice == '9':
         include_content = True
-        print("\n   Çë×Ô¶¨ÒåÒªÉ¨ÃèµÄÎÄ¼şÀàĞÍ:")
-        print("   ¸ñÊ½: À©Õ¹Ãû1,À©Õ¹Ãû2,... »ò À©Õ¹Ãû1 À©Õ¹Ãû2 ...")
-        print("   Ê¾Àı1: .py,.java,.cpp")
-        print("   Ê¾Àı2: .py .java .cpp")
-        ext_input = input("   ÇëÊäÈëÎÄ¼şÀ©Õ¹Ãû: ").strip()
+        print("\n   è¯·è‡ªå®šä¹‰è¦æ‰«æçš„æ–‡ä»¶ç±»å‹:")
+        print("   æ ¼å¼: æ‰©å±•å1,æ‰©å±•å2,... æˆ– æ‰©å±•å1 æ‰©å±•å2 ...")
+        print("   ç¤ºä¾‹1: .py,.java,.cpp")
+        print("   ç¤ºä¾‹2: .py .java .cpp")
+        ext_input = input("   è¯·è¾“å…¥æ–‡ä»¶æ‰©å±•å: ").strip()
         content_extensions = parse_extensions(ext_input)
         choice_number = "9"
         if content_extensions:
-            print(f"   Ä£Ê½9: ×Ô¶¨ÒåÀàĞÍ: {', '.join(sorted(content_extensions))}")
+            print(f"   æ¨¡å¼9: è‡ªå®šä¹‰ç±»å‹: {', '.join(sorted(content_extensions))}")
     else:
-        print("   ÎŞĞ§Ñ¡Ôñ£¬Ê¹ÓÃÄ¬ÈÏÄ£Ê½1")
+        print("   æ— æ•ˆé€‰æ‹©ï¼Œä½¿ç”¨é»˜è®¤æ¨¡å¼1")
         include_content = False
         choice_number = "1"
     
-    # 3. ÏÔÊ¾ÅäÖÃĞÅÏ¢²¢¿ªÊ¼É¨Ãè
+    # 3. æ˜¾ç¤ºé…ç½®ä¿¡æ¯å¹¶å¼€å§‹æ‰«æ
     print("\n" + "=" * 60)
-    print("É¨ÃèÅäÖÃ:")
-    print(f"   Ä¿Â¼: {source_dir}")
-    print(f"   Ä£Ê½: Ä£Ê½{choice_number}")
-    print(f"   ÄÚÈİ: {'¶ÁÈ¡ÎÄ¼şÄÚÈİ' if include_content else '½öÄ¿Â¼½á¹¹'}")
+    print("æ‰«æé…ç½®:")
+    print(f"   ç›®å½•: {source_dir}")
+    print(f"   æ¨¡å¼: æ¨¡å¼{choice_number}")
+    print(f"   å†…å®¹: {'è¯»å–æ–‡ä»¶å†…å®¹' if include_content else 'ä»…ç›®å½•ç»“æ„'}")
     if content_extensions:
-        print(f"   ÀàĞÍ: {', '.join(sorted(content_extensions))}")
+        print(f"   ç±»å‹: {', '.join(sorted(content_extensions))}")
     print("=" * 60)
     
-    confirm = input("\nÊÇ·ñ¿ªÊ¼É¨Ãè£¿(y/n): ").lower().strip()
-    if confirm not in ['y', 'yes', 'ÊÇ']:
-        print("É¨ÃèÒÑÈ¡Ïû")
+    confirm = input("\næ˜¯å¦å¼€å§‹æ‰«æï¼Ÿ(y/n): ").lower().strip()
+    if confirm not in ['y', 'yes', 'æ˜¯']:
+        print("æ‰«æå·²å–æ¶ˆ")
         return
     
-    print("\n¿ªÊ¼É¨Ãè...")
+    print("\nå¼€å§‹æ‰«æ...")
     
-    # ´´½¨É¨ÃèÆ÷²¢É¨Ãè
+    # åˆ›å»ºæ‰«æå™¨å¹¶æ‰«æ
     scanner = DirectoryScanner(source_dir)
     success, output_file = scanner.scan_directory_structure(
         include_content=include_content,
@@ -771,25 +771,25 @@ def interactive_mode():
     )
     
     if success:
-        print(f"\nÉ¨ÃèÍê³É£¡ÎÄ¼şÒÑ±£´æÎª: {output_file}")
+        print(f"\næ‰«æå®Œæˆï¼æ–‡ä»¶å·²ä¿å­˜ä¸º: {output_file}")
     else:
-        print("\nÉ¨ÃèÊ§°Ü")
+        print("\næ‰«æå¤±è´¥")
 
 
 def quick_scan_mode():
-    """¿ìËÙÉ¨ÃèÄ£Ê½ - Ê¹ÓÃÄ¬ÈÏ²ÎÊı"""
-    print("\n¿ìËÙÉ¨ÃèÄ£Ê½")
+    """å¿«é€Ÿæ‰«ææ¨¡å¼ - ä½¿ç”¨é»˜è®¤å‚æ•°"""
+    print("\nå¿«é€Ÿæ‰«ææ¨¡å¼")
     print("-" * 40)
-    print(f"É¨ÃèÄ¿Â¼: {os.getcwd()}")
-    print("Ä£Ê½: ½öÄ¿Â¼½á¹¹ (Ä£Ê½1)")
+    print(f"æ‰«æç›®å½•: {os.getcwd()}")
+    print("æ¨¡å¼: ä»…ç›®å½•ç»“æ„ (æ¨¡å¼1)")
     print("-" * 40)
     
-    confirm = input("ÊÇ·ñ¿ªÊ¼É¨Ãè£¿(y/n): ").lower().strip()
-    if confirm not in ['y', 'yes', 'ÊÇ']:
-        print("É¨ÃèÒÑÈ¡Ïû")
+    confirm = input("æ˜¯å¦å¼€å§‹æ‰«æï¼Ÿ(y/n): ").lower().strip()
+    if confirm not in ['y', 'yes', 'æ˜¯']:
+        print("æ‰«æå·²å–æ¶ˆ")
         return
     
-    print("\n¿ªÊ¼É¨Ãè...")
+    print("\nå¼€å§‹æ‰«æ...")
     
     scanner = DirectoryScanner()
     success, output_file = scanner.scan_directory_structure(
@@ -799,92 +799,92 @@ def quick_scan_mode():
     )
     
     if success:
-        print(f"\nÉ¨ÃèÍê³É£¡ÎÄ¼şÒÑ±£´æÎª: {output_file}")
+        print(f"\næ‰«æå®Œæˆï¼æ–‡ä»¶å·²ä¿å­˜ä¸º: {output_file}")
     else:
-        print("\nÉ¨ÃèÊ§°Ü")
+        print("\næ‰«æå¤±è´¥")
 
 
 def command_line_mode():
-    """ÃüÁîĞĞÄ£Ê½"""
+    """å‘½ä»¤è¡Œæ¨¡å¼"""
     import argparse
     
     parser = argparse.ArgumentParser(
-        description='Ä¿Â¼½á¹¹É¨Ãè¹¤¾ß - Ö§³ÖÎÄ¼şËÑË÷',
+        description='ç›®å½•ç»“æ„æ‰«æå·¥å…· - æ”¯æŒæ–‡ä»¶æœç´¢',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
-Ê¹ÓÃÊ¾Àı:
-  %(prog)s                     # Æô¶¯½»»¥Ê½Ä£Ê½
-  %(prog)s --quick            # ¿ìËÙÉ¨Ãèµ±Ç°Ä¿Â¼£¨Ä£Ê½1£©
-  %(prog)s C:/MyProject -m 2  # É¨ÃèÖ¸¶¨Ä¿Â¼£¨Ä£Ê½2£©
-  %(prog)s -m 3 -e .py,.txt   # É¨Ãèµ±Ç°Ä¿Â¼£¨Ä£Ê½3£©²¢¶ÁÈ¡Ö¸¶¨ÎÄ¼ş
-  %(prog)s --search config    # ËÑË÷ÃûÎªconfigµÄÎÄ¼ş²¢¶ÁÈ¡ÄÚÈİ
+ä½¿ç”¨ç¤ºä¾‹:
+  %(prog)s                     # å¯åŠ¨äº¤äº’å¼æ¨¡å¼
+  %(prog)s --quick            # å¿«é€Ÿæ‰«æå½“å‰ç›®å½•ï¼ˆæ¨¡å¼1ï¼‰
+  %(prog)s C:/MyProject -m 2  # æ‰«ææŒ‡å®šç›®å½•ï¼ˆæ¨¡å¼2ï¼‰
+  %(prog)s -m 3 -e .py,.txt   # æ‰«æå½“å‰ç›®å½•ï¼ˆæ¨¡å¼3ï¼‰å¹¶è¯»å–æŒ‡å®šæ–‡ä»¶
+  %(prog)s --search config    # æœç´¢åä¸ºconfigçš„æ–‡ä»¶å¹¶è¯»å–å†…å®¹
   
-Ä£Ê½ËµÃ÷:
-  1: ½öÄ¿Â¼½á¹¹   2: ËùÓĞÎÄ¼şÄÚÈİ   3: ×Ô¶¨ÒåÀàĞÍ
-  4: Python/ÎÄ±¾  5: Ô´´úÂëÎÄ¼ş     6: ÅäÖÃÎÄ¼ş
-  7: ÎÄµµÎÄ¼ş     8: Í¼Æ¬ÎÄ¼ş       9: ÍêÈ«×Ô¶¨Òå
+æ¨¡å¼è¯´æ˜:
+  1: ä»…ç›®å½•ç»“æ„   2: æ‰€æœ‰æ–‡ä»¶å†…å®¹   3: è‡ªå®šä¹‰ç±»å‹
+  4: Python/æ–‡æœ¬  5: æºä»£ç æ–‡ä»¶     6: é…ç½®æ–‡ä»¶
+  7: æ–‡æ¡£æ–‡ä»¶     8: å›¾ç‰‡æ–‡ä»¶       9: å®Œå…¨è‡ªå®šä¹‰
         """
     )
     
     parser.add_argument('directory', nargs='?', default=None,
-                       help='ÒªÉ¨ÃèµÄÄ¿Â¼£¨Ä¬ÈÏ: µ±Ç°Ä¿Â¼£©')
+                       help='è¦æ‰«æçš„ç›®å½•ï¼ˆé»˜è®¤: å½“å‰ç›®å½•ï¼‰')
     
     parser.add_argument('-m', '--mode', type=int, choices=range(1, 10), default=1,
-                       help='É¨ÃèÄ£Ê½ (1-9£¬Ä¬ÈÏ: 1)')
+                       help='æ‰«ææ¨¡å¼ (1-9ï¼Œé»˜è®¤: 1)')
     
     parser.add_argument('-e', '--ext', type=str, default='',
-                       help='Ä£Ê½3»ò9Ê±£¬Ö¸¶¨ÎÄ¼şÀ©Õ¹Ãû£¨¶à¸öÓÃ¶ººÅ·Ö¸ô£©')
+                       help='æ¨¡å¼3æˆ–9æ—¶ï¼ŒæŒ‡å®šæ–‡ä»¶æ‰©å±•åï¼ˆå¤šä¸ªç”¨é€—å·åˆ†éš”ï¼‰')
     
     parser.add_argument('--search', type=str, metavar='FILENAME',
-                       help='ËÑË÷Ö¸¶¨ÎÄ¼şÃû£¨²»´øÀ©Õ¹Ãû£©²¢¶ÁÈ¡ÄÚÈİ')
+                       help='æœç´¢æŒ‡å®šæ–‡ä»¶åï¼ˆä¸å¸¦æ‰©å±•åï¼‰å¹¶è¯»å–å†…å®¹')
     
     parser.add_argument('--quick', action='store_true',
-                       help='¿ìËÙÄ£Ê½£¨Ê¹ÓÃÄ£Ê½1É¨Ãèµ±Ç°Ä¿Â¼£©')
+                       help='å¿«é€Ÿæ¨¡å¼ï¼ˆä½¿ç”¨æ¨¡å¼1æ‰«æå½“å‰ç›®å½•ï¼‰')
     
     parser.add_argument('--max-size', type=int, default=50,
-                       help='×î´ó¶ÁÈ¡ÎÄ¼ş´óĞ¡(MB)£¬Ä¬ÈÏ50MB')
+                       help='æœ€å¤§è¯»å–æ–‡ä»¶å¤§å°(MB)ï¼Œé»˜è®¤50MB')
     
     args = parser.parse_args()
     
-    # ¿ìËÙÄ£Ê½
+    # å¿«é€Ÿæ¨¡å¼
     if args.quick:
         quick_scan_mode()
         return
     
-    # Èç¹ûÖ¸¶¨ÁËËÑË÷Ä£Ê½
+    # å¦‚æœæŒ‡å®šäº†æœç´¢æ¨¡å¼
     if args.search:
         source_dir = args.directory if args.directory else os.getcwd()
         
         if not os.path.isdir(source_dir):
-            print(f"´íÎó: Ä¿Â¼ '{source_dir}' ²»´æÔÚ")
+            print(f"é”™è¯¯: ç›®å½• '{source_dir}' ä¸å­˜åœ¨")
             sys.exit(1)
         
-        print(f"ËÑË÷ÎÄ¼ş: '{args.search}'")
-        print(f"ËÑË÷Ä¿Â¼: {source_dir}")
+        print(f"æœç´¢æ–‡ä»¶: '{args.search}'")
+        print(f"æœç´¢ç›®å½•: {source_dir}")
         
         scanner = DirectoryScanner(source_dir)
         success, output_file = scanner.search_and_select_files(args.search)
         
         if success:
-            print(f"\nËÑË÷Íê³É£¡ÎÄ¼şÒÑ±£´æÎª: {output_file}")
+            print(f"\næœç´¢å®Œæˆï¼æ–‡ä»¶å·²ä¿å­˜ä¸º: {output_file}")
         else:
-            print("\nËÑË÷Ê§°Ü")
+            print("\næœç´¢å¤±è´¥")
         
         return
     
-    # Èç¹ûÃ»ÓĞÈÎºÎ²ÎÊı£¬Ê¹ÓÃ½»»¥Ê½Ä£Ê½
+    # å¦‚æœæ²¡æœ‰ä»»ä½•å‚æ•°ï¼Œä½¿ç”¨äº¤äº’å¼æ¨¡å¼
     if len(sys.argv) == 1:
         interactive_mode()
         return
     
-    # ÃüÁîĞĞÄ£Ê½
+    # å‘½ä»¤è¡Œæ¨¡å¼
     source_dir = args.directory if args.directory else os.getcwd()
     
     if not os.path.isdir(source_dir):
-        print(f"´íÎó: Ä¿Â¼ '{source_dir}' ²»´æÔÚ")
+        print(f"é”™è¯¯: ç›®å½• '{source_dir}' ä¸å­˜åœ¨")
         sys.exit(1)
     
-    # ¸ù¾İÄ£Ê½ÉèÖÃ²ÎÊı
+    # æ ¹æ®æ¨¡å¼è®¾ç½®å‚æ•°
     include_content = False
     content_extensions = None
     
@@ -899,7 +899,7 @@ def command_line_mode():
         if args.ext:
             content_extensions = parse_extensions(args.ext)
         else:
-            print("Ä£Ê½3ĞèÒªÖ¸¶¨ÎÄ¼şÀ©Õ¹Ãû (-e ²ÎÊı)")
+            print("æ¨¡å¼3éœ€è¦æŒ‡å®šæ–‡ä»¶æ‰©å±•å (-e å‚æ•°)")
             sys.exit(1)
     elif args.mode == 4:
         include_content = True
@@ -921,12 +921,12 @@ def command_line_mode():
         if args.ext:
             content_extensions = parse_extensions(args.ext)
         else:
-            print("Ä£Ê½9ĞèÒªÖ¸¶¨ÎÄ¼şÀ©Õ¹Ãû (-e ²ÎÊı)")
+            print("æ¨¡å¼9éœ€è¦æŒ‡å®šæ–‡ä»¶æ‰©å±•å (-e å‚æ•°)")
             sys.exit(1)
     
-    print(f"¿ªÊ¼É¨Ãè...")
-    print(f"Ä¿Â¼: {source_dir}")
-    print(f"Ä£Ê½: {args.mode}")
+    print(f"å¼€å§‹æ‰«æ...")
+    print(f"ç›®å½•: {source_dir}")
+    print(f"æ¨¡å¼: {args.mode}")
     
     scanner = DirectoryScanner(source_dir)
     success, output_file = scanner.scan_directory_structure(
@@ -936,25 +936,25 @@ def command_line_mode():
     )
     
     if success:
-        print(f"\nÉ¨ÃèÍê³É£¡ÎÄ¼şÒÑ±£´æÎª: {output_file}")
+        print(f"\næ‰«æå®Œæˆï¼æ–‡ä»¶å·²ä¿å­˜ä¸º: {output_file}")
     else:
-        print("\nÉ¨ÃèÊ§°Ü")
+        print("\næ‰«æå¤±è´¥")
 
 
 def main():
-    """Ö÷³ÌĞò"""
+    """ä¸»ç¨‹åº"""
     try:
-        # ¼ì²éÃüÁîĞĞ²ÎÊı
+        # æ£€æŸ¥å‘½ä»¤è¡Œå‚æ•°
         if len(sys.argv) > 1:
-            # Èç¹ûÓĞ²ÎÊı£¬Ê¹ÓÃÃüÁîĞĞÄ£Ê½
+            # å¦‚æœæœ‰å‚æ•°ï¼Œä½¿ç”¨å‘½ä»¤è¡Œæ¨¡å¼
             command_line_mode()
         else:
-            # Ã»ÓĞ²ÎÊı£¬Ê¹ÓÃ½»»¥Ê½Ä£Ê½
+            # æ²¡æœ‰å‚æ•°ï¼Œä½¿ç”¨äº¤äº’å¼æ¨¡å¼
             interactive_mode()
     except KeyboardInterrupt:
-        print("\n\n³ÌĞò±»ÓÃ»§ÖĞ¶Ï")
+        print("\n\nç¨‹åºè¢«ç”¨æˆ·ä¸­æ–­")
     except Exception as e:
-        print(f"\n³ÌĞòÖ´ĞĞ³ö´í: {e}")
+        print(f"\nç¨‹åºæ‰§è¡Œå‡ºé”™: {e}")
         import traceback
         traceback.print_exc()
 
