@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>木构之骨 - 中国古建筑结构可视化</title>
+    <link rel="stylesheet" href="../css/Wood-Spirit.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D可视化区域 -->
+      <div id="viewer" class="viewer" aria-label="3D建筑结构可视化">
+        <!-- 步骤引导叠加层 -->
+        <div id="step-overlay" class="step-overlay">
+          <div class="step-card">
+            <h3 id="step-title">步骤1：放置立柱</h3>
+            <p id="step-description">
+              将立柱放置在标有<span class="highlight">蓝色标记</span>的位置
+            </p>
+            <div class="step-progress">
+              <span class="current-step">步骤 1/8</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 12.5%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 侧边栏：构件库和工具 -->
+      <aside class="sidebar" aria-label="构建工具">
+        <header class="sidebar-header">
+          <h1>木构之骨</h1>
+          <p class="subtitle">穿斗式结构搭建</p>
+        </header>
+
+        <!-- 构件库 -->
+        <section class="panel component-library">
+          <h2>🏛️ 构件库</h2>
+          <div class="components-grid">
+            <div class="component-item" data-type="column" draggable="true">
+              <div class="component-icon column-icon"></div>
+              <span class="component-name">立柱</span>
+              <span class="component-count" id="column-count">0/4</span>
+            </div>
+            <div class="component-item" data-type="beam" draggable="true">
+              <div class="component-icon beam-icon"></div>
+              <span class="component-name">大梁</span>
+              <span class="component-count" id="beam-count">0/3</span>
+            </div>
+            <div class="component-item" data-type="lintel" draggable="true">
+              <div class="component-icon lintel-icon"></div>
+              <span class="component-name">穿枋</span>
+              <span class="component-count" id="lintel-count">0/6</span>
+            </div>
+            <div class="component-item" data-type="purlin" draggable="true">
+              <div class="component-icon purlin-icon"></div>
+              <span class="component-name">檩条</span>
+              <span class="component-count" id="purlin-count">0/5</span>
+            </div>
+          </div>
+          <p class="hint">将构件拖拽到3D区域，或点击下方按钮自动放置</p>
+        </section>
+
+        <!-- 步骤指南 -->
+        <section class="panel step-guide">
+          <h2>📋 搭建步骤</h2>
+          <ol id="steps-list">
+            <li class="active">1. 放置四角立柱</li>
+            <li>2. 放置中央立柱</li>
+            <li>3. 安装底层穿枋</li>
+            <li>4. 安装二层穿枋</li>
+            <li>5. 放置大梁</li>
+            <li>6. 安装檩条</li>
+            <li>7. 安装斜撑</li>
+            <li>8. 完成结构</li>
+          </ol>
+          <div class="step-actions">
+            <button id="prev-step" class="btn-secondary">上一步</button>
+            <button id="next-step" class="btn-primary">下一步</button>
+            <button id="auto-place" class="btn-help">自动放置</button>
+          </div>
+        </section>
+
+        <!-- 知识点卡片 -->
+        <section class="panel knowledge-card hidden" id="knowledge-card">
+          <h2 id="knowledge-title">立柱的作用</h2>
+          <p id="knowledge-content">
+            在穿斗式结构中，立柱承载着整个屋架的重量，是建筑的"骨"。
+          </p>
+          <div class="knowledge-footer">
+            <button id="close-knowledge" class="btn-small">知道了</button>
+          </div>
+        </section>
+
+        <footer class="credits">
+          <small>中国大学生计算机设计大赛 · 信息可视化赛道</small>
+        </footer>
+      </aside>
+    </div>
+
+    <!-- 主JavaScript文件 -->
+    <script src="../js/libs/three.min.js"></script>
+    <script src="../js/libs/OrbitControls.min.js"></script>
+    <script src="../js/Wood-Spirit.js"></script>
+  </body>
+</html>

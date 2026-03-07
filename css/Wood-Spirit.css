@@ -1,0 +1,394 @@
+/* 木构之骨 - 中国传统建筑可视化样式 */
+:root {
+  /* 中国传统色彩 */
+  --color-primary: #8b4513; /* 木色 */
+  --color-secondary: #a0522d; /* 深木色 */
+  --color-accent: #b8860b; /* 金色 */
+  --color-highlight: #1e90ff; /* 高亮蓝色 */
+  --color-bg: #f8f5f0; /* 宣纸色 */
+  --color-panel: #ffffff;
+  --color-text: #333333;
+  --color-muted: #666666;
+  --color-success: #28a745;
+  --color-grid: #e6dcc3;
+
+  --gap: 16px;
+  font-family: "Microsoft YaHei", "SimSun", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  gap: var(--gap);
+  padding: var(--gap);
+}
+
+/* 3D视图区域 */
+.viewer {
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 300px;
+  background: linear-gradient(180deg, #e6dcc3 0%, #d4c9ac 100%);
+  position: relative;
+  box-shadow: 0 8px 32px rgba(139, 69, 19, 0.15);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+/* 步骤引导叠加层 */
+.step-overlay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.step-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 16px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-left: 5px solid var(--color-accent);
+  min-width: 280px;
+  backdrop-filter: blur(10px);
+}
+
+.step-card h3 {
+  margin: 0 0 8px 0;
+  color: var(--color-primary);
+  font-size: 18px;
+}
+
+.step-card p {
+  margin: 0 0 12px 0;
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.highlight {
+  color: var(--color-highlight);
+  font-weight: bold;
+}
+
+.step-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.current-step {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.progress-bar {
+  height: 6px;
+  background: rgba(139, 69, 19, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transition: width 0.3s ease;
+}
+
+/* 侧边栏 */
+.sidebar {
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.sidebar-header {
+  background: var(--color-panel);
+  padding: 16px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.08);
+}
+
+.sidebar-header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+.subtitle {
+  margin: 4px 0 0 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* 构件库 */
+.component-library {
+  background: var(--color-panel);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.08);
+}
+
+.component-library h2 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  color: var(--color-primary);
+}
+
+.components-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.component-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  background: #f9f7f3;
+  border: 2px dashed rgba(139, 69, 19, 0.2);
+  border-radius: 8px;
+  cursor: grab;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.component-item:hover {
+  border-color: var(--color-accent);
+  background: #fffefb;
+  transform: translateY(-2px);
+}
+
+.component-item.dragging {
+  opacity: 0.7;
+  border-style: solid;
+}
+
+.component-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+}
+
+.column-icon {
+  background: linear-gradient(135deg, #8b4513, #a0522d);
+}
+
+.beam-icon {
+  background: linear-gradient(135deg, #a0522d, #b8860b);
+}
+
+.lintel-icon {
+  background: linear-gradient(135deg, #b8860b, #d2691e);
+}
+
+.purlin-icon {
+  background: linear-gradient(135deg, #d2691e, #cd853f);
+}
+
+.component-name {
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.component-count {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* 步骤指南 */
+.step-guide {
+  background: var(--color-panel);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.08);
+}
+
+.step-guide h2 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  color: var(--color-primary);
+}
+
+#steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+#steps-list li {
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background: #f9f7f3;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+#steps-list li.active {
+  background: #fff8e1;
+  border-left-color: var(--color-accent);
+  font-weight: bold;
+}
+
+#steps-list li.completed {
+  background: #f0f9f0;
+  border-left-color: var(--color-success);
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.step-actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  color: white;
+  flex: 1;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+}
+
+.btn-secondary {
+  background: #f0f0f0;
+  color: var(--color-text);
+  flex: 1;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+.btn-help {
+  background: var(--color-highlight);
+  color: white;
+  flex: 1;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* 知识点卡片 */
+.knowledge-card {
+  background: var(--color-panel);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(139, 69, 19, 0.2);
+  border-top: 4px solid var(--color-accent);
+}
+
+.knowledge-card.hidden {
+  display: none;
+}
+
+.knowledge-card h2 {
+  margin: 0 0 12px 0;
+  color: var(--color-primary);
+  font-size: 18px;
+}
+
+.knowledge-card p {
+  margin: 0 0 16px 0;
+  line-height: 1.6;
+}
+
+.knowledge-footer {
+  text-align: right;
+}
+
+/* 响应式设计 */
+@media (max-width: 900px) {
+  #app {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .sidebar {
+    width: 100%;
+    order: 1;
+  }
+
+  .viewer {
+    height: 60vh;
+    order: 0;
+  }
+
+  .step-overlay {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin-bottom: 10px;
+  }
+
+  .step-card {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .components-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .step-actions {
+    flex-direction: column;
+  }
+}
+
+/* 工具提示 */
+.hint {
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.credits {
+  color: var(--color-muted);
+  font-size: 11px;
+  text-align: center;
+  padding: 8px;
+  margin-top: auto;
+}
