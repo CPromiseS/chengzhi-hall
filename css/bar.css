@@ -1,0 +1,179 @@
+/* ========== bar.css - 徽派建筑顶端导航栏样式 ========== */
+/* 完全独立，不影响原有页面内容 */
+
+/* 导航栏容器 */
+.huizhou-topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(35, 45, 55, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    border-bottom: 1px solid rgba(200, 180, 140, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px 0 40px;
+    color: #f0ebdf;
+    font-family: "Microsoft YaHei", "思源黑体", "PingFang SC", sans-serif;
+}
+
+/* 左侧品牌标识 */
+.huizhou-topnav .brand {
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 8px;
+    color: #e9d7b4;
+    font-family: "STKaiti", "楷体", serif;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    white-space: nowrap;
+    border-right: 1px solid rgba(230, 210, 170, 0.3);
+    padding-right: 30px;
+    margin-right: 20px;
+}
+
+/* 导航菜单容器 */
+.huizhou-topnav .nav-menu {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    flex: 1;
+    justify-content: center;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 一级菜单项 */
+.huizhou-topnav .nav-item {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    list-style: none;
+}
+
+/* 一级链接 */
+.huizhou-topnav .nav-item > a {
+    display: flex;
+    align-items: center;
+    color: #f0ebdf;
+    font-size: 20px;
+    font-weight: 500;
+    padding: 0 8px;
+    height: 100%;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* 一级悬停效果 */
+.huizhou-topnav .nav-item:hover > a {
+    border-bottom-color: #c9aa7f;
+    color: #fffae9;
+    background: rgba(78, 98, 113, 0.2);
+    border-radius: 4px 4px 0 0;
+}
+
+/* 右侧小箭头 */
+.huizhou-topnav .nav-item > a::after {
+    content: "▼";
+    font-size: 14px;
+    margin-left: 8px;
+    color: #b8a07c;
+    transition: transform 0.2s;
+}
+
+.huizhou-topnav .nav-item:hover > a::after {
+    transform: rotate(180deg);
+    color: #ecd8b0;
+}
+
+/* 二级下拉菜单 */
+.huizhou-topnav .dropdown {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    min-width: 200px;
+    background: rgba(42, 56, 68, 0.95);
+    backdrop-filter: blur(5px);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 15px 30px -8px rgba(0, 0, 0, 0.5);
+    padding: 12px 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+    border-top: 2px solid #c9aa7f;
+    z-index: 10001;
+    text-align: left;
+    list-style: none;
+    margin: 0;
+}
+
+/* 显示二级菜单 */
+.huizhou-topnav .nav-item:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 二级菜单项 */
+.huizhou-topnav .dropdown li {
+    width: 100%;
+    list-style: none;
+}
+
+.huizhou-topnav .dropdown li a {
+    display: block;
+    padding: 12px 24px;
+    color: #ddd5c6;
+    font-size: 18px;
+    white-space: nowrap;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+    background: transparent;
+}
+
+.huizhou-topnav .dropdown li a:hover {
+    background: rgba(120, 140, 160, 0.3);
+    color: #fff6e5;
+    border-left-color: #c9aa7f;
+    padding-left: 30px;
+}
+
+/* 三角指示 */
+.huizhou-topnav .dropdown::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 8px solid #c9aa7f;
+}
+
+/* 右侧占位符（保持平衡） */
+.huizhou-topnav .right-placeholder {
+    width: 100px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 确保body有适当的顶部内边距，避免导航栏遮挡内容 */
+body {
+    padding-top: 80px;
+    margin: 0;
+}
