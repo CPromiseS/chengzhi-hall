@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徽州木雕 · 匠心入木</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 外部 CSS 文件 -->
+    <link rel="stylesheet" href="../css/木雕.css">
+</head>
+<body>
+    <!-- 右侧浮动导航 (更小巧) -->
+    <div class="floating-nav">
+        <a href="#carousel" class="nav-dot" data-label="展示"><i class="fas fa-images"></i></a>
+        <a href="#intro" class="nav-dot" data-label="简介"><i class="fas fa-info"></i></a>
+        <a href="#history" class="nav-dot" data-label="历史"><i class="fas fa-timeline"></i></a>
+        <a href="#subject" class="nav-dot" data-label="题材"><i class="fas fa-pagelines"></i></a>
+        <a href="#pattern" class="nav-dot" data-label="纹样"><i class="fas fa-shapes"></i></a>
+        <a href="#tech" class="nav-dot" data-label="技法"><i class="fas fa-crop-alt"></i></a>
+        <a href="#craft" class="nav-dot" data-label="工艺"><i class="fas fa-hammer"></i></a>
+    </div>
+
+    <main>
+        <!-- ========== 1. 木雕展示 (全宽视觉) ========= -->
+        <section id="carousel" class="section carousel-section">
+            <h2 class="section-title"><span class="title-underline">木雕展示</span></h2>
+            <div class="carousel-container">
+                <div class="carousel-slides" id="carouselSlides">
+                    <div class="carousel-slide"><img src="../pic/木雕/展示1.jpg" alt="徽雕1"></div>
+                    <div class="carousel-slide"><img src="../pic/木雕/展示2.jpg" alt="徽雕2"></div>
+                    <div class="carousel-slide"><img src="../pic/木雕/展示3.jpg" alt="徽雕3"></div>
+                    <div class="carousel-slide"><img src="../pic/木雕/展示4.jpg" alt="徽雕4"></div>
+                </div>
+                <button class="carousel-btn left" id="carouselLeft"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn right" id="carouselRight"><i class="fas fa-chevron-right"></i></button>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </section>
+
+        <!-- ========== 2. 简介 (仅文字，居中) ========= -->
+        <section id="intro" class="section intro-section">
+            <h2 class="section-title"><span class="title-underline">简介</span></h2>
+            <div class="intro-text-only">
+                <p>徽州木雕是流行于古徽州地区（今安徽黄山、江西婺源等地）的传统民间雕刻艺术，也是中国四大木雕流派之一。它起源于唐代，明清时期达到鼎盛，多用于传统民居、祠堂、庙宇等建筑的装饰以及家具工艺。</p>
+                <p>徽州木雕以精湛的雕刻技艺和深厚的文化内涵著称。它常选用楠木、樟木、柏木等不易变形的木材，运用浮雕、透雕、圆雕等多种技法，刻画出栩栩如生的人物、山水、花鸟及戏曲故事。其题材广泛，既有象征吉祥如意的图案，也有宣扬儒家伦理、忠孝节义的历史典故。</p>
+                <p>作为徽州文化的重要载体，它于2006年被列入第一批国家级非物质文化遗产名录。徽州木雕不仅体现了徽商“贾而好儒”的文化追求，也展现了民间匠人高超的艺术智慧，至今仍在中国传统工艺中占有重要地位。</p>
+            </div>
+        </section>
+
+        <!-- ========== 3. 历史发展 (时间轴+卡片融合) ========= -->
+        <section id="history" class="section history-section">
+            <h2 class="section-title"><span class="title-underline">历史发展</span></h2>
+            <div class="history-pipeline">
+                <div id="progress-bar-container">
+                    <ul>
+                        <li class="step step01 active" data-step="0"><div class="step-inner">明代早期</div></li>
+                        <li class="step step02" data-step="1"><div class="step-inner">明代中后期</div></li>
+                        <li class="step step03" data-step="2"><div class="step-inner">清代鼎盛期</div></li>
+                    </ul>
+                    <div id="line">
+                        <div id="line-progress"></div>
+                    </div>
+                </div>
+
+                <div id="progress-content-section">
+                    <div class="section-content discovery active">
+                        <h2>明代早期</h2>
+                        <div class="history-desc">
+                            <p>木雕风格简洁明快，线条流畅，遵循“少即是多”的理念。早期作品多以花草纹、云纹为主，刀法朴拙，保留着宋代的清秀简约风格，应用于祠堂、庙宇的梁架装饰。</p>
+                            <img src="../pic/木雕/发展1.jpg" alt="明代早期木雕" class="history-img">
+                        </div>
+                    </div>
+                    <div class="section-content strategy">
+                        <h2>明代中后期</h2>
+                        <div class="history-desc">
+                            <p>随着徽商崛起，木雕技艺快速发展，深浮雕出现，层次逐渐丰富。题材扩展到戏文人物，并开始注重故事情节的表达，但仍保持整体的协调与雅致。</p>
+                            <img src="../pic/木雕/发展2.jpg" alt="明代中后期木雕" class="history-img">
+                        </div>
+                    </div>
+                    <div class="section-content creative">
+                        <h2>清代鼎盛期</h2>
+                        <div class="history-desc">
+                            <p>木雕技艺臻于化境，镂雕、多层透雕盛行，场景层次可达四、五层。吉祥图案、戏曲故事、生活风俗成为主流，雕饰极尽精巧，繁复华丽。</p>
+                            <img src="../pic/木雕/发展3.jpg" alt="清代木雕" class="history-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 4. 雕刻题材 (四卡片) ========= -->
+        <section id="subject" class="section subject-section">
+            <h2 class="section-title"><span class="title-underline">雕刻题材</span></h2>
+            <div class="subject-grid">
+                <div class="subject-card">
+                    <img class="subject-img" src="../pic/木雕/禽兽.jpg" alt="禽兽">
+                    <div class="subject-content">
+                        <h3>禽兽题材</h3>
+                        <p>龙凤麒麟，狮子戏球，<br>象征祥瑞与辟邪。</p>
+                    </div>
+                </div>
+                <div class="subject-card">
+                    <img class="subject-img" src="../pic/木雕/八宝.jpg" alt="八宝">
+                    <div class="subject-content">
+                        <h3>八宝题材</h3>
+                        <p>暗八仙、法螺、宝伞，<br>寓意祝祷与护佑。</p>
+                    </div>
+                </div>
+                <div class="subject-card">
+                    <img class="subject-img" src="../pic/木雕/云头.jpg" alt="云头">
+                    <div class="subject-content">
+                        <h3>云头题材</h3>
+                        <p>祥云如意，连绵不绝，<br>象征高升与吉祥。</p>
+                    </div>
+                </div>
+                <div class="subject-card">
+                    <img class="subject-img" src="../pic/木雕/吉祥.jpg" alt="吉祥">
+                    <div class="subject-content">
+                        <h3>吉祥题材</h3>
+                        <p>福禄寿喜，博古杂宝，<br>图中有意，意必吉祥。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 5. 传统纹样 (上推卡片) ========= -->
+        <section id="pattern" class="section pattern-section">
+            <h2 class="section-title"><span class="title-underline">传统纹样</span></h2>
+            <div class="pattern-special-grid">
+                <div class="pattern-box">
+                    <img class="image" src="../pic/木雕/回.jpg" alt="回纹">
+                    <div class="content">
+                        <img src="../pic/木雕/回纹.jpg" alt="icon">
+                        <h3>回纹</h3>
+                        <p>连绵不断，富贵永恒</p>
+                    </div>
+                </div>
+                <div class="pattern-box">
+                    <img class="image" src="../pic/木雕/卷.jpg" alt="卷草纹">
+                    <div class="content">
+                        <img src="../pic/木雕/卷草纹.jpg" alt="icon">
+                        <h3>卷草纹</h3>
+                        <p>生命与再生，古典卷草</p>
+                    </div>
+                </div>
+                <div class="pattern-box">
+                    <img class="image" src="../pic/木雕/龙.jpg" alt="龙凤纹">
+                    <div class="content">
+                        <img src="../pic/木雕/龙凤纹.jpg" alt="icon">
+                        <h3>龙凤纹</h3>
+                        <p>龙凤呈祥，至高尊荣</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 6. 雕刻技法 (原技法部分，现在放到工艺前面) ========= -->
+        <section id="tech" class="section tech-section">
+            <h2 class="section-title"><span class="title-underline">雕刻技法</span></h2>
+            <div class="tech-grid">
+                <div class="tech-item"><img src="../pic/木雕/浅浮雕.jpg" alt="浅浮雕"><div class="tech-overlay"><h3>浅浮雕</h3><p>如画一般，纹饰略高于地</p></div></div>
+                <div class="tech-item"><img src="../pic/木雕/深浮雕.jpg" alt="深浮雕"><div class="tech-overlay"><h3>深浮雕</h3><p>层次明显，主体圆润</p></div></div>
+                <div class="tech-item"><img src="../pic/木雕/透雕.jpg" alt="透雕"><div class="tech-overlay"><h3>透雕</h3><p>镂空玲珑，正反穿凿</p></div></div>
+                <div class="tech-item"><img src="../pic/木雕/圆雕.jpg" alt="圆雕"><div class="tech-overlay"><h3>圆雕</h3><p>立体独立，撑拱狮兽</p></div></div>
+            </div>
+        </section>
+
+        <!-- ========== 7. 制作工艺 (原工艺部分，现在放到技法后面) ========= -->
+        <section id="craft" class="section craft-section">
+            <h2 class="section-title"><span class="title-underline">制作工艺</span></h2>
+            <div class="craft-grid">
+                <div class="craft-card"><img src="../pic/木雕/选材.jpg" alt="选材"><div class="craft-overlay"><h3>选材</h3><p>银杏、榧木、柏木，<br>自然干燥数年</p></div></div>
+                <div class="craft-card"><img src="../pic/木雕/取材.jpg" alt="取材"><div class="craft-overlay"><h3>取材</h3><p>依形取材，避疤去裂</p></div></div>
+                <div class="craft-card"><img src="../pic/木雕/放样.jpg" alt="放样"><div class="craft-overlay"><h3>放样</h3><p>墨斗勾线，纸样拓印</p></div></div>
+                <div class="craft-card"><img src="../pic/木雕/打坯.jpg" alt="打坯"><div class="craft-overlay"><h3>打坯</h3><p>锯凿剔出轮廓，抢出块面</p></div></div>
+                <div class="craft-card"><img src="../pic/木雕/打磨.jpg" alt="打磨"><div class="craft-overlay"><h3>打磨</h3><p>由粗到细砂纸，光润如玉</p></div></div>
+                <div class="craft-card"><img src="../pic/木雕/描金.jpg" alt="描金"><div class="craft-overlay"><h3>描金</h3><p>贴金罩漆，富丽堂皇</p></div></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>— 徽州木雕 · 刀木春秋 —</p>
+        <p><i class="far fa-copyright"></i> 匠心传承 ｜ 非遗之光</p>
+    </footer>
+
+    <!-- 外部 JS 文件 -->
+    <script src="../js/木雕.js"></script>
+</body>
+</html>
