@@ -1,20 +1,15 @@
 /**
- * demo.js
- * https://coidea.website
- *
- * Licensed under the MIT license.
- * http://www.opensource.org/licenses/mit-license.php
- * 
- * Copyright 2018, COIDEA
- * https://coidea.website
+ * 古村意象.js
+ * 左侧圆形导航交互，文字动画，背景切换
+ * 基于原demo.js修改，移除黑色遮罩相关，保留核心幻灯片效果
  */
 
-  $('.slideshow').imagesLoaded({ background: true })
-  .done( function() {
-    // hide loader
-    $('.loader').addClass('is-loaded');
+$('.slideshow').imagesLoaded({ background: true })
+  .done(function() {
+    // 隐藏loader (原demo有，这里保留但无loader)
+    // $('.loader').addClass('is-loaded');  // 无loader，注释掉
     
-    // init variables
+    // 初始化变量
     var slideshow = $(".slideshow"),
       navigation = $(".navigation"),
       navigationItem = $(".navigation-item"),
@@ -22,12 +17,12 @@
       rotation,
       type = '_short';
 
-    // prepare letters
+    // 将每个headline的文字拆分为字母span (用于逐字动画)
     $('.headline').each(function() {
       $(this).html($(this).text().replace(/([^\x00-\x80]|\w)/g, "<span class='letter'>$&</span>"));
     });
 
-    // prepare navigation and set navigation items on the right place
+    // 设置导航项的位置 (圆形布局)
     navigationItem.each(function(index, elem) {
       TweenMax.set(elem, {
         left: navigation.width() / 2 - navigationItem.width() / 2 - 10,
@@ -42,18 +37,17 @@
       });
     });
     
-    // set tween values
+    // 获取当前旋转值
     function setTweenValues() {
       rotation = Number($(this).find('.rotate-holder').text());
     }
 
-    // do tween
+    // 执行切换动画
     function doTween(target) {
-
       var targetIndex = navigationItem.index(target),
         timeline = new TimelineMax();
 
-      // add/remove class "active" from navigation & detail
+      // 更新导航和详情项的active类
       navigationItem.each(function() {
         $(this).removeClass('active');
         if ($(this).index() == $(target).index()) {
@@ -75,7 +69,6 @@
         })
         .staggerTo(navigationItem.find('.background-holder'), 0.6, {
           cycle: {
-            //function that returns a value
             rotation: function(index, element) {
               return -90 - Number($(element).prev('.rotate-holder').text()) + rotation + type;
             }
@@ -103,24 +96,23 @@
         }, 0.05, '+=0.3');
     }
 
-    // click/hover on items
+    // 绑定鼠标进入和点击事件
     navigationItem.on('mouseenter', setTweenValues);
-    navigationItem.on('click', function() { doTween($(this)); })
+    navigationItem.on('click', function() { doTween($(this)); });
 
-    // on load show slideshow as well as first "active" navigation/detail item
+    // 初始显示slideshow以及第一个激活项的字母和背景
     TweenMax.to(slideshow, 1, { autoAlpha: 1 });
     TweenMax.to($('.active').find('.letter'), 0.7, { autoAlpha: 1, x: 0 });
     TweenMax.to($('.active').find('.background'), 0.7, { autoAlpha: 1, x: 0 });
 
   });
 
-  // fast fix for resize window and refresh view, attention: not use in production, only for demo purposes!
-  (function () {
+// 窗口resize快速刷新（仅demo环境，保留原样）
+(function () {
   var width = window.innerWidth;
-
   window.addEventListener('resize', function () {
     if (window.innerWidth !== width) {
       window.location.reload(true);
     }
   });
-  })();// JavaScript Document
+})();
