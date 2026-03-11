@@ -1,0 +1,104 @@
+/* 通用页面样式 */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+h1 {
+  margin-bottom: 0.5em;
+  font-size: 1.5rem;
+  color: #2c3e50;
+}
+
+#overlay-controls {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 15px 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  width: 260px;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.slider-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.slider-group input {
+  width: 100%;
+  cursor: pointer;
+}
+
+#feedback-panel {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-align: right;
+  font-size: 14px;
+  z-index: 10;
+  min-width: 180px;
+}
+
+#feedback-panel p {
+  margin: 8px 0;
+  color: #2c3e50;
+}
+
+#feedback-panel span {
+  font-weight: bold;
+  color: #e67e22;
+}
+
+#cultural-text {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 12px 18px;
+  font-size: 14px;
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+  color: #2c3e50;
+  z-index: 10;
+  line-height: 1.6;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#canvas-container {
+  width: 100vw;
+  height: 100vh;
+  background: #aaccff; /* 淡蓝色天空背景 */
+}
+
+/* 移动端适配 */
+@media (max-width: 700px) {
+  #overlay-controls,
+  #feedback-panel {
+    width: auto;
+    font-size: 12px;
+    padding: 10px;
+  }
+  h1 {
+    font-size: 1.2rem;
+  }
+}
