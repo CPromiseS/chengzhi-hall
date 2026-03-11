@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>徽韵 · 马头墙 3D 交互展台</title>
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="../css/马头墙.css">
+</head>
+<body>
+    <!-- 左侧文字介绍面板 -->
+    <div class="info-panel" id="infoPanel">
+        <h1>马头墙</h1>
+        <p class="subtitle">徽派建筑的烽火守望</p>
+        <div class="divider"></div>
+        <p class="intro-text">
+            马头墙，又称风火墙、防火墙，是徽派建筑的重要标志。因形似高昂的马头而得名，既有防风防火的实用功能，又寄寓着“马到成功”的吉祥祈愿。阶梯状的山墙随着屋顶坡度层层迭落，黛瓦覆盖的脊线在蓝天背景下勾勒出抑扬顿挫的天际轮廓，宛若凝固的徽韵乐章。
+        </p>
+        <p class="intro-text">
+            墙面以青砖砌就，嵌以灰缝，朴实无华；檐角常施以水墨彩绘或砖雕坐兽，于素雅中见灵动。马头墙的一马一鞍，不仅分割了邻舍空间，更凝聚了明清徽商鼎盛时期的家族秩序与美学追求。光影流转间，斑驳的白墙记录着数百年的风雨故事。
+        </p>
+        <div class="feature-box">
+            <span class="feature">🏯 阶梯跌落</span>
+            <span class="feature">🐉 坐兽砖雕</span>
+            <span class="feature">🌧️ 黛瓦遮檐</span>
+        </div>
+    </div>
+    <!-- 移动端菜单按钮 -->
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <!-- 右侧小橱窗：五种马头墙 -->
+    <div class="showcase" id="showcase">
+        <div class="showcase-title">马头墙形制</div>
+        <div class="showcase-items">
+            <div class="showcase-item" data-index="0">
+                <div class="item-icon">🏔️</div>
+                <span>鹊尾式</span>
+            </div>
+            <div class="showcase-item" data-index="1">
+                <div class="item-icon">🦅</div>
+                <span>印斗式</span>
+            </div>
+            <div class="showcase-item" data-index="2">
+                <div class="item-icon">🐉</div>
+                <span>坐吻式</span>
+            </div>
+            <div class="showcase-item" data-index="3">
+                <div class="item-icon">📜</div>
+                <span>朝笏式</span>
+            </div>
+            <div class="showcase-item" data-index="4">
+                <div class="item-icon">🌟</div>
+                <span>五行式</span>
+            </div>
+        </div>
+        <!-- 当前选中的模型名称 -->
+        <div class="selected-name" id="selectedName">鹊尾式</div>
+    </div>
+
+    <!-- 引入 Three.js 和 OrbitControls -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+    <!-- 引入脚本文件 (type="module" 确保可以使用 import) -->
+    <script type="module" src="../js/马头墙.js"></script>
+</body>
+</html>

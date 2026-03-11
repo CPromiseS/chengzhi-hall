@@ -1,0 +1,219 @@
+/* style.css */
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: "Noto Serif SC", "宋体", "SimSun", "Times New Roman", serif;
+    background-color: #1a1e26;
+    color: #e9e1d2;
+}
+
+/* 左侧文字介绍面板 */
+.info-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: rgba(20, 20, 20, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(200, 170, 120, 0.3);
+    box-shadow: 4px 0 30px rgba(0, 0, 0, 0.6);
+    z-index: 10;
+    padding: 2rem 1.5rem;
+    box-sizing: border-box;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b89b7b #2f2a24;
+    pointer-events: auto;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.info-panel::-webkit-scrollbar {
+    width: 5px;
+}
+.info-panel::-webkit-scrollbar-track {
+    background: #2f2a24;
+}
+.info-panel::-webkit-scrollbar-thumb {
+    background: #b89b7b;
+    border-radius: 20px;
+}
+
+.info-panel h1 {
+    font-size: 2.4rem;
+    margin: 0 0 0.1rem 0;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #f0e2cf;
+    text-shadow: 2px 2px 0 #4a3f35;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: #c9b396;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.divider {
+    height: 2px;
+    background: linear-gradient(90deg, #c9a87c, transparent);
+    margin-bottom: 1.5rem;
+    width: 80px;
+}
+
+.intro-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #ddd2c0;
+    margin-bottom: 1.2rem;
+    text-align: justify;
+}
+
+.feature-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    border-top: 1px dashed #5f5343;
+    padding-top: 1.5rem;
+}
+
+.feature {
+    background: rgba(80, 70, 60, 0.5);
+    border: 1px solid #b89b7b;
+    border-radius: 40px;
+    padding: 0.3rem 1rem;
+    font-size: 0.8rem;
+    color: #f0dfcc;
+    backdrop-filter: blur(2px);
+}
+
+/* 移动端菜单按钮 */
+.menu-toggle {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 20;
+    background: rgba(30, 30, 30, 0.8);
+    backdrop-filter: blur(5px);
+    border: 1px solid #b89b7b;
+    border-radius: 40px;
+    width: 44px;
+    height: 44px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #e9dac8;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* 右侧小橱窗 */
+.showcase {
+    position: absolute;
+    right: 30px;
+    bottom: 40px;
+    width: 180px;
+    background: rgba(25, 23, 20, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    border: 1px solid rgba(200, 170, 130, 0.4);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    z-index: 15;
+    padding: 1.2rem 0.8rem;
+    color: #eddbbd;
+    transition: transform 0.2s;
+}
+
+.showcase-title {
+    text-align: center;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+    color: #cfb797;
+    border-bottom: 1px solid #4f4438;
+    padding-bottom: 0.6rem;
+}
+
+.showcase-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.showcase-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: rgba(70, 60, 50, 0.3);
+    border-radius: 50px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.showcase-item:hover {
+    background: rgba(110, 90, 70, 0.6);
+    border-color: #bd9f7a;
+    transform: scale(1.02);
+}
+
+.showcase-item.active {
+    background: rgba(150, 120, 90, 0.7);
+    border-color: #e9cba7;
+    box-shadow: 0 0 15px rgba(230, 190, 140, 0.5);
+}
+
+.item-icon {
+    font-size: 1.6rem;
+    filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.5));
+}
+
+.showcase-item span {
+    font-size: 0.9rem;
+}
+
+.selected-name {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+    background: rgba(0,0,0,0.3);
+    padding: 0.5rem;
+    border-radius: 40px;
+    border: 1px solid #9e8b72;
+    color: #f3e0c9;
+    letter-spacing: 1px;
+}
+
+/* 移动端适配 */
+@media (max-width: 800px) {
+    .info-panel {
+        transform: translateX(-100%);
+        width: 260px;
+    }
+    .info-panel.mobile-visible {
+        transform: translateX(0);
+    }
+    .menu-toggle {
+        display: flex;
+    }
+    .showcase {
+        right: 10px;
+        bottom: 20px;
+        width: 150px;
+    }
+    .item-icon {
+        font-size: 1.2rem;
+    }
+    .showcase-item span {
+        font-size: 0.8rem;
+    }
+}

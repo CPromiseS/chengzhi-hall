@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>古村意象 - 徽州风水布局 · 白韵</title>
+  <link href="https://fonts.googleapis.com/css?family=Oswald" rel="stylesheet">
+  <style>
+    /* 基础重置 & 字体 */
+    body {
+      margin: 0;
+      padding: 0;
+      color: #FFFFFF;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+      font-family: 'yingbikaishujianti';
+    }
+    @font-face {
+      font-family: 'yingbikaishujianti';
+      src: url(../yingbikaishujianti.TTF);
+    }
+
+    /* 头部导航 (保留不变) */
+    body header {
+      font-family: 'yingbikaishujianti', sans-serif;
+      position: fixed;
+      display: block;
+      width: 100%;
+      height: 48px;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 90;
+    }
+    body header .header-inner {
+      padding: 12px 1.5%;
+    }
+    body header .header-inner .logo {
+      position: relative;
+      display: inline;
+      width: auto;
+      height: auto;
+      float: left;
+    }
+    body header .header-inner .logo a {
+      position: relative;
+      display: inline;
+      width: auto;
+      height: auto;
+      color: #FFFFFF;
+      outline: 0px none;
+      text-decoration: none;
+      transition: all 0.35s ease-in-out;
+      text-transform: uppercase;
+    }
+    body header .header-inner .logo a:hover {
+      color: rgba(255, 255, 255, 0.45);
+    }
+    body header .header-inner .logo a span {
+      font-weight: 700;
+    }
+    body header .header-inner nav {
+      position: relative;
+      display: inline;
+      margin: 0;
+      padding: 0;
+      float: right;
+    }
+    body header .header-inner nav li {
+      position: relative;
+      display: inline;
+      margin-left: 16px;
+      list-style: none;
+    }
+    body header .header-inner nav li a {
+      font-family: 'yingbikaishujianti', sans-serif;
+      position: relative;
+      font-size: 13px;
+      color: #FFFFFF;
+      text-decoration: none;
+      line-height: 24px;
+      transition: all 0.35s ease-in-out;
+    }
+    body header .header-inner nav li a span {
+      position: relative;
+      z-index: 2;
+    }
+    body header .header-inner nav li a:hover {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* slideshow 主要容器 */
+    body section.slideshow {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100vh;
+      margin: 0 auto;
+      visibility: hidden;
+      overflow: hidden;
+    }
+
+    /* 左侧圆形导航 (保留原样) */
+    body section.slideshow ul.navigation {
+      position: absolute;
+      display: block;
+      width: 640px;
+      height: 640px;
+      padding: 0;
+      margin: 0;
+      left: -230px;
+      top: 50%;
+      margin-top: -320px;
+      z-index: 10;
+    }
+    body section.slideshow ul.navigation li.navigation-item {
+      position: absolute;
+      display: inline-block;
+      overflow: hidden;
+      width: 120px;
+      height: 120px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: border 0.6s ease-in-out;
+    }
+    body section.slideshow ul.navigation li.navigation-item .rotate-holder {
+      position: fixed;
+      display: block;
+      width: 0;
+      height: 0;
+      left: -9999px;
+      top: -9999px;
+    }
+    body section.slideshow ul.navigation li.navigation-item .background-holder {
+      position: absolute;
+      display: block;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      border-radius: 50%;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+    }
+    body section.slideshow ul.navigation li.navigation-item:hover .background-holder {
+      opacity: 0.75;
+    }
+    body section.slideshow ul.navigation li.navigation-item.active .background-holder {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* detail 层：每页背景与文字 */
+    body section.slideshow .detail {
+      position: absolute;
+      display: block;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 8;
+    }
+    body section.slideshow .detail .detail-item {
+      position: absolute;
+      display: block;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    }
+    body section.slideshow .detail .detail-item .headline {
+      position: absolute;
+      display: block;
+      width: 100%;
+      max-width: calc(100% - 480px);
+      height: 126px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      overflow: visible;
+      white-space: nowrap;
+      box-sizing: border-box;
+      z-index: 12;
+      pointer-events: none;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    body section.slideshow .detail .detail-item .headline .letter {
+      font-family: 'yingbikaishujianti', sans-serif;
+      position: relative;
+      display: inline-block;
+      opacity: 0;
+      visibility: hidden;
+      color: #FFFFFF;
+      font-size: 132px;
+      line-height: 110px;
+      font-weight: 900;
+      font-kerning: none;
+      white-space: nowrap;
+      box-sizing: border-box;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    /* 背景图片层 (不含黑色遮罩，原伪元素已移除) */
+    body section.slideshow .detail .detail-item .background {
+      position: absolute;
+      display: block;
+      width: calc(100% + 100px);
+      height: calc(100% + 100px);
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      overflow: visible;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      z-index: 1;
+    }
+    /* 彻底移除之前的黑色渐变伪元素 (原::before) */
+    body section.slideshow .detail .detail-item .background::before {
+      display: none;
+    }
+
+    /* ===== 新增：左侧透明黑色遮罩 ===== */
+    .black-mask-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40%;                /* 覆盖左侧区域，可根据需要调整 */
+      height: 100%;
+      background: linear-gradient(90deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+      pointer-events: none;       /* 让鼠标事件穿透，导航点击不受影响 */
+      z-index: 9;                 /* 位于背景之上，导航之下（导航z-index=10） */
+      transition: opacity 0.3s ease;
+    }
+
+    /* 白色渐变遮罩 - 从右到左透明度逐渐增大 (右侧不透明，左侧全透明) */
+    .white-gradient-mask {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.9) 60%, rgba(255,255,255,0.95) 100%);
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.3s ease;
+    }
+
+    /* 文字内容容器 - 向右移动，收窄宽度，增加高度，位于遮罩不透明度高的区域 */
+    .text-content-wrapper {
+      position: absolute;
+      top: 10%;                 /* 从15%调整为10%，增加上方空间 */
+      right: 3%;                 /* 从5%调整为3%，更靠右 */
+      width: 25%;                /* 从45%调整为25%，收窄宽度 */
+      max-width: 550px;          /* 从750px调整为550px */
+      height: 90%;               /* 增加高度，充分利用垂直空间 */
+      z-index: 15;
+      color: #2c3e50;
+      font-family: 'yingbikaishujianti', 'Oswald', sans-serif;
+      text-shadow: none;
+      pointer-events: none;
+      overflow-y: auto;          /* 内容过多时可滚动，确保所有文字可见 */
+      scrollbar-width: none;     /* 隐藏滚动条（Firefox） */
+      -ms-overflow-style: none;  /* 隐藏滚动条（IE/Edge） */
+    }
+    /* 隐藏WebKit浏览器的滚动条 */
+    .text-content-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* 文本内容 - 恢复原来字体大小 */
+    .text-content {
+      width: 100%;
+      color: #1e2a36;
+      padding-right: 10px;       /* 增加右侧内边距，避免文字贴边 */
+    }
+    .text-content h3 {
+      font-size: 33px;  /* 恢复原来大小 */
+      color: #81070a;
+      margin-top: 0;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #b0927a;
+      padding-bottom: 8px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .text-content p.zz {
+      font-size: 21px;  /* 恢复原来大小 (原设置为21px) */
+      font-weight: 400;
+      color: #1e2e3f;
+      margin: 0 0 8px 0;
+      text-align: justify;
+      line-height: 1.5;  /* 恢复原来行高 */
+    }
+    .text-content p.zz .keyword {
+      color: #c44536;  /* 恢复原来颜色 */
+      font-weight: 700;
+      display: inline-block;
+      margin-right: 5px;
+      font-size: 21px;  /* 恢复原来大小 */
+      letter-spacing: 0.5px;
+    }
+    /* 保留原有段落br间距调整 */
+    .text-content p.zz br {
+      display: block;
+      content: "";
+      margin: 3px 0;
+    }
+    .keyword + br {
+      display: none;
+    }
+
+    /* 隐藏原有卡片容器，因为我们已经用新的结构替代 */
+    .container, .card {
+      display: none;
+    }
+
+    /* 确保激活的detail-item显示 */
+    body section.slideshow .detail .detail-item.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 1400px) {
+      .text-content-wrapper {
+        width: 30%;
+        right: 2%;
+      }
+      .black-mask-left {
+        width: 35%;
+      }
+    }
+    @media (max-width: 1200px) {
+      .white-gradient-mask {
+        width: 70%;
+      }
+      .black-mask-left {
+        width: 30%;
+        background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
+      }
+      .text-content-wrapper {
+        width: 35%;
+        right: 2%;
+        top: 8%;
+      }
+      .text-content h3 {
+        font-size: 28px;
+      }
+      .text-content p.zz {
+        font-size: 18px;
+      }
+    }
+    @media (max-width: 900px) {
+      .white-gradient-mask {
+        width: 85%;
+        background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.9) 40%, rgba(255,255,255,0.95) 80%);
+      }
+      .black-mask-left {
+        width: 25%;
+        background: linear-gradient(90deg, rgba(0,0,0,0.5) 0%, transparent 100%);
+      }
+      .text-content-wrapper {
+        width: 50%;
+        right: 2%;
+        top: 8%;
+        height: 75%;
+      }
+      .text-content p.zz {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="slideshow">
+
+  <!-- 左侧圆形导航 不变 -->
+  <ul class="navigation">
+    <li class="navigation-item active">
+      <span class="rotate-holder"></span>
+      <span class="background-holder" style="background-image: url(../pic/古村意象/宏村.jpg);"></span>
+    </li>
+    <li class="navigation-item">
+      <span class="rotate-holder"></span>
+      <span class="background-holder" style="background-image: url(../pic/古村意象/西递.jpg);"></span>
+    </li>
+    <li class="navigation-item">
+      <span class="rotate-holder"></span>
+      <span class="background-holder" style="background-image: url(../pic/古村意象/呈坎.jpg);"></span>
+    </li>
+    <li class="navigation-item">
+      <span class="rotate-holder"></span>
+      <span class="background-holder" style="background-image: url(../pic/古村意象/唐模.jpg);"></span>
+    </li>
+    <li class="navigation-item">
+      <span class="rotate-holder"></span>
+      <span class="background-holder" style="background-image: url(../pic/古村意象/棠樾.jpg);"></span>
+    </li>
+    <li class="navigation-item">
+      <span class="rotate-holder"></span>
+      <span class="background-holder" style="background-image: url(../pic/古村意象/南屏.jpg);"></span>
+    </li>
+  </ul>
+
+  <!-- detail 层：每个背景独立，同时附上白色渐变遮罩 + 文本块（保留原来全部文本） -->
+  <div class="detail">
+    <!-- 宏村 -->
+    <div class="detail-item active">
+      <div class="headline">宏村</div>
+      <div class="background" style="background-image: url(../pic/古村意象/宏村.jpg);"></div>
+      <!-- 左侧透明黑色遮罩（新增） -->
+      <div class="black-mask-left"></div>
+      <!-- 白色渐变遮罩（右侧不透明 -> 左侧透明） -->
+      <div class="white-gradient-mask"></div>
+      <!-- 文本内容，与原来完全一致，置于靠右、窄高容器中 -->
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>宏村——牛形村落，仿生学奇迹</h3>
+          <p class="zz">
+            <span class="keyword">选址智慧</span>
+            宏村的祖先在选址时独具慧眼，选择了一处“背有靠山，前有明堂”的坡地。为解决灌溉和消防用水，宏村先人将村西的河水引入村落，依据仿生学原理，开凿了上百条水圳，构建了一套举世无双的人工水系。这种将自然山水与人工规划完美结合的智慧，使其被誉为“研究中国古代水利史的活教材”。<br>
+            <span class="keyword">风水格局：</span>
+            宏村被巧妙地设计成了一头静卧在山脚下的青牛。<br>
+            <span class="keyword">·牛胃（月沼）</span> 
+            位于村落中心的半月形水塘，是村中的核心。在风水中，活水代表生气，月沼作为“内阳水”，既满足了“聚气”的要求，又寓意着花未全开月未圆，教导后人处世留有余地。<br>
+            <span class="keyword">·牛肚（南湖）</span> 
+            位于村口的大型水域，作为“外阳水”，承接来自四面八方的气场，进一步扩大了村落的风水格局，起到蓄势纳福的作用。<br>
+            <span class="keyword">·水圳（牛肠）</span> 
+            蜿蜒曲折的水渠流经家家户户，在风水中寓意着水不直流、曲则有情。水流缓缓而过，既带走了煞气，又留住了福气，实现了生活便利与风水审美的双赢。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 西递 -->
+    <div class="detail-item">
+      <div class="headline">西递</div>
+      <div class="background" style="background-image: url(../pic/古村意象/西递.jpg);"></div>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>西递—— 船形古村，枕山环水</h3>
+          <p class="zz">
+            <span class="keyword">选址智慧</span>
+            西递的整体布局酷似一艘停泊于群山怀抱中的大船。村落北倚黄山山脉主峰，南临的前边溪、后边溪交汇成金溪，形成了负阴抱阳、背山面水的经典格局。这种选址不仅提供了坚实的物理屏障，阻挡了冬季的寒风，同时确保了充沛的水源和便捷的水运交通，体现了古人“逐水而居，择丘而安”的生存智慧。<br>
+            <span class="keyword">风水格局</span>
+            在风水学说中，西递是典型的“藏风聚气”之地。<br>
+            <span class="keyword">·龙脉</span> 
+            以远处的来龙山为背景，形成村落的靠山，寓意家族根基稳固。<br>
+            <span class="keyword">·水口</span> 
+            村口的“水口”是风水中的关键，西递在此处建桥修亭（如荆藩首相坊），既锁住了财运，又增添了人文景观。<br>
+            <span class="keyword">·理水</span> 
+            穿村而过的明经湖与各条水圳，不仅调节了村落的小气候，更构成了“以水为魂”的生命线，寓意活水进宅，财源滚滚。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 呈坎 -->
+    <div class="detail-item">
+      <div class="headline">呈坎</div>
+      <div class="background" style="background-image: url(../pic/古村意象/呈坎.jpg);"></div>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>呈坎——江南第一村，八卦迷宫</h3>
+          <p class="zz">
+            <span class="keyword">选址智慧</span>
+            呈坎古名“龙溪”，始建于东汉，是按《易经》中“阴（坎）、阳（呈）”二气统一、天人合一的八卦风水理论选址布局的。村落四面环山，中间一马平川，三条街、九十九巷蜿蜒曲折，宛如一座八卦迷宫。这种布局最大限度地利用了地形，使村落既隐蔽安全，又便于防御。<br>
+            <span class="keyword">风水格局</span>
+            呈坎被称为“风水宝地”的活化石。<br>
+            <span class="keyword">·八卦布局</span> 
+            整个村落对应五行八卦，村中溪水呈“S”形穿村而过，形成太极图中的阴阳鱼眼，将村落自然分为阴阳两极。<br>
+            <span class="keyword">·水口锁钥</span> 
+            村口建有“隆兴桥”，桥下是汇聚众水的“水口”，桥旁古树参天，形成了“水口园林”的典范，起到藏风聚气、护佑一方的作用。<br>
+            <span class="keyword">·众水归堂</span> 
+            呈坎的水系纵横交错，雨水、溪水最终都汇入村中的“众川”，寓意八方来财，汇聚于堂。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 唐模 -->
+    <div class="detail-item">
+      <div class="headline">唐模</div>
+      <div class="background" style="background-image: url(../pic/古村意象/唐模.jpg);"></div>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>唐模——水口园林，诗意栖居</h3>
+          <p class="zz">
+            <span class="keyword">选址智慧</span>
+            唐模由唐朝越国公汪华后裔建立，以“唐代模范村”而得名。村落选址于檀干溪畔，依山傍水，沿溪而建。最独特之处在于它将江南水乡的柔美与徽派山居的雄浑融为一体，创造出了“溪流穿村过，人家尽枕河”的诗意画卷。<br>
+            <span class="keyword">风水格局</span>
+            唐模以极致精美的“水口园林”闻名于世。<br>
+            <span class="keyword">·水口园林</span> 
+            村口的“檀干园”是徽州水口园林的巅峰之作。园内挖塘蓄水，模拟西湖景色。在风水中，这是典型的“蓄水聚财”手法，水口处的园林既能涵养水源，又能阻挡煞气，是村落的第一道屏障。<br>
+            <span class="keyword">·风水林</span> 
+            水口两岸遍植古树，形成“风水林”，起到藏风、固土、纳福的多重作用。<br>
+            <span class="keyword">·同胞翰林坊</span> 
+            水口处的石牌坊不仅旌表功名，更在风水上起到“关锁”作用，确保吉气不外泄。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 棠樾 -->
+    <div class="detail-item">
+      <div class="headline">棠樾</div>
+      <div class="background" style="background-image: url(../pic/古村意象/棠樾.jpg);"></div>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>棠樾—— 牌坊之乡，忠孝节义</h3>
+          <p class="zz">
+            <span class="keyword">选址智慧</span>
+            棠樾村坐落于群山环绕的盆地之中，背依龙山，前临富溪。村落选址注重“枕山、环水、面屏”的理想模式，村前开阔的田野作为“明堂”，提供了充足的农耕土地，保障了族群的繁衍生息。<br>
+            <span class="keyword">风水格局</span>
+            棠樾的风水格局以“水口”和“轴线”著称。<br>
+            <span class="keyword">·七星伴月</span> 
+            村南的人工水塘群与远处的山影相映成趣，形成“七星伴月”的景观意象，既起到了蓄水灌溉的作用，又在风水中起到了聚气聚财的效果。<br>
+            <span class="keyword">·牌坊轴线</span> 
+            村口甬道上排列着七座明清牌坊，形成一条庄严的视觉轴线。这条轴线在风水上被视为“导气”之路，将村落的文风与德政之气向外彰显，同时也将外界的赞誉与福泽引入村内。<br>
+            <span class="keyword">·祠堂镇煞</span> 
+            村中的敦本堂（男祠）和清懿堂（女祠）位于关键节点，起到了镇守一方、调和阴阳的作用。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 南屏 -->
+    <div class="detail-item">
+      <div class="headline">南屏</div>
+      <div class="background" style="background-image: url(../pic/古村意象/南屏.jpg);"></div>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>南屏——迷宫式村落，祠堂群集</h3>
+          <p class="zz">
+            <span class="keyword">选址智慧</span>
+            南屏村背倚南屏山，前临武陵溪，因《菊豆》、《卧虎藏龙》等影视作品而闻名。村落依山势层层递升，形成高低错落、富有韵律的天际线。其选址充分利用了山地的地形优势，既避免了水患，又获得了开阔的视野。<br>
+            <span class="keyword">风水格局</span>
+            南屏以其庞大的祠堂建筑群和迷宫般的街巷著称。<br>
+            <span class="keyword">·祠堂镇乾坤</span> 
+            村中至今仍保留着八座祠堂，形成罕见的“祠堂群”。在风水布局中，祠堂作为宗族的精神核心，位于村落的“穴位”之上，起到凝聚人心、镇守风水的作用。<br>
+            <span class="keyword">·七十二巷</span> 
+            纵横交错的深巷构成了复杂的“气”的通道。巷道的宽窄、走向经过精心设计，既有利于夏季通风，又避免了“穿堂煞”直冲住宅。<br>
+            <span class="keyword">·武陵溪</span> 
+            溪水自西向东环村而过，在风水中称为“玉带环腰”，被视为大吉之兆，寓意村中子孙官运亨通、富贵绵长。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 脚本部分 -->
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.0.2/TweenMax.min.js"></script>
+<script src="https://unpkg.com/imagesloaded@4.1.4/imagesloaded.pkgd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.2/plugins/CSSPlugin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.2/plugins/TextPlugin.min.js"></script>
+<!-- 引用外部的 JavaScript 文件 (古村意象.js) -->
+<script src="../js/古村意象.js"></script>
+<!-- 引用 vanilla-tilt (为了兼容，但实际不生效) -->
+<script type="text/javascript" src="./vanilla-tilt.js"></script>
+<script type="text/javascript">
+  // 原卡片倾斜效果不再需要，为避免报错，不进行初始化
+  // 确保幻灯片在图片加载后显示
+  $('.slideshow').imagesLoaded({ background: true })
+  .done(function() {
+    $('.slideshow').css('visibility', 'visible');
+  });
+</script>
+</body>
+</html>
