@@ -8,7 +8,7 @@
     left: 0;
     width: 100%;
     height: 80px;
-    background: rgba(35, 45, 55, 0.92);
+    background: rgba(45, 45, 45, 0.92);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
@@ -79,7 +79,7 @@
 .huizhou-topnav .nav-item:hover > a {
     border-bottom-color: #c9aa7f;
     color: #fffae9;
-    background: rgba(78, 98, 113, 0.2);
+    background:rgba(45, 45, 45, 0.92);
     border-radius: 4px 4px 0 0;
 }
 
@@ -104,7 +104,7 @@
     left: 50%;
     transform: translateX(-50%) translateY(-10px);
     min-width: 200px;
-    background: rgba(42, 56, 68, 0.95);
+    background: rgba(45, 45, 45, 0.92);
     backdrop-filter: blur(5px);
     border-radius: 0 0 16px 16px;
     box-shadow: 0 15px 30px -8px rgba(0, 0, 0, 0.5);
@@ -145,7 +145,7 @@
 }
 
 .huizhou-topnav .dropdown li a:hover {
-    background: rgba(120, 140, 160, 0.3);
+    background: rgba(142, 145, 128, 0.3);
     color: #fff6e5;
     border-left-color: #c9aa7f;
     padding-left: 30px;

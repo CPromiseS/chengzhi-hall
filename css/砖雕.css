@@ -3,7 +3,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', '华文细黑', 'Microsoft YaHei', sans-serif;
+    font-family: 'Segoe UI', "宋体", 'Microsoft YaHei', sans-serif;
 }
 
 body {
@@ -97,7 +97,7 @@ html {
 }
 .section-title {
     font-size: 2.5rem;
-    font-weight: 400;
+    font-weight: 700;
     text-align: center;
     margin-bottom: 2.5rem;
     color: #3b2c1e;
@@ -180,6 +180,25 @@ html {
 }
 
 /* ===== 2. 简介 ===== */
+.intro-section {
+    position: relative;
+    overflow: hidden;
+}
+.intro-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("../pic/砖雕/门楼.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+}
 .intro-text-only {
     max-width: 900px;
     margin: 0 auto;
@@ -188,9 +207,11 @@ html {
     text-align: justify;
     line-height: 1.8;
     padding: 1rem 2rem;
-    background: rgba(230, 215, 195, 0.6);
+    background: rgba(255, 255, 255, 0.85);
     border-radius: 30px;
     box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 1;
 }
 .intro-text-only p {
     margin-bottom: 1.5rem;
