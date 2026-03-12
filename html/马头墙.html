@@ -1,72 +1,65 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>徽韵 · 马头墙 3D 交互展台</title>
-    <!-- 引入样式文件 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徽韵五态 · 马头墙</title>
+    <!-- 引入外部 CSS -->
     <link rel="stylesheet" href="../css/马头墙.css">
 </head>
 <body>
-    <!-- 左侧文字介绍面板 -->
-    <div class="info-panel" id="infoPanel">
-        <h1>马头墙</h1>
-        <p class="subtitle">徽派建筑的烽火守望</p>
-        <div class="divider"></div>
-        <p class="intro-text">
-            马头墙，又称风火墙、防火墙，是徽派建筑的重要标志。因形似高昂的马头而得名，既有防风防火的实用功能，又寄寓着“马到成功”的吉祥祈愿。阶梯状的山墙随着屋顶坡度层层迭落，黛瓦覆盖的脊线在蓝天背景下勾勒出抑扬顿挫的天际轮廓，宛若凝固的徽韵乐章。
-        </p>
-        <p class="intro-text">
-            墙面以青砖砌就，嵌以灰缝，朴实无华；檐角常施以水墨彩绘或砖雕坐兽，于素雅中见灵动。马头墙的一马一鞍，不仅分割了邻舍空间，更凝聚了明清徽商鼎盛时期的家族秩序与美学追求。光影流转间，斑驳的白墙记录着数百年的风雨故事。
-        </p>
-        <div class="feature-box">
-            <span class="feature">🏯 阶梯跌落</span>
-            <span class="feature">🐉 坐兽砖雕</span>
-            <span class="feature">🌧️ 黛瓦遮檐</span>
-        </div>
-    </div>
-    <!-- 移动端菜单按钮 -->
-    <div class="menu-toggle" id="menuToggle">☰</div>
-
-    <!-- 右侧小橱窗：五种马头墙 -->
-    <div class="showcase" id="showcase">
-        <div class="showcase-title">马头墙形制</div>
-        <div class="showcase-items">
-            <div class="showcase-item" data-index="0">
-                <div class="item-icon">🏔️</div>
-                <span>鹊尾式</span>
-            </div>
-            <div class="showcase-item" data-index="1">
-                <div class="item-icon">🦅</div>
-                <span>印斗式</span>
-            </div>
-            <div class="showcase-item" data-index="2">
-                <div class="item-icon">🐉</div>
-                <span>坐吻式</span>
-            </div>
-            <div class="showcase-item" data-index="3">
-                <div class="item-icon">📜</div>
-                <span>朝笏式</span>
-            </div>
-            <div class="showcase-item" data-index="4">
-                <div class="item-icon">🌟</div>
-                <span>五行式</span>
-            </div>
-        </div>
-        <!-- 当前选中的模型名称 -->
-        <div class="selected-name" id="selectedName">鹊尾式</div>
+    <div class="page-title">
+        <h1>◈ 五态 · 马头墙 ◈</h1>
+        <p>青砖黛瓦间的韵律</p>
     </div>
 
-    <!-- 引入 Three.js 和 OrbitControls -->
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
-            }
-        }
-    </script>
-    <!-- 引入脚本文件 (type="module" 确保可以使用 import) -->
-    <script type="module" src="../js/马头墙.js"></script>
+    <!-- 手风琴卡片容器：五种马头墙样式 -->
+    <div class="accordion">
+        <!-- 1. 鹊尾式 -->
+        <div class="card" data-index="0">
+            <img src="https://picsum.photos/id/1043/800/900?grayscale&seed=quewei" alt="鹊尾式马头墙" class="card-img">
+            <div class="overlay">
+                <h2>鹊尾式</h2>
+                <p class="detail-text">徽州早期形态，脊端如喜鹊尾羽，轻盈上扬，多用于民宅，寓意吉祥。</p>
+            </div>
+        </div>
+        <!-- 2. 坐吻式 -->
+        <div class="card" data-index="1">
+            <img src="https://picsum.photos/id/1047/800/900?grayscale&seed=zuowen" alt="坐吻式马头墙" class="card-img">
+            <div class="overlay">
+                <h2>坐吻式</h2>
+                <p class="detail-text">脊端设吻兽（鳌鱼/天狗），常见于宗祠，庄重威仪，祈防火安澜。</p>
+            </div>
+        </div>
+        <!-- 3. 印斗式 -->
+        <div class="card" data-index="2">
+            <img src="https://picsum.photos/id/104/800/900?grayscale&seed=yindou" alt="印斗式马头墙" class="card-img">
+            <div class="overlay">
+                <h2>印斗式</h2>
+                <p class="detail-text">座头起方形如官印，商贾宅邸常用，寓“以商入仕，以仕护商”。</p>
+            </div>
+        </div>
+        <!-- 4. 笏板式 -->
+        <div class="card" data-index="3">
+            <img src="https://picsum.photos/id/129/800/900?grayscale&seed=huban" alt="笏板式马头墙" class="card-img">
+            <div class="overlay">
+                <h2>笏板式</h2>
+                <p class="detail-text">形似朝臣玉笏，曲线内弧，书香门第偏爱，蕴藏“忠君向上”之志。</p>
+            </div>
+        </div>
+        <!-- 5. 茶担式 -->
+        <div class="card" data-index="4">
+            <img src="https://picsum.photos/id/42/800/900?grayscale&seed=chadan" alt="茶担式马头墙" class="card-img">
+            <div class="overlay">
+                <h2>茶担式</h2>
+                <p class="detail-text">源于挑茶担的弧线，两端翘起如扁担，徽商茶号特有，象征负重致远。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">—— 移步换景 · 五韵天成 ——</div>
+
+    <!-- 引入外部 JavaScript -->
+    <script src="../js/马头墙.js"></script>
 </body>
 </html>
