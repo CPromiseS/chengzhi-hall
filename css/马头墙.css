@@ -1,219 +1,156 @@
-/* style.css */
-body {
+* {
     margin: 0;
-    overflow: hidden;
-    font-family: "Noto Serif SC", "宋体", "SimSun", "Times New Roman", serif;
-    background-color: #1a1e26;
-    color: #e9e1d2;
-}
-
-/* 左侧文字介绍面板 */
-.info-panel {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 280px;
-    height: 100vh;
-    background: rgba(20, 20, 20, 0.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-right: 1px solid rgba(200, 170, 120, 0.3);
-    box-shadow: 4px 0 30px rgba(0, 0, 0, 0.6);
-    z-index: 10;
-    padding: 2rem 1.5rem;
+    padding: 0;
     box-sizing: border-box;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #b89b7b #2f2a24;
-    pointer-events: auto;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.info-panel::-webkit-scrollbar {
-    width: 5px;
-}
-.info-panel::-webkit-scrollbar-track {
-    background: #2f2a24;
-}
-.info-panel::-webkit-scrollbar-thumb {
-    background: #b89b7b;
-    border-radius: 20px;
-}
-
-.info-panel h1 {
-    font-size: 2.4rem;
-    margin: 0 0 0.1rem 0;
-    font-weight: 500;
-    letter-spacing: 4px;
-    color: #f0e2cf;
-    text-shadow: 2px 2px 0 #4a3f35;
-}
-
-.subtitle {
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-    color: #c9b396;
-    margin-top: 0;
-    margin-bottom: 1.5rem;
-    font-style: italic;
-}
-
-.divider {
-    height: 2px;
-    background: linear-gradient(90deg, #c9a87c, transparent);
-    margin-bottom: 1.5rem;
-    width: 80px;
-}
-
-.intro-text {
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: #ddd2c0;
-    margin-bottom: 1.2rem;
-    text-align: justify;
-}
-
-.feature-box {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 2rem;
-    border-top: 1px dashed #5f5343;
-    padding-top: 1.5rem;
-}
-
-.feature {
-    background: rgba(80, 70, 60, 0.5);
-    border: 1px solid #b89b7b;
-    border-radius: 40px;
-    padding: 0.3rem 1rem;
-    font-size: 0.8rem;
-    color: #f0dfcc;
-    backdrop-filter: blur(2px);
-}
-
-/* 移动端菜单按钮 */
-.menu-toggle {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    z-index: 20;
-    background: rgba(30, 30, 30, 0.8);
-    backdrop-filter: blur(5px);
-    border: 1px solid #b89b7b;
-    border-radius: 40px;
-    width: 44px;
-    height: 44px;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    color: #e9dac8;
-    font-size: 26px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-}
-
-/* 右侧小橱窗 */
-.showcase {
-    position: absolute;
-    right: 30px;
-    bottom: 40px;
-    width: 180px;
-    background: rgba(25, 23, 20, 0.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 24px;
-    border: 1px solid rgba(200, 170, 130, 0.4);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-    z-index: 15;
-    padding: 1.2rem 0.8rem;
-    color: #eddbbd;
-    transition: transform 0.2s;
-}
-
-.showcase-title {
-    text-align: center;
-    font-size: 1rem;
-    letter-spacing: 3px;
-    margin-bottom: 1rem;
-    color: #cfb797;
-    border-bottom: 1px solid #4f4438;
-    padding-bottom: 0.6rem;
-}
-
-.showcase-items {
+body {
+    background: linear-gradient(145deg, #2b3a2b 0%, #1e2a1e 100%);
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
-}
-
-.showcase-item {
-    display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 12px;
-    padding: 8px 12px;
-    background: rgba(70, 60, 50, 0.3);
-    border-radius: 50px;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: all 0.2s ease;
+    font-family: 'Segoe UI', 'Noto Serif SC', '华文楷体', 'KaiTi', serif;
+    padding: 2rem 1rem;
 }
 
-.showcase-item:hover {
-    background: rgba(110, 90, 70, 0.6);
-    border-color: #bd9f7a;
-    transform: scale(1.02);
-}
-
-.showcase-item.active {
-    background: rgba(150, 120, 90, 0.7);
-    border-color: #e9cba7;
-    box-shadow: 0 0 15px rgba(230, 190, 140, 0.5);
-}
-
-.item-icon {
-    font-size: 1.6rem;
-    filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.5));
-}
-
-.showcase-item span {
-    font-size: 0.9rem;
-}
-
-.selected-name {
-    margin-top: 1rem;
+.page-title {
+    margin-bottom: 2.5rem;
     text-align: center;
-    font-size: 1rem;
-    font-weight: 500;
-    background: rgba(0,0,0,0.3);
-    padding: 0.5rem;
-    border-radius: 40px;
-    border: 1px solid #9e8b72;
-    color: #f3e0c9;
-    letter-spacing: 1px;
 }
 
-/* 移动端适配 */
-@media (max-width: 800px) {
-    .info-panel {
-        transform: translateX(-100%);
-        width: 260px;
-    }
-    .info-panel.mobile-visible {
-        transform: translateX(0);
-    }
-    .menu-toggle {
-        display: flex;
-    }
-    .showcase {
-        right: 10px;
-        bottom: 20px;
-        width: 150px;
-    }
-    .item-icon {
-        font-size: 1.2rem;
-    }
-    .showcase-item span {
-        font-size: 0.8rem;
-    }
+.page-title h1 {
+    font-size: 2.6rem;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: #ecd7b4;
+    text-shadow: 2px 2px 0 #3f5a3f, 4px 4px 0 rgba(0,0,0,0.2);
+    text-transform: uppercase;
+    border-bottom: 1px solid #b69e7c;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+.page-title p {
+    color: #c4b09c;
+    font-style: italic;
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* 手风琴主容器 */
+.accordion {
+    display: flex;
+    width: 100%;
+    max-width: 1300px;
+    height: 550px;
+    gap: 12px;
+    border-radius: 32px;
+    background: #2f4130;
+    padding: 16px;
+    box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(235, 215, 180, 0.3);
+}
+
+/* 卡片基座 */
+.card {
+    flex: 1;
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: flex 0.5s cubic-bezier(0.25, 0.1, 0.15, 1.2), transform 0.3s ease, border-color 0.2s;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+/* 鼠标悬停 —— 完全展开，水平推拉效果 (向上平移 + 轻微放大) */
+.card:hover {
+    flex: 3.2;                       /* 从1膨胀到3.2，视觉完全展开 */
+    transform: translateY(-8px) scale(1.02);  /* 推拉感：上移且稍微放大 */
+    border-color: #e9d2ae;
+    box-shadow: 0 20px 28px -6px #0a0f0a;
+}
+
+/* 图片铺满卡片，并保证比例cover，制造统一感 */
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease;
+    filter: grayscale(0.3) brightness(0.9);  /* 微做旧，契合徽派意境 */
+}
+
+/* 悬停时图片轻微动感 (与父级平移错开，增加层次) */
+.card:hover .card-img {
+    transform: scale(1.05) translateX(2%);   /* 横向微移，加强推拉趣味 */
+    filter: grayscale(0) brightness(1.02);
+}
+
+/* 下方遮罩文字层 (绝对定位 + 渐变遮罩) */
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(10, 20, 8, 0.95), rgba(30, 40, 25, 0.7) 40%, transparent);
+    color: #f1e6d2;
+    padding: 1.8rem 1.2rem 1.2rem 1.5rem;
+    transform: translateY(30px);
+    opacity: 0.85;
+    transition: transform 0.4s ease-out, opacity 0.3s;
+    backdrop-filter: blur(2px);
+    border-top: 1px solid rgba(230, 200, 160, 0.3);
+}
+
+/* 悬停时遮罩平滑跟随出现 */
+.card:hover .overlay {
+    transform: translateY(0);
+    opacity: 1;
+    background: linear-gradient(to top, rgba(10, 20, 8, 0.98), rgba(50, 65, 40, 0.8) 70%);
+}
+
+.overlay h2 {
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: #f7e3b4;
+    margin-bottom: 0.25rem;
+    text-shadow: 0 2px 5px #1f2e1b;
+}
+
+/* 详细描述文本：默认隐藏（透明且不可见），只有在卡片悬停时才显示 */
+.detail-text {
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 280px;
+    text-shadow: 0 1px 3px black;
+    opacity: 0;
+    visibility: hidden;
+    max-height: 0;
+    transition: opacity 0.4s ease, visibility 0.4s ease, max-height 0.4s ease;
+    margin-top: 0;
+}
+
+/* 卡片悬停时，显示详细文字 */
+.card:hover .detail-text {
+    opacity: 1;
+    visibility: visible;
+    max-height: 100px;  /* 足够显示文字的高度 */
+    margin-top: 0.5rem;
+}
+
+/* 底部装饰 */
+.footer-note {
+    margin-top: 2.2rem;
+    color: #b7a483;
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    font-style: italic;
+    border-top: 1px dashed #6f7e5f;
+    padding-top: 1rem;
+    width: 60%;
+    text-align: center;
 }

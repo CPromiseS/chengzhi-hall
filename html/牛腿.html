@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徽韵·牛腿</title>
+    <link rel="stylesheet" href="../css/牛腿.css">
+</head>
+<body>
+    <!-- 主容器 - 完全无滚动的一屏布局 -->
+    <div class="gallery-container">
+        
+        <!-- 左侧牛腿文化介绍区 (保持不变) -->
+        <div class="culture-card">
+            <h1>◈ 牛腿 ◈</h1>
+            <h2>徽派建筑 · 木雕之魂</h2>
+            <div class="divider"></div>
+            <p class="main-desc">
+                牛腿，学名“撑拱”，是徽州古建中檐柱与梁枞间的斜撑构件。因形似牛腿而得名，却承载着力学与美学的双重密码。
+            </p>
+            <p class="sub-desc">
+                明中叶后由实用转向雕饰，浮雕、镂刻、圆雕无所不用其极。狮鹿花鸟、人物典故寄寓着宗族的礼教与祈愿，被誉为“雕刻在木头上的史记”。
+            </p>
+            <div class="quote">
+                “肥梁瘦柱内翻轩，牛腿雕梁似画笺”
+            </div>
+        </div>
+
+        <!-- 右侧八景照片墙 - 8张不同比例的图片组成错落有致的照片墙 -->
+        <div class="photo-wall" id="photoWall">
+            <!-- 8张不同竖版比例的图片，通过网格布局形成照片墙效果 -->
+            
+            <!-- 第1张: 9:16 比例 (竖向细长) -->
+            <div class="wall-item" data-index="0" data-ratio="9-16">
+                <img src="https://picsum.photos/id/106/540/960?grayscale&seed=niutui1" alt="牛腿·狮纹" loading="lazy">
+                <div class="item-caption">
+                    <h3>狮舞祥瑞</h3>
+                    <p>清代·狮子绣球，辟邪纳吉</p>
+                </div>
+            </div>
+            
+            <!-- 第2张: 3:4 比例 -->
+            <div class="wall-item" data-index="1" data-ratio="3-4">
+                <img src="https://picsum.photos/id/1043/600/800?grayscale&seed=niutui2" alt="牛腿·鹿纹" loading="lazy">
+                <div class="item-caption">
+                    <h3>鹿衔灵芝</h3>
+                    <p>明代·高浮雕，福禄长寿</p>
+                </div>
+            </div>
+            
+            <!-- 第3张: 2:3 比例 -->
+            <div class="wall-item" data-index="2" data-ratio="2-3">
+                <img src="https://picsum.photos/id/1047/600/900?grayscale&seed=niutui3" alt="牛腿·神仙" loading="lazy">
+                <div class="item-caption">
+                    <h3>和合二仙</h3>
+                    <p>寒山拾得，家和万事兴</p>
+                </div>
+            </div>
+            
+            <!-- 第4张: 1:1 比例 (方形) -->
+            <div class="wall-item" data-index="3" data-ratio="1-1">
+                <img src="https://picsum.photos/id/104/600/600?grayscale&seed=niutui4" alt="牛腿·花鸟" loading="lazy">
+                <div class="item-caption">
+                    <h3>喜上梅梢</h3>
+                    <p>透雕喜鹊梅花，清代遗珍</p>
+                </div>
+            </div>
+            
+            <!-- 第5张: 9:16 比例 -->
+            <div class="wall-item" data-index="4" data-ratio="9-16">
+                <img src="https://picsum.photos/id/129/540/960?grayscale&seed=niutui5" alt="牛腿·人物" loading="lazy">
+                <div class="item-caption">
+                    <h3>文王访贤</h3>
+                    <p>多层镂雕，明代人物故事</p>
+                </div>
+            </div>
+            
+            <!-- 第6张: 3:4 比例 -->
+            <div class="wall-item" data-index="5" data-ratio="3-4">
+                <img src="https://picsum.photos/id/42/600/800?grayscale&seed=niutui6" alt="牛腿·博古" loading="lazy">
+                <div class="item-caption">
+                    <h3>博古图</h3>
+                    <p>鼎炉书画，文人士大夫意趣</p>
+                </div>
+            </div>
+            
+            <!-- 第7张: 2:3 比例 -->
+            <div class="wall-item" data-index="6" data-ratio="2-3">
+                <img src="https://picsum.photos/id/169/600/900?grayscale&seed=niutui7" alt="牛腿·瑞兽" loading="lazy">
+                <div class="item-caption">
+                    <h3>天禄辟邪</h3>
+                    <p>圆雕瑞兽，徽州祠堂撑拱</p>
+                </div>
+            </div>
+            
+            <!-- 第8张: 1:1 比例 -->
+            <div class="wall-item" data-index="7" data-ratio="1-1">
+                <img src="https://picsum.photos/id/1049/600/600?grayscale&seed=niutui8" alt="牛腿·缠枝" loading="lazy">
+                <div class="item-caption">
+                    <h3>缠枝牡丹</h3>
+                    <p>清中期，富贵连绵</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/牛腿.js"></script>
+</body>
+</html>
