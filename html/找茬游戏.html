@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>承志堂 · 木雕寻珍</title>
+    <link rel="stylesheet" href="../css/找茬游戏.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🔍 唐肃宗宴官 · 木雕藏韵</h1>
+            <p class="subtitle">点选清单物品，悬停高亮区域欣赏细节</p>
+        </header>
+
+        <div class="game-layout">
+            <!-- 左侧大幅木雕图区（已下移并扩大） -->
+            <div class="image-area enlarged">
+                <div class="image-wrapper" id="imageWrapper">
+                    <!-- 木雕底图 (使用可商用替代图，实际替换为你的高清木雕图片) -->
+                    <img src="../pic/找茬游戏/唐肃宗.png" 
+                         alt="承志堂木雕-唐肃宗宴官" 
+                         class="woodcarving-img" 
+                         id="woodcarvingImg"
+                         style="width: 100%; height: auto; display: block;">
+                    
+                    <!-- 点击高亮点 (canvas层) -->
+                    <canvas id="overlayCanvas" class="overlay-canvas"></canvas>
+
+                    <!-- 放大特写弹窗 (默认隐藏) -->
+                    <div class="detail-popup" id="detailPopup">
+                        <div class="popup-content">
+                            <img src="" alt="局部特写" id="detailImage">
+                            <p id="detailCaption">匠心神韵 · 纤毫毕现</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 图片下方新增：承志堂木雕简介 -->
+                <div class="carving-description">
+                    <h3>《唐肃宗宴官图》——承志堂木雕瑰宝</h3>
+                    <p class="desc-text">此图位于宏村承志堂前厅中门，为清末徽州木雕巅峰之作。画面表现唐肃宗宴请文武百官、众官在宴前等候的场景。雕刻技艺精湛，人物姿态各异——有掏耳者、抚琴者、烧水侍者、赏画论谈者，背景衬以松柏、石桥、栏杆，并雕有鹤鹿等吉祥配景。整幅木雕人物众多却布局井然，堪称“民间故宫”的镇宅之宝，展现了徽商鼎盛时期的文化追求与匠人神技。</p>
+                </div>
+            </div>
+
+            <!-- 右侧任务清单卡片 (缩窄) -->
+            <aside class="task-panel narrow" id="taskPanel">
+                <h2>🧾 寻宝清单 <span class="task-count" id="taskCount">0/7</span></h2>
+                <ul class="task-list" id="taskList">
+                    <li data-task="boiling" id="task-boiling">🍵 烧水侍者</li>
+                    <li data-task="earpick" id="task-earpick">👂 掏耳者</li>
+                    <li data-task="fan" id="task-fan">🪭 扇子</li>
+                    <li data-task="birdcage" id="task-birdcage">🐦 鸟笼</li>
+                    <li data-task="qin" id="task-qin">🎶 抚琴者</li>
+                    <li data-task="chess" id="task-chess">⚫ 棋盘</li>
+                    <li data-task="jar" id="task-jar">🏺 被搬运的罐子</li>
+                </ul>
+                <!-- 解锁卡片（初始隐藏） -->
+                <div class="unlock-card hidden" id="unlockCard">
+                    <p>✨ 火眼金睛的你已过关！✨</p>
+                </div>
+            </aside>
+        </div>
+
+        <!-- 底部过关奖励按钮 (超链接跳转) -->
+       
+            <a href="#" class="reward-btn" id="rewardLink">✨ 过关奖励 · 探秘徽州三雕 ✨</a>
+    </div>
+
+    <!-- 引入JavaScript -->
+    <script src="../js/找茬游戏.js"></script>
+</body>
+</html>
