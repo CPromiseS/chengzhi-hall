@@ -1,7 +1,7 @@
-// 三雕.js —— 轮播图 + 历史时间轴 (整页滚动由CSS实现)
+// 三雕.js —— 轮播图放大效果 + 历史时间轴
 
 (function() {
-    // ---------- 1. 轮播图 (点击小圆点放大效果，然后恢复) ----------
+    // ---------- 1. 轮播图 (点击小圆点或按钮放大效果) ----------
     const slides = document.getElementById('carouselSlides');
     const leftBtn = document.getElementById('carouselLeft');
     const rightBtn = document.getElementById('carouselRight');
@@ -33,13 +33,13 @@
         slides.style.transform = `translateX(-${currentIndex * 100}%)`;
         updateDots();
 
-        // 给当前slide添加zoom类，500ms后移除
+        // 给当前slide添加zoom类，600ms后移除 (与过渡时间匹配)
         const currentSlide = document.querySelectorAll('.carousel-slide')[currentIndex];
         if (currentSlide) {
             currentSlide.classList.add('zoom');
             setTimeout(() => {
                 currentSlide.classList.remove('zoom');
-            }, 500);
+            }, 600); // 稍长于过渡时间
         }
     }
 
@@ -71,7 +71,7 @@
         startAutoPlay();
     }
 
-    // ---------- 2. 历史时间轴 ----------
+    // ---------- 2. 历史时间轴 (右侧) ----------
     const steps = document.querySelectorAll('#progress-bar-container .step');
     const lineProgress = document.getElementById('line-progress');
     const sections = document.querySelectorAll('#progress-content-section .section-content');
@@ -92,7 +92,4 @@
         step.addEventListener('click', function() { setActiveStep(idx); });
     });
     setActiveStep(0); // 默认激活宋元
-
-    // ---------- 3. 可选：处理滚屏后导航高亮 (无强制要求，可留空) ----------
-    // 可增加滚动监听，但非必需，保留空函数或忽略
 })();

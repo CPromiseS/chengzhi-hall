@@ -152,10 +152,10 @@ html {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.6s ease;  /* 放大效果过渡 */
 }
 .carousel-slide.zoom img {
-    transform: scale(1.08);
+    transform: scale(1.08);           /* 缓慢放大 */
 }
 .carousel-btn {
     position: absolute;
@@ -201,72 +201,71 @@ html {
     transform: scale(1.2);
 }
 
-/* ===== 2. 简介 ===== */
-.intro-section {
-    position: relative;
-    overflow: hidden;
+/* ===== 2. 简介+历史左右分栏 ===== */
+.intro-history-section {
+    display: flex;
+    align-items: center;
 }
-.intro-section::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url("https://file.xuancheng.gov.cn/1/201911/20191114155419734JpOqYA_xl.jpg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    opacity: 0.1;
-    z-index: 0;
-    pointer-events: none;
+.split-container {
+    display: flex;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: 3rem;
+    height: 80vh;
+}
+.split-left, .split-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+.split-title {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    color: #3b2c1e;
+    text-align: left;
 }
 .intro-text-only {
-    max-width: 1000px;
-    margin: 0 auto;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: #3f332b;
     text-align: justify;
-    line-height: 1.8;
-    padding: 2rem 2.5rem;
-    background: rgba(255, 255, 255, 0.85);
+    line-height: 1.7;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 1.8rem;
     border-radius: 30px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-    position: relative;
-    z-index: 1;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
 }
-
-/* ===== 3. 历史时间轴 ===== */
-.history-pipeline {
+.history-pipeline-compact {
     background: #dccdbd;
     border-radius: 30px;
-    padding: 2rem 2rem;
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
+    padding: 1.5rem;
     box-shadow: 0 15px 30px rgba(98,0,0,0.1);
+    height: fit-content;
 }
 #progress-bar-container {
     position: relative;
-    width: 90%;
-    margin: 0 auto 2rem;
-    height: 80px;
+    width: 100%;
+    margin: 0 auto 1.5rem;
+    height: 70px;
 }
 #progress-bar-container ul {
     padding: 0;
     margin: 0;
-    padding-top: 15px;
+    padding-top: 10px;
     z-index: 9999;
     position: absolute;
     width: 100%;
-    margin-top: -30px;
+    margin-top: -20px;
 }
 #progress-bar-container li:before {
     content: " ";
     display: block;
     margin: auto;
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     border: solid 2px #aaa;
     transition: all ease 0.3s;
@@ -283,18 +282,18 @@ html {
     text-align: center;
     color: #7e6c52;
     text-transform: uppercase;
-    font-size: 12px;
+    font-size: 11px;
     cursor: pointer;
     font-weight: 600;
     transition: all ease 0.2s;
-    height: 50px;
+    height: 45px;
     position: relative;
 }
 #progress-bar-container li .step-inner {
     position: absolute;
     width: 100%;
     bottom: 0;
-    font-size: 16px;
+    font-size: 14px;
 }
 #progress-bar-container li.active,
 #progress-bar-container li:hover {
@@ -303,29 +302,23 @@ html {
 #progress-bar-container li:after {
     content: " ";
     display: block;
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
     background: #8b5a2b;
     margin: auto;
-    border: solid 5px #8b5a2b;
+    border: solid 4px #8b5a2b;
     border-radius: 50%;
-    margin-top: 30px;
+    margin-top: 25px;
     transition: all ease 0.2s;
-}
-#progress-bar-container li:hover:after {
-    background: #b87c4b;
-}
-#progress-bar-container li.active:after {
-    background: #8b5a2b;
 }
 #progress-bar-container #line {
     width: 80%;
     margin: auto;
     background: #e0c9b5;
-    height: 5px;
+    height: 4px;
     position: absolute;
     left: 10%;
-    top: 47px;
+    top: 40px;
     z-index: 1;
     border-radius: 50px;
 }
@@ -339,53 +332,44 @@ html {
     border-radius: 50px;
     transition: all ease 0.9s;
 }
-#progress-content-section {
-    width: 100%;
-    margin: 1rem auto 0;
-}
 #progress-content-section .section-content {
-    padding: 20px 30px;
+    padding: 10px;
     text-align: center;
     color: #5a3f2b;
     display: none;
     animation: FadeInUp 600ms ease 1;
     animation-fill-mode: forwards;
-    transform: translateY(15px);
-    opacity: 0;
 }
 #progress-content-section .section-content.active {
     display: block;
 }
 @keyframes FadeInUp {
-    0% { transform: translateY(15px); opacity: 0; }
+    0% { transform: translateY(10px); opacity: 0; }
     100% { transform: translateY(0); opacity: 1; }
 }
 #progress-content-section .section-content h2 {
-    font-size: 2rem;
+    font-size: 1.6rem;
     color: #8b5a2b;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.3rem;
 }
 .history-desc p {
-    font-size: 1.3rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.4;
     color: #4a3a2a;
-    margin-bottom: 1.2rem;
+    margin-bottom: 0.8rem;
 }
 .history-img {
-    max-width: 600px;
-    width: 100%;
-    border-radius: 20px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-    margin: 0 auto;
-    display: block;
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
 }
 
-/* ===== 4. 雕刻题材卡片 ===== */
-.subject-grid {
+/* ===== 3. 雕刻题材 九卡片 ===== */
+.subject-grid.grid-9 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2.5rem;
-    max-width: 1200px;
+    gap: 2rem;
+    max-width: 1300px;
     margin: 0 auto;
 }
 .subject-card {
@@ -396,7 +380,7 @@ html {
     box-shadow: 0 12px 25px rgba(0,0,0,0.25);
     transition: transform 0.3s, box-shadow 0.3s;
     cursor: pointer;
-    height: 280px;
+    height: 260px;
     color: white;
 }
 .subject-card:hover {
@@ -419,11 +403,11 @@ html {
     transform: translateY(0);
 }
 .subject-content h3 {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     margin-bottom: 0.2rem;
 }
 .subject-content p {
-    font-size: 1.2rem;
+    font-size: 1rem;
     opacity: 0.9;
 }
 .subject-img {
@@ -436,17 +420,17 @@ html {
     transform: scale(1.08);
 }
 
-/* ===== 5. 图案寓意 (上推卡片) ===== */
-.pattern-special-grid {
+/* ===== 4. 图案寓意 15卡片 一行五个 ===== */
+.pattern-special-grid.grid-15 {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 2rem;
-    max-width: 1300px;
+    gap: 1.8rem;
+    max-width: 1400px;
     margin: 0 auto;
 }
 .pattern-box {
     position: relative;
-    height: 250px;
+    height: 240px;
     border-radius: 20px;
     overflow: hidden;
     cursor: pointer;
@@ -464,27 +448,27 @@ html {
 .pattern-box .content {
     text-align: center;
     background: #f4ebe1;
-    padding: 1.5rem 1rem;
+    padding: 1.2rem 0.8rem;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 .pattern-box .content img {
-    margin: 0 auto 0.6rem;
-    width: 50px;
-    height: 50px;
+    margin: 0 auto 0.4rem;
+    width: 45px;
+    height: 45px;
     object-fit: contain;
-    border-radius: 10px;
+    border-radius: 8px;
 }
 .pattern-box .content h3 {
-    font-size: 2.0rem;
+    font-size: 1.6rem;
     color: #3a4a4f;
     margin-bottom: 0.2rem;
 }
 .pattern-box .content p {
     color: #4a3a2a;
-    font-size: 1.2rem;
+    font-size: 1rem;
 }
 .pattern-box:hover .image {
     top: 0;
@@ -493,17 +477,17 @@ html {
     transform: translateY(100%);
 }
 
-/* ===== 6. 制作工艺 ===== */
-.craft-grid {
+/* ===== 5. 制作工艺 11卡片 一行五个 占两行 ===== */
+.craft-grid.grid-11 {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 1.5rem;
     max-width: 1300px;
     margin: 0 auto;
 }
 .craft-card {
     position: relative;
-    height: 220px;
+    height: 210px;
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 12px 22px rgba(0,0,0,0.2);
@@ -526,7 +510,7 @@ html {
     align-items: center;
     opacity: 0;
     transition: 0.3s;
-    padding: 1rem;
+    padding: 0.8rem;
     text-align: center;
 }
 .craft-card:hover .craft-overlay {
@@ -536,19 +520,18 @@ html {
     transform: scale(1.06);
 }
 .craft-overlay h3 {
-    font-size: 2rem;
-    margin-bottom: 0.4rem;
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
     border-bottom: 2px solid #c7a063;
 }
 .craft-overlay p {
-    font-size: 1.2rem;
+    font-size: 1rem;
     color: #f3e1c0;
 }
 
-/* ===== 7. 雕刻技法 (手风琴推拉卡片) ===== */
-.tech-accordion-grid {
+/* ===== 6. 雕刻技法 一行五个手风琴 ===== */
+.tech-accordion-grid.grid-5 {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
     gap: 1.5rem;
     max-width: 1300px;
@@ -594,15 +577,15 @@ html {
     opacity: 1;
 }
 .tech-overlay h3 {
-    font-size: 2.2rem;
+    font-size: 2rem;
     border-bottom: 2px solid #d1a570;
     margin-bottom: 0.5rem;
 }
 .tech-overlay p {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
 }
 
-/* ===== 8. 三雕应用 (标记) ===== */
+/* ===== 7. 三雕应用 ===== */
 .application-section {
     background: #ddd3c5;
     padding: 2rem 1rem;
@@ -661,7 +644,7 @@ html {
     bottom: 50%;
     transform: translate(0, 50%);
     left: 30px;
-    width: 240px;
+    width: 220px;
     background: rgba(255, 245, 235, 0.95);
     backdrop-filter: blur(4px);
     border-radius: 16px;
@@ -687,7 +670,7 @@ html {
     border: 2px solid #b48b5a;
 }
 .marker-popup h4 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     color: #3a4a4f;
 }
 .map-hint {
@@ -697,7 +680,6 @@ html {
     color: #5f4e3e;
 }
 
-/* footer */
 .footer {
     background: #35281d;
     color: #cbb295;
@@ -708,20 +690,18 @@ html {
 
 /* 响应式调整 */
 @media (max-width: 1200px) {
-    .app-map-container { aspect-ratio: 4/3; }
-    .craft-grid { grid-template-columns: repeat(3,1fr); }
-    .pattern-special-grid { grid-template-columns: repeat(3,1fr); }
+    .pattern-special-grid.grid-15 { grid-template-columns: repeat(3,1fr); }
+    .craft-grid.grid-11 { grid-template-columns: repeat(3,1fr); }
+    .split-container { flex-direction: column; height: auto; }
 }
-@media (max-width: 1000px) {
-    .subject-grid { grid-template-columns: repeat(2,1fr); }
-    .pattern-special-grid { grid-template-columns: repeat(2,1fr); }
-    .tech-accordion-grid { flex-wrap: wrap; }
-}
-@media (max-width: 700px) {
-    .subject-grid { grid-template-columns:1fr; }
-    .pattern-special-grid { grid-template-columns:1fr; }
-    .craft-grid { grid-template-columns:1fr; }
+@media (max-width: 800px) {
+    .subject-grid.grid-9 { grid-template-columns: repeat(2,1fr); }
+    .pattern-special-grid.grid-15 { grid-template-columns: repeat(2,1fr); }
+    .craft-grid.grid-11 { grid-template-columns: repeat(2,1fr); }
 }
 @media (max-width: 600px) {
-    .marker-popup { width: 160px; }
+    .subject-grid.grid-9 { grid-template-columns:1fr; }
+    .pattern-special-grid.grid-15 { grid-template-columns:1fr; }
+    .craft-grid.grid-11 { grid-template-columns:1fr; }
+    .tech-accordion-grid.grid-5 { flex-wrap: wrap; }
 }
