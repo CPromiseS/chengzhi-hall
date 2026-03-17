@@ -1,65 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>徽韵五态 · 马头墙</title>
-    <!-- 引入外部 CSS -->
+    <title>徽韵 · 马头墙 | 承志堂科普</title>
     <link rel="stylesheet" href="../css/马头墙.css">
 </head>
 <body>
-    <div class="page-title">
-        <h1>◈ 五态 · 马头墙 ◈</h1>
-        <p>青砖黛瓦间的韵律</p>
+    <!-- 全屏滚动容器 -->
+    <div class="scroll-container">
+        <!-- 第一部分：马头墙由来介绍 -->
+        <section class="section" id="intro">
+            <!-- 背景图片容器 -->
+            <div class="section-bg" style="background-image: url('../pic/马头墙/5.png');"></div>
+            <div class="section-content">
+                <div class="intro-wrapper">
+                    <div class="intro-left">
+                        <h1 class="page-title">马头墙 · 由来</h1>
+                        <div class="intro-text-card">
+                            <p class="intro-paragraph">&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp马头墙，又称风火墙、封火墙，是徽派建筑的灵魂符号。始于明代，因徽州村落建筑密集，火灾频发，匠人将山墙砌高出屋顶，以阻火势蔓延。墙顶叠落成阶梯状，形似马头，故得名。</p>
+                            <p class="intro-paragraph">&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp它不仅是防火屏障，更承载着徽商“步步高升”的祈愿。粉墙黛瓦，错落有致，与青山绿水相映，成为中国水墨画般的意境。马头墙的叠数、装饰，更暗含严格的封建礼制——平民、乡绅、宗祠各有规制。</p>
+                        </div>
+                    </div>
+                    <div class="intro-right">
+                        <div class="intro-image-frame">
+                            <img src="../pic/马头墙/南屏.jpg" alt="宏村马头墙全景" class="intro-image">
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-hint">▼ 滚动继续 ▼</div>
+            </div>
+        </section>
+
+        <!-- 第二部分：承志堂马头墙特点（图文遮罩卡片） -->
+        <section class="section" id="czth">
+            <!-- 背景图片容器 -->
+            <div class="section-bg" style="background-image: url('../pic/马头墙/5.png');"></div>
+            <div class="section-content">
+                <h1 class="page-title">承志堂 · 马头墙</h1>
+                <div class="feature-showcase">
+                    <!-- 卡片1：五叠式 -->
+                    <div class="feature-card">
+                        <div class="card-image-wrapper">
+                            <img src="../pic/马头墙/南屏.jpg" alt="五叠式马头墙" class="card-bg">
+                            <div class="card-overlay">
+                                <h3 class="card-title">五叠式“五岳朝天”</h3>
+                                <p class="card-desc">承志堂作为徽商巨宅，采用最高等级五叠式马头墙，称“五岳朝天”，彰显主人汪定贵的财力与地位。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 卡片2：印斗式座头 -->
+                    <div class="feature-card">
+                        <div class="card-image-wrapper">
+                            <img src="../pic/马头墙/南屏.jpg" alt="印斗式座头" class="card-bg">
+                            <div class="card-overlay">
+                                <h3 class="card-title">精雕“印斗式”座头</h3>
+                                <p class="card-desc">墙脊座头采用印斗式，其形酷似官印，体现徽商“以商入仕”的渴望，砖雕细腻，纹饰繁复。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 卡片3：金边彩绘 -->
+                    <div class="feature-card">
+                        <div class="card-image-wrapper">
+                            <img src="../pic/马头墙/南屏.jpg" alt="金边彩绘" class="card-bg">
+                            <div class="card-overlay">
+                                <h3 class="card-title">金边彩绘</h3>
+                                <p class="card-desc">博风板边缘残留金箔与彩绘痕迹，鼎盛时期金线勾勒，与内部木雕金箔呼应。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 卡片4：九宫天井 -->
+                    <div class="feature-card">
+                        <div class="card-image-wrapper">
+                            <img src="../pic/马头墙/南屏.jpg" alt="九宫天井" class="card-bg">
+                            <div class="card-overlay">
+                                <h3 class="card-title">九宫天井·墙势呼应</h3>
+                                <p class="card-desc">全宅9个天井，马头墙随院落层层跌落，形成错落有致的天际线，防火与美学兼备。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-hint">▼ 滚动继续 ▼</div>
+            </div>
+        </section>
+
+        <!-- 第三部分：叠数滑动器（竖版图片 + 文字介绍） -->
+        <section class="section" id="slider-section">
+            <!-- 背景图片容器 -->
+            <div class="section-bg" style="background-image: url('../pic/马头墙/5.png');"></div>
+            <div class="section-content">
+                <h1 class="page-title">叠数 · 等级规制</h1>
+                
+                <div class="slider-container-vertical">
+                    <!-- 左侧：竖版图片区域（2:3比例） -->
+                    <div class="slider-image-vertical">
+                        <div class="image-frame-vertical">
+                            <img id="wallImage" src="../pic/马头墙/南屏.jpg" alt="马头墙叠数展示" class="vertical-img">
+                            <img id="wallImageNext" class="vertical-img next-img" alt="下一张">
+                        </div>
+                    </div>
+                    
+                    <!-- 右侧：文字介绍区域 -->
+                    <div class="slider-info-vertical">
+                        <div class="info-card-vertical">
+                            <div class="level-badge-large" id="levelName">一叠式</div>
+                            <h2 id="levelTitle">微民小筑 · 遮风挡雨</h2>
+                            <div class="level-description" id="levelDescription">
+                                单层马头墙，多见于山村简陋屋舍。仅以墙垛高出屋顶，象征性防火，朴素至极。墙体多为夯土或碎砖，几乎无装饰。
+                            </div>
+                            <div class="level-etiquette" id="levelEtiquette">
+                                <span>封建礼制：贫民、棚户、山野村居</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 滑动器放在最下方 -->
+                <div class="slider-control-bottom">
+                    <input type="range" id="levelSlider" class="level-slider-vertical" min="1" max="5" value="1" step="1">
+                    <div class="slider-labels-vertical">
+                        <span>一叠</span>
+                        <span>二叠</span>
+                        <span>三叠</span>
+                        <span>四叠</span>
+                        <span>五叠</span>
+                    </div>
+                </div>
+                <div class="scroll-hint">▼ 滚动继续 ▼</div>
+            </div>
+        </section>
+
+        <!-- 第四部分：五式马头墙（手风琴卡片） -->
+        <section class="section" id="five-types">
+            <!-- 背景图片容器 -->
+            <div class="section-bg" style="background-image: url('../pic/马头墙/5.png');"></div>
+            <div class="section-content">
+                <h1 class="page-title">五式 · 马头墙</h1>
+                
+                <!-- 手风琴容器 -->
+                <div class="accordion">
+                    <!-- 1. 鹊尾式 -->
+                    <div class="card" data-index="0">
+                        <img src="../pic/马头墙/南屏.jpg" alt="鹊尾式马头墙" class="card-img">
+                        <div class="overlay">
+                            <h2>鹊尾式</h2>
+                            <p class="detail-text">徽州早期形态，脊端如喜鹊尾羽，<br>轻盈上扬，多用于民宅，寓意吉祥。</p>
+                        </div>
+                    </div>
+                    <!-- 2. 印斗式 -->
+                    <div class="card" data-index="1">
+                        <img src="../pic/马头墙/南屏.jpg" alt="印斗式马头墙" class="card-img">
+                        <div class="overlay">
+                            <h2>印斗式</h2>
+                            <p class="detail-text">座头起方形如官印，商贾宅邸常用，寓“以商入仕，以仕护商”。</p>
+                        </div>
+                    </div>
+                    <!-- 3. 朝笏式 -->
+                    <div class="card" data-index="2">
+                        <img src="../pic/马头墙/南屏.jpg" alt="朝笏式马头墙" class="card-img">
+                        <div class="overlay">
+                            <h2>朝笏式</h2>
+                            <p class="detail-text">形似朝臣玉笏，曲线内弧，书香门第偏爱，蕴藏“忠君向上”之志。</p>
+                        </div>
+                    </div>
+                    <!-- 4. 坐吻式 -->
+                    <div class="card" data-index="3">
+                        <img src="../pic/马头墙/南屏.jpg" alt="坐吻式马头墙" class="card-img">
+                        <div class="overlay">
+                            <h2>坐吻式</h2>
+                            <p class="detail-text">脊端设吻兽（鳌鱼/天狗），常见于宗祠，庄重威仪，祈防火安澜。</p>
+                        </div>
+                    </div>
+                    <!-- 5. 无座式 -->
+                    <div class="card" data-index="4">
+                        <img src="../pic/马头墙/南屏.jpg" alt="无座式马头墙" class="card-img">
+                        <div class="overlay">
+                            <h2>无座式</h2>
+                            <p class="detail-text">座头无装饰，仅叠落墙体，最朴素形态，多见于次要建筑或山墙连接处。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
-    <!-- 手风琴卡片容器：五种马头墙样式 -->
-    <div class="accordion">
-        <!-- 1. 鹊尾式 -->
-        <div class="card" data-index="0">
-            <img src="https://picsum.photos/id/1043/800/900?grayscale&seed=quewei" alt="鹊尾式马头墙" class="card-img">
-            <div class="overlay">
-                <h2>鹊尾式</h2>
-                <p class="detail-text">徽州早期形态，脊端如喜鹊尾羽，轻盈上扬，多用于民宅，寓意吉祥。</p>
-            </div>
-        </div>
-        <!-- 2. 坐吻式 -->
-        <div class="card" data-index="1">
-            <img src="https://picsum.photos/id/1047/800/900?grayscale&seed=zuowen" alt="坐吻式马头墙" class="card-img">
-            <div class="overlay">
-                <h2>坐吻式</h2>
-                <p class="detail-text">脊端设吻兽（鳌鱼/天狗），常见于宗祠，庄重威仪，祈防火安澜。</p>
-            </div>
-        </div>
-        <!-- 3. 印斗式 -->
-        <div class="card" data-index="2">
-            <img src="https://picsum.photos/id/104/800/900?grayscale&seed=yindou" alt="印斗式马头墙" class="card-img">
-            <div class="overlay">
-                <h2>印斗式</h2>
-                <p class="detail-text">座头起方形如官印，商贾宅邸常用，寓“以商入仕，以仕护商”。</p>
-            </div>
-        </div>
-        <!-- 4. 笏板式 -->
-        <div class="card" data-index="3">
-            <img src="https://picsum.photos/id/129/800/900?grayscale&seed=huban" alt="笏板式马头墙" class="card-img">
-            <div class="overlay">
-                <h2>笏板式</h2>
-                <p class="detail-text">形似朝臣玉笏，曲线内弧，书香门第偏爱，蕴藏“忠君向上”之志。</p>
-            </div>
-        </div>
-        <!-- 5. 茶担式 -->
-        <div class="card" data-index="4">
-            <img src="https://picsum.photos/id/42/800/900?grayscale&seed=chadan" alt="茶担式马头墙" class="card-img">
-            <div class="overlay">
-                <h2>茶担式</h2>
-                <p class="detail-text">源于挑茶担的弧线，两端翘起如扁担，徽商茶号特有，象征负重致远。</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer-note">—— 移步换景 · 五韵天成 ——</div>
-
-    <!-- 引入外部 JavaScript -->
     <script src="../js/马头墙.js"></script>
 </body>
 </html>

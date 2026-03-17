@@ -1,58 +1,458 @@
+/* style.css */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+/* 为每个section添加背景图片容器 */
+.section {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.8;  /* 调整透明度，让前景内容更清晰 */
+    z-index: 0;
+    pointer-events: none;  /* 确保背景不干扰点击事件 */
+}
+
+/* 确保内容在背景之上 */
+.section-content {
+    position: relative;
+    z-index: 1;
+}
 
 body {
-    background: linear-gradient(145deg, #2b3a2b 0%, #1e2a1e 100%);
+    font-family: 'Noto Serif SC', '华文楷体', 'KaiTi', 'SimSun', serif;
+    background: transparent;
+    color: #ecd7b4;
+    line-height: 1.6;
+    overflow: hidden; /* 隐藏body滚动条，由容器控制 */
+}
+
+/* 全屏滚动容器 */
+.scroll-container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 每个section强制全屏 + 滚动捕捉 */
+.section {
     min-height: 100vh;
+    height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-content {
+    max-width: 1400px;
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    font-family: 'Segoe UI', 'Noto Serif SC', '华文楷体', 'KaiTi', serif;
-    padding: 2rem 1rem;
+    padding: 40px 20px;
+    position: relative;
 }
 
 .page-title {
-    margin-bottom: 2.5rem;
-    text-align: center;
-}
-
-.page-title h1 {
-    font-size: 2.6rem;
-    font-weight: 300;
+    font-size: 2.8rem;
+    font-weight: 350;
     letter-spacing: 6px;
     color: #ecd7b4;
     text-shadow: 2px 2px 0 #3f5a3f, 4px 4px 0 rgba(0,0,0,0.2);
-    text-transform: uppercase;
     border-bottom: 1px solid #b69e7c;
     display: inline-block;
-    padding-bottom: 0.5rem;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+     margin-top: 60px;
 }
 
-.page-title p {
+.scroll-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #312a20;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    animation: bounce 2s infinite;
+    opacity: 0.7;
+    z-index: 10;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+    40% {transform: translateX(-50%) translateY(-10px);}
+    60% {transform: translateX(-50%) translateY(-5px);}
+}
+
+/* 第一部分：由来介绍 - 左右布局 */
+.intro-wrapper {
+    display: flex;
+    gap: 50px;
+    align-items: stretch;
+    height: 100%;
+}
+
+.intro-left {
+    flex: 1.2;
+}
+
+.intro-right {
+    flex: 0.9;
+}
+
+.intro-text-card {
+    background: rgba(30, 40, 25, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 35px;
+    border: 1px solid #b69e7c;
+    box-shadow: 0 20px 30px -10px #0a0f0a;
+    margin-top: 60px;
+}
+
+.intro-paragraph {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #d8c9b5;
+    text-align: justify;
+    line-height: 1.8;
+}
+
+.intro-quote {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #ebd5b0;
+    border-left: 6px solid #b67e52;
+    padding-left: 20px;
+    margin-top: 30px;
+}
+
+.intro-image-frame {
+    background: #2f4130;
+    padding: 20px;
+    border-radius: 40px;
+    border: 2px solid #b69e7c;
+    box-shadow: 0 25px 35px -10px #0a0f0a;
+    height: 100%; /* 添加这一行，让框架充满父容器高度 */
+    display: flex;
+    flex-direction: column;
+}
+
+.intro-image {
+    width: 100%;
+    height: auto;
+    border-radius: 30px;
+    border: 3px solid #957254;
+    transition: transform 0.5s;
+    flex: 1; /* 添加这一行，让图片填充剩余空间 */
+    object-fit: cover; /* 添加这一行，确保图片覆盖整个区域不变形 */
+}
+
+.intro-image:hover {
+    transform: scale(1.02);
+}
+
+.image-caption {
+    text-align: center;
+    margin-top: 15px;
     color: #c4b09c;
     font-style: italic;
-    margin-top: 0.5rem;
-    font-size: 1.1rem;
 }
 
-/* 手风琴主容器 */
+/* 第二部分：承志堂特点 - 图文遮罩卡片 */
+.feature-showcase {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    height: 60%;
+    margin-top: 20px;
+}
+
+.feature-card {
+    height: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 30px -8px #0a0f0a;
+    border: 2px solid #b69e7c;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: #ecd7b4;
+}
+
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.card-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s;
+}
+
+.feature-card:hover .card-bg {
+    transform: scale(1.1);
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(10, 20, 8, 0.1), rgba(30, 40, 25, 0.4));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px 20px;
+    opacity: 0.9;
+    transition: opacity 0.3s, background 0.3s;
+}
+
+.feature-card:hover .card-overlay {
+    background: linear-gradient(to top, rgba(10, 20, 8, 0.98), rgba(50, 65, 40, 0.6));
+}
+
+
+.card-title {
+    font-size: 1.8rem;
+    color: #f7e3b4;
+    margin-bottom: 10px;
+    padding-left: 5px;
+}
+
+.card-desc {
+    color: #d0bc9f;
+    font-size: 1.35rem;
+    line-height: 1.5;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.4s, opacity 0.4s;
+    max-height: 0;
+}
+
+.feature-card:hover .card-desc {
+    transform: translateY(0);
+    opacity: 1;
+    max-height: 100px;
+}
+
+/* 第三部分：竖版滑动器 - 优化版 */
+.slider-container-vertical {
+    display: flex;
+    gap: 30px;
+    height: 70%;
+    margin-bottom: 5px;
+    margin-top: -5px;
+    align-items: center;
+}
+
+/* 左侧图片区域 - 为主，占比更大 */
+.slider-image-vertical {
+    flex: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-frame-vertical {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 4/3;
+    border-radius: 30px;
+    overflow: hidden;
+    border: 4px solid #b69e7c;
+    box-shadow: 0 25px 35px -10px #0a0f0a;
+}
+
+.vertical-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.6s ease;
+}
+
+.next-img {
+    opacity: 0;
+}
+
+/* 右侧文字区域 */
+.slider-info-vertical {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.info-card-vertical {
+    background: #2f4130;
+    border-radius: 40px;
+    padding: 25px 25px;
+    border: 2px solid #b69e7c;
+    box-shadow: inset 0 0 0 2px #5b7450, 0 20px 30px -8px #0a0f0a;
+    width: 100%;
+    aspect-ratio: 2/3;
+    max-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+.level-badge-large {
+    display: inline-block;
+    background: #b67e52;
+    padding: 4px 20px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #fef7e7;
+    margin-bottom: 15px;  /* 从8px增加到15px */
+    border: 2px solid #efd096;
+    box-shadow: 0 3px 0 #5e3b21;
+    align-self: flex-start;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.info-card-vertical h2 {
+    font-size: 2.5rem;
+    color: #f7e3b4;
+    margin-bottom: 20px;  /* 从10px增加到20px */
+    line-height: 1.2;
+}
+
+.level-description {
+    font-size: 1.7rem;
+    color: #d8c9b5;
+    margin-bottom: 25px;  /* 从12px增加到25px */
+    line-height: 1.5;
+    overflow-y: visible;
+    flex: 0 1 auto;
+    max-height: none;
+}
+
+.level-etiquette {
+    font-size: 1.5rem;
+    background: #3b503b;
+    padding: 10px 18px;
+    border-radius: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;  /* 从5px增加到10px */
+    margin-bottom: 20px;  /* 从12px增加到20px */
+    border: 1px solid #b69e7c;
+    align-self: flex-start;
+}
+
+/* 可选：增加特征标签与礼制之间的间距 */
+.feature-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;  /* 从8px增加到10px */
+    margin-top: 15px;  /* 从5px增加到15px */
+}
+
+.feature-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+
+
+/* 滑动控制区 */
+.slider-control-bottom {
+    margin-top: -5px;
+    position: relative;
+    z-index: 10;
+}
+
+.level-slider-vertical {
+    width: 100%;
+    height: 14px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: linear-gradient(90deg, #5f7650, #b69e7c, #8b6d4b);
+    border-radius: 30px;
+    outline: none;
+    border: 2px solid #4a5e3a;
+}
+
+.level-slider-vertical::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 32px;
+    height: 32px;
+    background: #ecd7b4;
+    border-radius: 50%;
+    border: 3px solid #5d432e;
+    box-shadow: 0 4px 10px #1a2a1a;
+    cursor: pointer;
+}
+
+.slider-labels-vertical {
+    display: flex;
+    justify-content: space-between;
+    color: #3a3530;
+    font-size: 1.5rem;
+    padding: 0 8px;
+    margin-top: 8px;
+}
+
+/* 第四部分：手风琴 */
+.types-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #c4b09c;
+    margin-bottom: 20px;
+}
+
 .accordion {
     display: flex;
     width: 100%;
-    max-width: 1300px;
     height: 550px;
     gap: 12px;
     border-radius: 32px;
     background: #2f4130;
     padding: 16px;
     box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(235, 215, 180, 0.3);
+    margin-bottom: 20px;
 }
 
-/* 卡片基座 */
 .card {
     flex: 1;
     border-radius: 28px;
@@ -65,31 +465,27 @@ body {
     background-clip: padding-box;
 }
 
-/* 鼠标悬停 —— 完全展开，水平推拉效果 (向上平移 + 轻微放大) */
 .card:hover {
-    flex: 3.2;                       /* 从1膨胀到3.2，视觉完全展开 */
-    transform: translateY(-8px) scale(1.02);  /* 推拉感：上移且稍微放大 */
+    flex: 3.2;
+    transform: translateY(-8px) scale(1.02);
     border-color: #e9d2ae;
     box-shadow: 0 20px 28px -6px #0a0f0a;
 }
 
-/* 图片铺满卡片，并保证比例cover，制造统一感 */
 .card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
     transition: transform 0.7s ease;
-    filter: grayscale(0.3) brightness(0.9);  /* 微做旧，契合徽派意境 */
+    filter: grayscale(0.3) brightness(0.9);
 }
 
-/* 悬停时图片轻微动感 (与父级平移错开，增加层次) */
 .card:hover .card-img {
-    transform: scale(1.05) translateX(2%);   /* 横向微移，加强推拉趣味 */
+    transform: scale(1.05) translateX(2%);
     filter: grayscale(0) brightness(1.02);
 }
 
-/* 下方遮罩文字层 (绝对定位 + 渐变遮罩) */
 .overlay {
     position: absolute;
     bottom: 0;
@@ -105,7 +501,6 @@ body {
     border-top: 1px solid rgba(230, 200, 160, 0.3);
 }
 
-/* 悬停时遮罩平滑跟随出现 */
 .card:hover .overlay {
     transform: translateY(0);
     opacity: 1;
@@ -121,11 +516,10 @@ body {
     text-shadow: 0 2px 5px #1f2e1b;
 }
 
-/* 详细描述文本：默认隐藏（透明且不可见），只有在卡片悬停时才显示 */
 .detail-text {
-    font-size: 1rem;
+    font-size: 1.5rem;
     line-height: 1.5;
-    max-width: 280px;
+    max-width: 400px;
     text-shadow: 0 1px 3px black;
     opacity: 0;
     visibility: hidden;
@@ -134,23 +528,33 @@ body {
     margin-top: 0;
 }
 
-/* 卡片悬停时，显示详细文字 */
 .card:hover .detail-text {
     opacity: 1;
     visibility: visible;
-    max-height: 100px;  /* 足够显示文字的高度 */
+    max-height: 100px;
     margin-top: 0.5rem;
 }
 
-/* 底部装饰 */
 .footer-note {
-    margin-top: 2.2rem;
+    text-align: center;
     color: #b7a483;
     letter-spacing: 4px;
     font-size: 0.9rem;
     font-style: italic;
-    border-top: 1px dashed #6f7e5f;
-    padding-top: 1rem;
-    width: 60%;
-    text-align: center;
+    margin-top: 10px;
+}
+
+/* 响应式 */
+@media (max-width: 1000px) {
+    .page-title { font-size: 2.2rem; }
+    .intro-wrapper { flex-direction: column; }
+    .feature-showcase { grid-template-columns: repeat(2, 1fr); height: auto; }
+    .slider-container-vertical { flex-direction: column; height: auto; }
+    .accordion { height: 450px; }
+}
+
+@media (max-width: 700px) {
+    .feature-showcase { grid-template-columns: 1fr; }
+    .accordion { flex-direction: column; height: auto; }
+    .card { height: 300px; }
 }
