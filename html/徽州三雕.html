@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徽州三雕 · 三雕同辉</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 外部 CSS 文件 -->
+    <link rel="stylesheet" href="../css/徽州三雕.css">
+</head>
+<body>
+    <!-- 右侧浮动导航 -->
+    <div class="floating-nav">
+        <a href="#carousel" class="nav-dot" data-label="展示"><i class="fas fa-images"></i></a>
+        <a href="#intro" class="nav-dot" data-label="简介"><i class="fas fa-info"></i></a>
+        <a href="#history" class="nav-dot" data-label="历史"><i class="fas fa-timeline"></i></a>
+        <a href="#subject" class="nav-dot" data-label="题材"><i class="fas fa-pagelines"></i></a>
+        <a href="#pattern" class="nav-dot" data-label="寓意"><i class="fas fa-leaf"></i></a>
+        <a href="#craft" class="nav-dot" data-label="工艺"><i class="fas fa-hammer"></i></a>
+        <a href="#tech" class="nav-dot" data-label="技法"><i class="fas fa-crop-alt"></i></a>
+        <a href="#application" class="nav-dot" data-label="应用"><i class="fas fa-archway"></i></a>
+    </div>
+
+    <!-- 滚动容器 (整页滚动) -->
+    <div class="scroll-container" id="scrollContainer">
+        <main>
+            <!-- 1. 轮播图 -->
+            <section id="carousel" class="section carousel-section">
+                <h2 class="section-title"><span class="title-underline">三雕展示</span></h2>
+                <div class="carousel-container">
+                    <div class="carousel-slides" id="carouselSlides">
+                        <div class="carousel-slide"><img src="https://file.xuancheng.gov.cn/1/201911/20191114155419734JpOqYA_xl.jpg" alt="砖雕1"></div>
+                        <div class="carousel-slide"><img src="../pic/木雕/展示1.jpg" alt="木雕1"></div>
+                        <div class="carousel-slide"><img src="../pic/木雕/展示2.jpg" alt="石雕1"></div>
+                        <div class="carousel-slide"><img src="../pic/木雕/展示3.jpg" alt="三雕合璧"></div>
+                    </div>
+                    <button class="carousel-btn left" id="carouselLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn right" id="carouselRight"><i class="fas fa-chevron-right"></i></button>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+            </section>
+
+            <!-- 2. 简介（徽州三雕） -->
+            <section id="intro" class="section intro-section">
+                <h2 class="section-title"><span class="title-underline">徽州三雕 · 简介</span></h2>
+                <div class="intro-text-only">
+                    <p>徽州三雕是徽州地区木雕、砖雕、石雕三种民间雕刻艺术的总称，2006年列入第一批国家级非物质文化遗产。它们广泛用于徽派建筑的门楼、梁架、窗扇、柱础等部位，以刀法刚健、层次丰富、意蕴深厚著称。</p>
+                    <p>木雕多用楠木、柏木，雕琢人物故事、祥禽瑞兽；砖雕以质地细腻的青砖为材，展现戏曲典故、花卉博古；石雕取材黟县青石、麻石，运用于牌坊、栏杆，浑厚古朴。三雕互补，共同构成粉墙黛瓦上的立体史书。</p>
+                    <p>徽商“贾而好儒”的审美与匠人世代心手相传，使三雕不仅成为建筑装饰，更承载着儒家伦理、吉祥祈愿，是徽州文化的活化石。</p>
+                </div>
+            </section>
+
+            <!-- 3. 历史发展（三雕历史） -->
+            <section id="history" class="section history-section">
+                <h2 class="section-title"><span class="title-underline">三雕历史</span></h2>
+                <div class="history-pipeline">
+                    <div id="progress-bar-container">
+                        <ul>
+                            <li class="step step01 active" data-step="0"><div class="step-inner">宋元萌芽</div></li>
+                            <li class="step step02" data-step="1"><div class="step-inner">明代成熟</div></li>
+                            <li class="step step03" data-step="2"><div class="step-inner">清代鼎盛</div></li>
+                        </ul>
+                        <div id="line"><div id="line-progress"></div></div>
+                    </div>
+                    <div id="progress-content-section">
+                        <div class="section-content active">
+                            <h2>宋元 · 三雕萌芽</h2>
+                            <div class="history-desc"><p>宋代中原工匠南迁，砖雕、石雕初现于墓室、佛塔；木雕多用于梁架。风格简约，以花卉几何纹为主，朴拙有力。</p><img src="../pic/木雕/发展1.jpg" class="history-img" alt="宋元示意"></div>
+                        </div>
+                        <div class="section-content">
+                            <h2>明代 · 融合发展</h2>
+                            <div class="history-desc"><p>徽商兴起，三雕广泛应用于祠堂、民居。深浮雕、透雕普及，题材囊括戏曲人物、祥禽瑞兽，构图严谨，古大气象。</p><img src="../pic/木雕/发展2.jpg" class="history-img" alt="明代示意"></div>
+                        </div>
+                        <div class="section-content">
+                            <h2>清代 · 技艺巅峰</h2>
+                            <div class="history-desc"><p>多层透雕可达七八层，木雕繁复精巧，砖雕极尽华美，石雕雄浑细腻。吉祥图案与儒家典故融合，登峰造极。</p><img src="../pic/木雕/发展3.jpg" class="history-img" alt="清代示意"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. 雕刻题材 (六项) -->
+            <section id="subject" class="section subject-section">
+                <h2 class="section-title"><span class="title-underline">雕刻题材</span></h2>
+                <div class="subject-grid">
+                    <div class="subject-card"><img class="subject-img" src="../pic/木雕/禽兽.jpg" alt="禽兽"><div class="subject-content"><h3>禽兽题材</h3><p>龙凤麒麟 · 狮子戏球</p></div></div>
+                    <div class="subject-card"><img class="subject-img" src="../pic/木雕/八宝.jpg" alt="八宝"><div class="subject-content"><h3>八宝题材</h3><p>暗八仙 · 法螺宝伞</p></div></div>
+                    <div class="subject-card"><img class="subject-img" src="../pic/木雕/云头.jpg" alt="云头"><div class="subject-content"><h3>云头题材</h3><p>祥云如意 · 连绵不绝</p></div></div>
+                    <div class="subject-card"><img class="subject-img" src="../pic/木雕/吉祥.jpg" alt="吉祥"><div class="subject-content"><h3>吉祥题材</h3><p>福禄寿喜 · 博古杂宝</p></div></div>
+                    <div class="subject-card"><img class="subject-img" src="../pic/砖雕/牡丹.png" alt="花鸟"><div class="subject-content"><h3>花鸟题材</h3><p>喜鹊登梅 · 富贵牡丹</p></div></div>
+                    <div class="subject-card"><img class="subject-img" src="../pic/木雕/回.jpg" alt="人物"><div class="subject-content"><h3>人物题材</h3><p>八仙过海 · 渔樵耕读</p></div></div>
+                </div>
+            </section>
+
+            <!-- 5. 图案寓意 (官员/童子/仙人/龙/凤/鹿/松/竹/梅/莲) 一行五个 -->
+            <section id="pattern" class="section pattern-section">
+                <h2 class="section-title"><span class="title-underline">图案寓意</span></h2>
+                <div class="pattern-special-grid">
+                    <div class="pattern-box"><img class="image" src="../pic/木雕/吉祥.jpg" alt="官员"><div class="content"><img src="../pic/木雕/回纹.jpg" alt="icon"><h3>官员</h3><p>加官进爵</p></div></div>
+                    <div class="pattern-box"><img class="image" src="../pic/木雕/八宝.jpg" alt="童子"><div class="content"><img src="../pic/木雕/卷草纹.jpg" alt="icon"><h3>童子</h3><p>连生贵子</p></div></div>
+                    <div class="pattern-box"><img class="image" src="../pic/木雕/云头.jpg" alt="仙人"><div class="content"><img src="../pic/木雕/龙凤纹.jpg" alt="icon"><h3>仙人</h3><p>长生久视</p></div></div>
+                    <div class="pattern-box"><img class="image" src="../pic/木雕/龙.jpg" alt="龙"><div class="content"><img src="../pic/木雕/回纹.jpg" alt="icon"><h3>龙</h3><p>皇权尊荣</p></div></div>
+                    <div class="pattern-box"><img class="image" src="../pic/木雕/禽兽.jpg" alt="凤"><div class="content"><img src="../pic/木雕/卷草纹.jpg" alt="icon"><h3>凤</h3><p>天下太平</p></div></div>
+                    <div class="pattern-box"><img class="image" src="../pic/砖雕/仙鹤.png" alt="鹿"><div class="content"><img src="../pic/木雕/回纹.jpg" alt="icon"><h3>鹿</h3><p>禄寿康宁</p></div></div>
+                    <div class="pattern-box"><img class="image" src="../pic/砖雕/牡丹.png" alt="松"><div class="content"><img src="../pic/木雕/龙凤纹.jpg" alt="icon"><h3>松</h3><p>坚韧长寿</p></div></div>
+                    <div class="pattern-box"><img class="image" src="../pic/木雕/回.jpg" alt="竹"><div class="content"><img src="../pic/木雕/回纹.jpg" alt="icon"><h3>竹</h3><p>高风亮节</p></div></div>
+                    <div class="pattern-box"><img class="image" src="../pic/木雕/卷.jpg" alt="梅"><div class="content"><img src="../pic/木雕/卷草纹.jpg" alt="icon"><h3>梅</h3><p>傲雪报春</p></div></div>
+                    <div class="pattern-box"><img class="image" src="../pic/砖雕/荷花.png" alt="莲"><div class="content"><img src="../pic/木雕/龙凤纹.jpg" alt="icon"><h3>莲</h3><p>清廉和美</p></div></div>
+                </div>
+            </section>
+
+            <!-- 6. 制作工艺 (融合木雕石雕砖雕) -->
+            <section id="craft" class="section craft-section">
+                <h2 class="section-title"><span class="title-underline">制作工艺</span></h2>
+                <div class="craft-grid">
+                    <div class="craft-card"><img src="../pic/木雕/选材.jpg" alt="选材"><div class="craft-overlay"><h3>选材</h3><p>楠木/青砖/麻石</p></div></div>
+                    <div class="craft-card"><img src="../pic/木雕/取材.jpg" alt="取料"><div class="craft-overlay"><h3>取料</h3><p>去荒/切割/规整</p></div></div>
+                    <div class="craft-card"><img src="../pic/木雕/放样.jpg" alt="放样"><div class="craft-overlay"><h3>放样</h3><p>勾勒拓印</p></div></div>
+                    <div class="craft-card"><img src="../pic/木雕/打坯.jpg" alt="打坯"><div class="craft-overlay"><h3>打坯</h3><p>凿出粗坯</p></div></div>
+                    <div class="craft-card"><img src="../pic/木雕/打磨.jpg" alt="打磨"><div class="craft-overlay"><h3>出细/打磨</h3><p>精雕细磨</p></div></div>
+                    <div class="craft-card"><img src="../pic/木雕/描金.jpg" alt="描金"><div class="craft-overlay"><h3>粘补描金</h3><p>拼接/贴金</p></div></div>
+                </div>
+            </section>
+
+            <!-- 7. 雕刻技法 (手风琴推拉卡片) -->
+            <section id="tech" class="section tech-section">
+                <h2 class="section-title"><span class="title-underline">雕刻技法</span></h2>
+                <div class="tech-accordion-grid">
+                    <div class="tech-card"><img src="../pic/木雕/浅浮雕.jpg" alt="线刻"><div class="tech-overlay"><h3>线刻</h3><p>阴线勾勒，如画如描</p></div></div>
+                    <div class="tech-card"><img src="../pic/木雕/深浮雕.jpg" alt="浮雕"><div class="tech-overlay"><h3>浮雕</h3><p>高低错落，层次分明</p></div></div>
+                    <div class="tech-card"><img src="../pic/木雕/圆雕.jpg" alt="圆雕"><div class="tech-overlay"><h3>圆雕</h3><p>立体独立，可四面观</p></div></div>
+                    <div class="tech-card"><img src="../pic/木雕/透雕.jpg" alt="透雕"><div class="tech-overlay"><h3>透雕</h3><p>镂空穿透，玲珑剔透</p></div></div>
+                    <div class="tech-card"><img src="../pic/木雕/八宝.jpg" alt="镂空雕"><div class="tech-overlay"><h3>镂空雕</h3><p>多层镂空，精巧入微</p></div></div>
+                </div>
+            </section>
+
+            <!-- 8. 三雕应用 (标记点扩充) -->
+            <section id="application" class="section application-section">
+                <h2 class="section-title"><span class="title-underline">三雕应用</span></h2>
+                <div class="app-map-container">
+                    <div class="app-image-wrapper">
+                        <img src="../pic/砖雕/应用.png" alt="徽派建筑示意" class="app-base-image">
+                        <!-- 标记点，图片和位置之后可调 -->
+                        <div class="map-marker" style="top:50%; left:75%;"><span class="marker-dot"></span><div class="marker-popup"><img src="../pic/砖雕/门楼.jpg" alt="门楼"><h4>门楼砖雕</h4><p>戏曲人物，彰显门第</p></div></div>
+                        <div class="map-marker" style="top:85%; left:20%;"><span class="marker-dot"></span><div class="marker-popup"><img src="../pic/砖雕/柱础.jpg" alt="柱础"><h4>柱础石雕</h4><p>莲瓣如意，防潮典雅</p></div></div>
+                        <div class="map-marker" style="top:10%; left:40%;"><span class="marker-dot"></span><div class="marker-popup"><img src="../pic/砖雕/马头墙.jpg" alt="马头墙"><h4>马头墙墀头</h4><p>缠枝瑞兽，层叠如锦</p></div></div>
+                        <div class="map-marker" style="top:40%; left:70%;"><span class="marker-dot"></span><div class="marker-popup"><img src="../pic/木雕/展示1.jpg" alt="梁架"><h4>梁架木雕</h4><p>龙凤呈祥，雕梁画栋</p></div></div>
+                        <div class="map-marker" style="top:65%; left:50%;"><span class="marker-dot"></span><div class="marker-popup"><img src="../pic/木雕/展示2.jpg" alt="窗扇"><h4>窗扇木雕</h4><p>渔樵耕读，满腹文气</p></div></div>
+                        <div class="map-marker" style="top:25%; left:15%;"><span class="marker-dot"></span><div class="marker-popup"><img src="../pic/砖雕/抱鼓石.jpg" alt="抱鼓石"><h4>抱鼓石</h4><p>龙凤灵芝，威严吉祥</p></div></div>
+                    </div>
+                    <p class="map-hint"><i class="fas fa-hand-pointer"></i> 悬停查看部位介绍</p>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>— 徽州三雕 · 木石砖瓦皆文章 —</p>
+                <p><i class="far fa-copyright"></i> 匠心永续 ｜ 非遗之光</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- 外部 JS 文件 -->
+    <script src="../js/徽州三雕.js"></script>
+</body>
+</html>

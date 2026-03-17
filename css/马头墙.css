@@ -4,6 +4,13 @@
     padding: 0;
     box-sizing: border-box;
 }
+
+/* 字体定义 */
+@font-face {
+    font-family: 'yingbikaishujianti';
+    src: url(../yingbikaishujianti.TTF);
+}
+
 /* 为每个section添加背景图片容器 */
 .section {
     position: relative;
@@ -19,9 +26,9 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    opacity: 0.8;  /* 调整透明度，让前景内容更清晰 */
+    opacity: 0.8;
     z-index: 0;
-    pointer-events: none;  /* 确保背景不干扰点击事件 */
+    pointer-events: none;
 }
 
 /* 确保内容在背景之上 */
@@ -31,11 +38,11 @@
 }
 
 body {
-    font-family: 'Noto Serif SC', '华文楷体', 'KaiTi', 'SimSun', serif;
+    font-family: 'yingbikaishujianti', 'Noto Serif SC', '华文楷体', 'KaiTi', 'SimSun', serif;
     background: transparent;
     color: #ecd7b4;
     line-height: 1.6;
-    overflow: hidden; /* 隐藏body滚动条，由容器控制 */
+    overflow: hidden;
 }
 
 /* 全屏滚动容器 */
@@ -83,7 +90,7 @@ body {
     display: inline-block;
     padding-bottom: 10px;
     margin-bottom: 30px;
-     margin-top: 60px;
+    margin-top: 60px;
 }
 
 .scroll-hint {
@@ -154,7 +161,7 @@ body {
     border-radius: 40px;
     border: 2px solid #b69e7c;
     box-shadow: 0 25px 35px -10px #0a0f0a;
-    height: 100%; /* 添加这一行，让框架充满父容器高度 */
+    height: 100%;
     display: flex;
     flex-direction: column;
 }
@@ -165,8 +172,8 @@ body {
     border-radius: 30px;
     border: 3px solid #957254;
     transition: transform 0.5s;
-    flex: 1; /* 添加这一行，让图片填充剩余空间 */
-    object-fit: cover; /* 添加这一行，确保图片覆盖整个区域不变形 */
+    flex: 1;
+    object-fit: cover;
 }
 
 .intro-image:hover {
@@ -240,7 +247,6 @@ body {
 .feature-card:hover .card-overlay {
     background: linear-gradient(to top, rgba(10, 20, 8, 0.98), rgba(50, 65, 40, 0.6));
 }
-
 
 .card-title {
     font-size: 1.8rem;
@@ -338,7 +344,7 @@ body {
     font-size: 1.2rem;
     font-weight: 500;
     color: #fef7e7;
-    margin-bottom: 15px;  /* 从8px增加到15px */
+    margin-bottom: 15px;
     border: 2px solid #efd096;
     box-shadow: 0 3px 0 #5e3b21;
     align-self: flex-start;
@@ -349,14 +355,14 @@ body {
 .info-card-vertical h2 {
     font-size: 2.5rem;
     color: #f7e3b4;
-    margin-bottom: 20px;  /* 从10px增加到20px */
+    margin-bottom: 20px;
     line-height: 1.2;
 }
 
 .level-description {
     font-size: 1.7rem;
     color: #d8c9b5;
-    margin-bottom: 25px;  /* 从12px增加到25px */
+    margin-bottom: 25px;
     line-height: 1.5;
     overflow-y: visible;
     flex: 0 1 auto;
@@ -371,28 +377,11 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 15px;
-    margin-top: 10px;  /* 从5px增加到10px */
-    margin-bottom: 20px;  /* 从12px增加到20px */
+    margin-top: 10px;
+    margin-bottom: 20px;
     border: 1px solid #b69e7c;
     align-self: flex-start;
 }
-
-/* 可选：增加特征标签与礼制之间的间距 */
-.feature-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;  /* 从8px增加到10px */
-    margin-top: 15px;  /* 从5px增加到15px */
-}
-
-.feature-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 5px;
-}
-
-
 
 /* 滑动控制区 */
 .slider-control-bottom {
@@ -433,128 +422,123 @@ body {
     margin-top: 8px;
 }
 
-/* 第四部分：手风琴 */
-.types-subtitle {
-    text-align: center;
-    font-size: 1.2rem;
-    color: #c4b09c;
-    margin-bottom: 20px;
-}
-
-.accordion {
+/* 第四部分：岁时花典风格的3D立体悬浮卡片 - 带抠图效果 */
+/* 第四部分：岁时花典风格的3D立体悬浮卡片 - 完全复制岁时花典效果 */
+.wrap-mtq {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     width: 100%;
-    height: 550px;
-    gap: 12px;
-    border-radius: 32px;
-    background: #2f4130;
-    padding: 16px;
-    box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(235, 215, 180, 0.3);
-    margin-bottom: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px;
 }
 
-.card {
-    flex: 1;
-    border-radius: 28px;
-    overflow: hidden;
+.card-mtq {
+    width: calc(20% - 20px);
+    margin: 10px;
+    box-sizing: border-box;
     position: relative;
-    cursor: pointer;
-    transition: flex 0.5s cubic-bezier(0.25, 0.1, 0.15, 1.2), transform 0.3s ease, border-color 0.2s;
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
-    border: 2px solid transparent;
-    background-clip: padding-box;
+    overflow: hidden;
 }
 
-.card:hover {
-    flex: 3.2;
-    transform: translateY(-8px) scale(1.02);
-    border-color: #e9d2ae;
-    box-shadow: 0 20px 28px -6px #0a0f0a;
+.rolebg-mtq {
+    width: 100%;
+    aspect-ratio: 260/550;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0px 0px 30px 20px rgba(255, 255, 255, 0.05);
+    transform-origin: bottom;
+    transition: 2s;
 }
 
-.card-img {
+.rolebg-mtq img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform 0.7s ease;
-    filter: grayscale(0.3) brightness(0.9);
 }
 
-.card:hover .card-img {
-    transform: scale(1.05) translateX(2%);
-    filter: grayscale(0) brightness(1.02);
-}
-
-.overlay {
+.role-mtq {
+    width: 80%;
+    aspect-ratio: 200/300;
     position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(to top, rgba(10, 20, 8, 0.95), rgba(30, 40, 25, 0.7) 40%, transparent);
-    color: #f1e6d2;
-    padding: 1.8rem 1.2rem 1.2rem 1.5rem;
-    transform: translateY(30px);
-    opacity: 0.85;
-    transition: transform 0.4s ease-out, opacity 0.3s;
-    backdrop-filter: blur(2px);
-    border-top: 1px solid rgba(230, 200, 160, 0.3);
+    bottom: 25%;
+    left: 10%;
+    transform-origin: bottom;
+    transition: 2s;
 }
 
-.card:hover .overlay {
-    transform: translateY(0);
-    opacity: 1;
-    background: linear-gradient(to top, rgba(10, 20, 8, 0.98), rgba(50, 65, 40, 0.8) 70%);
+.role-mtq img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
-.overlay h2 {
-    font-size: 2rem;
-    font-weight: 400;
-    letter-spacing: 4px;
-    color: #f7e3b4;
-    margin-bottom: 0.25rem;
-    text-shadow: 0 2px 5px #1f2e1b;
-}
-
-.detail-text {
-    font-size: 1.5rem;
-    line-height: 1.5;
-    max-width: 400px;
-    text-shadow: 0 1px 3px black;
+.content-mtq {
+    width: 90%;
+    padding: 10px;
+    color: #620000;
+    position: absolute;
+    bottom: -50px;
+    left: 5%;
     opacity: 0;
-    visibility: hidden;
-    max-height: 0;
-    transition: opacity 0.4s ease, visibility 0.4s ease, max-height 0.4s ease;
-    margin-top: 0;
+    transition: 2s;
+    background: rgba(236, 215, 180, 0.9);
+    border-radius: 15px;
 }
 
-.card:hover .detail-text {
+.content-mtq h1 {
+    font-weight: 200;
+    font-size: 2rem;
+    color: #620000;
+    margin-bottom: 5px;
+}
+
+.content-mtq p {
+    font-weight: 200;
+    padding-top: 10px;
+    font-size: 1.2rem;
+    color: #620000;
+    line-height: 1.4;
+}
+
+/* 悬停效果 - 完全复制岁时花典 */
+.card-mtq:hover .rolebg-mtq {
+    transform: perspective(1000px) rotateX(50deg) skewX(-20deg);
+}
+
+.card-mtq:hover .role-mtq {
+    transform: scale(1.3);
+}
+
+.card-mtq:hover .content-mtq {
     opacity: 1;
-    visibility: visible;
-    max-height: 100px;
-    margin-top: 0.5rem;
+    transform: translateY(-93px);
 }
 
-.footer-note {
-    text-align: center;
-    color: #b7a483;
-    letter-spacing: 4px;
-    font-size: 0.9rem;
-    font-style: italic;
-    margin-top: 10px;
+/* 响应式调整 */
+@media (max-width: 1200px) {
+    .card-mtq {
+        width: calc(25% - 20px);
+    }
 }
 
-/* 响应式 */
-@media (max-width: 1000px) {
-    .page-title { font-size: 2.2rem; }
-    .intro-wrapper { flex-direction: column; }
-    .feature-showcase { grid-template-columns: repeat(2, 1fr); height: auto; }
-    .slider-container-vertical { flex-direction: column; height: auto; }
-    .accordion { height: 450px; }
+@media (max-width: 1024px) {
+    .card-mtq {
+        width: calc(33.333% - 20px);
+    }
 }
 
-@media (max-width: 700px) {
-    .feature-showcase { grid-template-columns: 1fr; }
-    .accordion { flex-direction: column; height: auto; }
-    .card { height: 300px; }
+@media (max-width: 768px) {
+    .card-mtq {
+        width: calc(50% - 20px);
+    }
+}
+
+@media (max-width: 480px) {
+    .card-mtq {
+        width: calc(100% - 20px);
+        max-width: 300px;
+        margin: 10px auto;
+    }
 }
