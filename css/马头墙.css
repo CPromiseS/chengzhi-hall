@@ -542,3 +542,38 @@ body {
         margin: 10px auto;
     }
 }
+
+.back-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-icon {
+    width: 40px;
+    height: 40px;
+    display: block;
+    transition: transform 0.2s ease;
+    /* 可选：添加轻微阴影增强立体感 */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.back-icon:hover {
+    transform: scale(1.05);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .back-icon {
+        width: 32px;
+        height: 32px;
+    }
+    .back-link {
+        top: 12px;
+        left: 12px;
+    }
+}

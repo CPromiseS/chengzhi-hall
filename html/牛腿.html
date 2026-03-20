@@ -3,8 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>徽韵·牛腿</title>
+    <title>徽韵·牛腿 · 沉浸式展厅</title>
     <link rel="stylesheet" href="../css/牛腿.css">
+    <style>
+        /* 新增样式：为全景图容器添加特殊标识，方便你在CSS中单独美化 */
+        .wall-item.pano-item {
+            /* 例如：可以加个发光边框，提示这是一个全景入口 */
+            /* box-shadow: 0 0 0 2px rgba(180, 130, 60, 0.3); */
+            transition: transform 0.3s ease;
+        }
+        .wall-item.pano-item:hover {
+            transform: scale(1.02);
+        }
+        .wall-item.pano-item iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: none; /* iframe 边框已由 frameborder=0 处理 */
+        }
+        /* 确保照片墙网格能容纳这个更大的入口 */
+        /* 注意：你需要在 牛腿.css 文件中，为 .wall-item[data-ratio="16-9"] 设定合适的网格跨距 */
+        /* 例如： grid-column: span 2; grid-row: span 1;  (需结合你的网格实际调整) */
+    </style>
 </head>
 <body>
     <!-- 主容器 - 完全无滚动的一屏布局 -->
@@ -26,12 +46,20 @@
             </div>
         </div>
 
-        <!-- 右侧八景照片墙 - 8张不同比例的图片组成错落有致的照片墙 -->
+        <!-- 右侧八景照片墙 - 现在第一景是承志堂全景 -->
         <div class="photo-wall" id="photoWall">
-            <!-- 8张不同竖版比例的图片，通过网格布局形成照片墙效果 -->
+            <!-- 第1张 (新)：16:9 全景展厅 - 承志堂 (来自你提供的代码) -->
+            <div class="wall-item pano-item" data-index="0" data-ratio="16-9"> <!-- 假设用16-9比例占位 -->
+                <iframe src="https://www.720yun.com/vr/1a4jtOtnkn5" frameborder="0" allowfullscreen title="承志堂全景"></iframe>
+                <div class="item-caption">
+                    <h3>承志堂 · 全景</h3>
+                    <p>宏村清末盐商豪宅，徽州木雕博物馆</p>
+                </div>
+            </div>
             
-            <!-- 第1张: 9:16 比例 (竖向细长) -->
-            <div class="wall-item" data-index="0" data-ratio="9-16">
+            <!-- 原有的8张牛腿图片，索引依次后移，从1开始到8 -->
+            <!-- 第2张: 9:16 比例 (原第1张) -->
+            <div class="wall-item" data-index="1" data-ratio="9-16">
                 <img src="https://picsum.photos/id/106/540/960?grayscale&seed=niutui1" alt="牛腿·狮纹" loading="lazy">
                 <div class="item-caption">
                     <h3>狮舞祥瑞</h3>
@@ -39,8 +67,8 @@
                 </div>
             </div>
             
-            <!-- 第2张: 3:4 比例 -->
-            <div class="wall-item" data-index="1" data-ratio="3-4">
+            <!-- 第3张: 3:4 比例 (原第2张) -->
+            <div class="wall-item" data-index="2" data-ratio="3-4">
                 <img src="https://picsum.photos/id/1043/600/800?grayscale&seed=niutui2" alt="牛腿·鹿纹" loading="lazy">
                 <div class="item-caption">
                     <h3>鹿衔灵芝</h3>
@@ -48,8 +76,8 @@
                 </div>
             </div>
             
-            <!-- 第3张: 2:3 比例 -->
-            <div class="wall-item" data-index="2" data-ratio="2-3">
+            <!-- 第4张: 2:3 比例 (原第3张) -->
+            <div class="wall-item" data-index="3" data-ratio="2-3">
                 <img src="https://picsum.photos/id/1047/600/900?grayscale&seed=niutui3" alt="牛腿·神仙" loading="lazy">
                 <div class="item-caption">
                     <h3>和合二仙</h3>
@@ -57,8 +85,8 @@
                 </div>
             </div>
             
-            <!-- 第4张: 1:1 比例 (方形) -->
-            <div class="wall-item" data-index="3" data-ratio="1-1">
+            <!-- 第5张: 1:1 比例 (原第4张) -->
+            <div class="wall-item" data-index="4" data-ratio="1-1">
                 <img src="https://picsum.photos/id/104/600/600?grayscale&seed=niutui4" alt="牛腿·花鸟" loading="lazy">
                 <div class="item-caption">
                     <h3>喜上梅梢</h3>
@@ -66,8 +94,8 @@
                 </div>
             </div>
             
-            <!-- 第5张: 9:16 比例 -->
-            <div class="wall-item" data-index="4" data-ratio="9-16">
+            <!-- 第6张: 9:16 比例 (原第5张) -->
+            <div class="wall-item" data-index="5" data-ratio="9-16">
                 <img src="https://picsum.photos/id/129/540/960?grayscale&seed=niutui5" alt="牛腿·人物" loading="lazy">
                 <div class="item-caption">
                     <h3>文王访贤</h3>
@@ -75,8 +103,8 @@
                 </div>
             </div>
             
-            <!-- 第6张: 3:4 比例 -->
-            <div class="wall-item" data-index="5" data-ratio="3-4">
+            <!-- 第7张: 3:4 比例 (原第6张) -->
+            <div class="wall-item" data-index="6" data-ratio="3-4">
                 <img src="https://picsum.photos/id/42/600/800?grayscale&seed=niutui6" alt="牛腿·博古" loading="lazy">
                 <div class="item-caption">
                     <h3>博古图</h3>
@@ -84,8 +112,8 @@
                 </div>
             </div>
             
-            <!-- 第7张: 2:3 比例 -->
-            <div class="wall-item" data-index="6" data-ratio="2-3">
+            <!-- 第8张: 2:3 比例 (原第7张) -->
+            <div class="wall-item" data-index="7" data-ratio="2-3">
                 <img src="https://picsum.photos/id/169/600/900?grayscale&seed=niutui7" alt="牛腿·瑞兽" loading="lazy">
                 <div class="item-caption">
                     <h3>天禄辟邪</h3>
@@ -93,14 +121,15 @@
                 </div>
             </div>
             
-            <!-- 第8张: 1:1 比例 -->
-            <div class="wall-item" data-index="7" data-ratio="1-1">
+            <!-- 第9张: 1:1 比例 (原第8张) -->
+            <div class="wall-item" data-index="8" data-ratio="1-1">
                 <img src="https://picsum.photos/id/1049/600/600?grayscale&seed=niutui8" alt="牛腿·缠枝" loading="lazy">
                 <div class="item-caption">
                     <h3>缠枝牡丹</h3>
                     <p>清中期，富贵连绵</p>
                 </div>
             </div>
+            <!-- 现在一共是 1 (全景) + 8 = 9 个展项 -->
         </div>
     </div>
 

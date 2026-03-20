@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>我在承志堂 · 水墨巡境</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+    <div class="ink-mist"></div>
+    
+    <div class="map-container" id="mapContainer">
+        <!-- 背景图：超大尺寸，将按原尺寸显示，页面可滚动 -->
+        <img src="../pic/背景/首页.png" alt="水墨承志堂路线图" class="route-map-bg" id="routeMapBg">
+        <div class="markers-layer" id="markersLayer"></div>
+    </div>
+    
+    <!-- 弹窗 Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container">
+            <div class="modal-inner">
+                <button class="modal-close" id="modalCloseBtn">&times;</button>
+                <div class="modal-content" id="modalContent"></div>
+            </div>
+            <div class="modal-brush"></div>
+        </div>
+    </div>
+    
+    <!-- 摄像头元素 -->
+    <video id="cameraVideo" style="position: fixed; top: -1000px; left: -1000px; width: 1px; height: 1px;"></video>
+    <canvas id="photoCanvas" style="position: fixed; top: -1000px; left: -1000px;"></canvas>
+    
+    <script src="../js/index.js"></script>
+</body>
+</html>

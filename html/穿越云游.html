@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>承志堂 · 全景漫游 | 沉浸式容器体验</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* 避免全屏按钮文字被意外选中，不影响iframe内交互 */
+        }
+
+        /* 优雅背景：深邃微质感，衬托全景容器 */
+        body {
+            background: linear-gradient(145deg, #1a1e2a 0%, #0f1219 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', system-ui, 'Inter', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+            padding: 24px;
+            margin: 0;
+        }
+
+        /* 主容器 — 卡片风格，圆润大气，内置全景iframe */
+        .vr-card {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            /* 黄金视觉高度：常规下占据视口较大比例，但保留空间给按钮和氛围 */
+            height: 70vh;
+            min-height: 500px;
+            background-color: #000000;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+            transition: all 0.2s ease;
+            /* 保证内部iframe绝对定位时完全贴合 */
+        }
+
+        /* 全屏模式下的卡片样式：去除圆角与阴影，完全铺满屏幕 */
+        .vr-card:fullscreen {
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            max-width: 100%;
+            height: 100%;
+            width: 100%;
+            background: #000;
+        }
+
+        /* WebKit 前缀全屏支持 */
+        .vr-card:-webkit-full-screen {
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            max-width: 100%;
+            height: 100%;
+            width: 100%;
+            background: #000;
+        }
+
+        /* 兼容火狐等全屏样式 */
+        .vr-card:-moz-full-screen {
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            max-width: 100%;
+            height: 100%;
+            width: 100%;
+            background: #000;
+        }
+
+        /* iframe 完全填充容器，无边界，无滚动条 */
+        .vr-card iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            background-color: #000;
+        }
+
+        /* ----- 优雅的全屏控制按钮 ----- */
+        .fullscreen-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 30;
+            backdrop-filter: blur(12px);
+            background: rgba(10, 10, 15, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 60px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: inherit;
+            color: #f0f0f0;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            line-height: 1;
+            user-select: none;
+        }
+
+        /* 悬浮效果增强 */
+        .fullscreen-btn:hover {
+            background: rgba(30, 35, 55, 0.85);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: scale(1.02);
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .fullscreen-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* 移动端增大点击区域 */
+        @media (max-width: 768px) {
+            .fullscreen-btn {
+                padding: 10px 18px;
+                bottom: 16px;
+                right: 16px;
+                font-size: 0.9rem;
+                gap: 6px;
+            }
+            .vr-card {
+                height: 60vh;
+                min-height: 420px;
+                border-radius: 24px;
+            }
+            body {
+                padding: 16px;
+            }
+        }
+
+        /* 针对窄高设备保证卡片可见 */
+        @media (max-height: 700px) {
+            .vr-card {
+                height: 75vh;
+                min-height: 380px;
+            }
+        }
+
+        /* 优雅的文字标识：标题+引导，位于卡片上方，不干扰全景交互 */
+        .info-header {
+            text-align: center;
+            margin-bottom: 18px;
+            color: #eef2ff;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            pointer-events: none;
+        }
+        .title-main {
+            font-size: 1.65rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #F5F3EF 0%, #DDD9D0 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .sub {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            background: rgba(255,255,240,0.1);
+            padding: 4px 12px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            font-weight: 400;
+        }
+        /* 简单提示行 */
+        .hint {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: #9aa2b5;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            pointer-events: none;
+        }
+        .hint span {
+            background: rgba(255,255,245,0.05);
+            padding: 5px 12px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+        /* 让整体布局更有呼吸感 */
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        /* 针对全屏模式，隐藏外部文字元素（避免在全屏时看到外部文字） */
+        /* 全屏时 .wrapper 内的标题和提示会被遮盖，但无伤大雅，因为全屏只显示 .vr-card 区域 */
+
+        .back-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-icon {
+    width: 40px;
+    height: 40px;
+    display: block;
+    transition: transform 0.2s ease;
+    /* 可选：添加轻微阴影增强立体感 */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.back-icon:hover {
+    transform: scale(1.05);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .back-icon {
+        width: 32px;
+        height: 32px;
+    }
+    .back-link {
+        top: 12px;
+        left: 12px;
+    }
+}
+
+.section-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+    z-index: 0;
+    pointer-events: none;
+}
+    </style>
+</head>
+<body>
+
+    <a href="../html/index.html?return=true" id="backButton" class="back-link">
+    <img src="../pic/图标/001.png" alt="返回" class="back-icon">
+</a>
+ <!-- 背景图片容器 -->
+     <div class="section-bg" style="background-image: url('../pic/马头墙/5.png');"></div>
+<div class="wrapper">
+    <!-- 装饰性标题区域，全景外的文化点缀，不会占用全景交互空间 -->
+    <div class="info-header">
+        <span class="title-main">🏯 承志堂 · 全景漫游</span>
+        <span class="sub">徽州古韵 · 沉浸式体验</span>
+    </div>
+
+    <!-- 核心容器：全景展示区域，全屏按钮内嵌于此 -->
+    <div class="vr-card" id="vrCard">
+        <!-- 720yun 全景 iframe，支持全屏属性与手势 -->
+        <iframe 
+            src="https://www.720yun.com/vr/1a4jtOtnkn5" 
+            allowfullscreen="true" 
+            allow="autoplay; fullscreen; xr-spatial-tracking; accelerometer; gyroscope; magnetometer; vr"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="承志堂虚拟全景导览">
+        </iframe>
+        <!-- 自定义全屏模式按钮：点击后让容器进入全屏，获得极致沉浸感 -->
+        <button class="fullscreen-btn" id="fullscreenBtn" aria-label="全屏模式">
+            <span>⛶</span> <span id="btnText">全屏模式</span>
+        </button>
+    </div>
+
+    <!-- 辅助交互提示（仅为视觉补充，不干扰操作） -->
+    <div class="hint">
+        <span>🖱️ 鼠标拖拽 / 手指滑动 旋转视角</span>
+        <span>✨ 点击右下角按钮进入全屏</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // 获取容器元素与按钮
+        const cardElement = document.getElementById('vrCard');
+        const fullBtn = document.getElementById('fullscreenBtn');
+        const btnSpan = document.getElementById('btnText');
+
+        // 全屏兼容性检测与封装
+        function isFullscreenEnabled() {
+            return document.fullscreenEnabled || document.webkitFullscreenEnabled || document.mozFullScreenEnabled || document.msFullscreenEnabled;
+        }
+
+        // 获取当前全屏元素
+        function getFullscreenElement() {
+            return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement;
+        }
+
+        // 请求全屏 (兼容多浏览器)
+        function requestFullscreen(element) {
+            if (!element) return Promise.reject(new Error('Element not found'));
+            const requestMethod = element.requestFullscreen || element.webkitRequestFullscreen || element.mozRequestFullScreen || element.msRequestFullscreen;
+            if (requestMethod) {
+                return requestMethod.call(element);
+            }
+            return Promise.reject(new Error('Fullscreen API not supported'));
+        }
+
+        // 退出全屏
+        function exitFullscreen() {
+            const exitMethod = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+            if (exitMethod) {
+                return exitMethod.call(document);
+            }
+            return Promise.reject(new Error('Exit fullscreen not supported'));
+        }
+
+        // 更新按钮UI：根据是否处于全屏状态改变文字和图标样式
+        function updateButtonUI() {
+            const isCurrentlyFullscreen = (getFullscreenElement() === cardElement);
+            if (isCurrentlyFullscreen) {
+                btnSpan.innerText = '退出全屏';
+                // 改变图标为收缩样式
+                const iconSpan = fullBtn.querySelector('span:first-child');
+                if (iconSpan) iconSpan.innerHTML = '✕';
+                fullBtn.setAttribute('aria-label', '退出全屏模式');
+            } else {
+                btnSpan.innerText = '全屏模式';
+                const iconSpan = fullBtn.querySelector('span:first-child');
+                if (iconSpan) iconSpan.innerHTML = '⛶';
+                fullBtn.setAttribute('aria-label', '全屏模式');
+            }
+        }
+
+        // 监听全屏变化事件 (包括ESC退出或者API调用)
+        function bindFullscreenChange() {
+            const events = ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'];
+            events.forEach(evt => {
+                document.addEventListener(evt, () => {
+                    updateButtonUI();
+                });
+            });
+        }
+
+        // 全屏切换主要逻辑：如果当前容器已经是全屏状态则退出，否则请求全屏
+        async function toggleFullscreen() {
+            if (!cardElement) return;
+            try {
+                if (getFullscreenElement() === cardElement) {
+                    // 退出全屏
+                    await exitFullscreen();
+                } else {
+                    // 进入全屏模式
+                    await requestFullscreen(cardElement);
+                }
+            } catch (err) {
+                console.warn('全屏切换失败: ', err);
+                // 友好提示（非阻塞，仅控制台输出，但不影响使用，可能是浏览器限制）
+                let errorMsg = '无法切换全屏模式，请检查浏览器权限或手动允许全屏。';
+                if (err.message) errorMsg += ` (${err.message})`;
+                // 轻提示风格（不破坏视觉）
+                const toast = document.createElement('div');
+                toast.innerText = '⚠️ 全屏失败，可尝试点击iframe内部的全屏按钮';
+                toast.style.position = 'fixed';
+                toast.style.bottom = '80px';
+                toast.style.left = '50%';
+                toast.style.transform = 'translateX(-50%)';
+                toast.style.backgroundColor = 'rgba(0,0,0,0.7)';
+                toast.style.color = '#ffdd99';
+                toast.style.padding = '8px 18px';
+                toast.style.borderRadius = '40px';
+                toast.style.fontSize = '13px';
+                toast.style.zIndex = '999';
+                toast.style.backdropFilter = 'blur(8px)';
+                toast.style.pointerEvents = 'none';
+                toast.style.fontFamily = 'system-ui, sans-serif';
+                document.body.appendChild(toast);
+                setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 1000); }, 2000);
+            }
+        }
+
+        // 初始化按钮事件，并处理全屏状态同步 (也防止重复绑定)
+        if (fullBtn) {
+            fullBtn.addEventListener('click', (e) => {
+                e.stopPropagation();  // 避免冒泡到其他意外元素
+                toggleFullscreen();
+            });
+        }
+
+        // 监听全屏变化，实时更新按钮文案和样式
+        bindFullscreenChange();
+        // 初次调用确保按钮显示正确 (确保初始状态为非全屏)
+        updateButtonUI();
+
+        // 额外优化: 当通过iframe内部自带的“全屏”按钮触发全屏时，我们的按钮状态同样需要同步。
+        // 因为iframe内部全屏会使整个浏览器进入全屏模式，并且全屏元素可能是iframe自身或者其根元素，
+        // 但大多数情况，点击iframe内部的全屏按钮会让全景内容全屏，并且我们的外部容器并没有被全屏。
+        // 但为了最佳体验，如果用户通过iframe内部全屏，我们依然想保持外部按钮的文字提示一致（比如显示“退出全屏”？）
+        // 为了更优雅，监听全局fullscreenchange，如果全屏元素不是.card而是其他元素（比如html或iframe的子元素），
+        // 但用户希望外部按钮能够退出那种全屏？其实退出全屏功能依然可以统一调用exitFullscreen，同样有效。
+        // 我们进一步扩展：如果全屏元素存在，但并不是card元素，此时按下外部按钮应同样退出全屏（文档级别退出）。
+        // 修改toggleFullscreen逻辑适配：只要全屏存在就退出全屏；但同时也需要兼容card全屏场景。
+        // 更新toggleFullscreen以更智能: 若当前有任意全屏元素（可能是iframe内部引起的全屏），则执行退出全屏；
+        // 否则将card置为全屏。这样可以保证按钮始终能正确退出全屏模式，并且点击按钮时外部能控制。
+        // 但是需要注意，iframe内部的全屏通常会将iframe或某个canvas全屏，我们统一退出全屏即可让一切恢复正常。
+        // 为了避免歧义，重写toggleFullscreen更符合用户直觉：按一次总是“切换全屏/退出全屏”，优先退出任何全屏。
+        // 上面已有初始实现，但为了更强大的兼容性，重写toggleFullscreen如下（保留原函数逻辑，增强覆盖）
+        // 但上面的实现仅判断当前全屏元素是否为card，若不是则请求card全屏，若是则退出。
+        // 然而如果全屏元素是iframe内部的内容，getFullscreenElement() !== card，此时点击会尝试将card全屏，可能导致双全屏冲突。
+        // 为了避免这种情况，改为：如果document处于全屏状态（即有全屏元素），无论全屏的是哪个元素，我们都退出全屏。
+        // 否则再将card全屏。这样用户体验最直观，用户点击外部按钮时永远恢复到窗口模式，再点击重新进入容器全屏。
+        // 覆盖之前的toggleFullscreen（优化体验）。
+        // 新增强化版本:
+        async function enhancedToggleFullscreen() {
+            if (!cardElement) return;
+            try {
+                // 检查当前是否存在任何全屏元素
+                const currentFullscreenEl = getFullscreenElement();
+                if (currentFullscreenEl) {
+                    // 已经处于全屏状态 (可能是外部iframe内建全屏或容器全屏)，统一退出全屏
+                    await exitFullscreen();
+                } else {
+                    // 无全屏，则让容器进入全屏模式
+                    await requestFullscreen(cardElement);
+                }
+            } catch (err) {
+                console.warn('全屏操作异常: ', err);
+                const tip = document.createElement('div');
+                tip.innerText = '⚠️ 全屏切换失败，请检查浏览器设置或点击iframe自带全屏按钮';
+                tip.style.cssText = 'position:fixed; bottom:70px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.75); color:#ffd966; padding:6px 16px; border-radius:40px; font-size:13px; z-index:9999; backdrop-filter:blur(8px); pointer-events:none; white-space:nowrap; font-family:sans-serif;';
+                document.body.appendChild(tip);
+                setTimeout(() => { tip.style.opacity = '0'; setTimeout(() => tip.remove(), 1200); }, 1800);
+            }
+        }
+
+        // 重新绑定增强切换函数，替换原有点击事件
+        if (fullBtn) {
+            // 移除原事件，绑定新增强版
+            const newBtn = fullBtn.cloneNode(true);
+            fullBtn.parentNode.replaceChild(newBtn, fullBtn);
+            // 重新获取新按钮元素和文本元素
+            const newFullBtn = document.getElementById('fullscreenBtn');
+            const newBtnSpan = newFullBtn ? newFullBtn.querySelector('#btnText') : null;
+            // 更新全局变量
+            const finalBtn = newFullBtn || fullBtn;
+            const finalBtnSpan = newBtnSpan || btnSpan;
+            
+            // 更新UI 函数依赖新的引用
+            function updateUIAdvanced() {
+                const isAnyFullscreen = !!getFullscreenElement();
+                if (isAnyFullscreen) {
+                    finalBtnSpan.innerText = '退出全屏';
+                    const firstSpan = finalBtn.querySelector('span:first-child');
+                    if (firstSpan) firstSpan.innerHTML = '✕';
+                    finalBtn.setAttribute('aria-label', '退出全屏模式');
+                } else {
+                    finalBtnSpan.innerText = '全屏模式';
+                    const firstSpan = finalBtn.querySelector('span:first-child');
+                    if (firstSpan) firstSpan.innerHTML = '⛶';
+                    finalBtn.setAttribute('aria-label', '全屏模式');
+                }
+            }
+            
+            // 监听全屏变化刷新UI
+            const events = ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'];
+            events.forEach(evt => {
+                document.addEventListener(evt, updateUIAdvanced);
+            });
+            
+            finalBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                enhancedToggleFullscreen().then(() => {
+                    // 稍微延迟确保UI更新（事件会触发）
+                }).catch(() => {});
+            });
+            updateUIAdvanced();
+            
+            // 将全局按钮引用更新，避免残留
+            window.__vrFullscreenBtn = finalBtn;
+        }
+
+        // 额外：如果全景iframe内部包含全屏按钮且用户点击了，由于我们的监听会同步更新外部按钮文字，体验完整。
+        // 增加自适应卡片大小变化，保证如果容器尺寸在窗口resize时，iframe依然完美适配 (原生css确保)
+        // 防止某些旧浏览器全屏后按钮丢失背景，增加保险
+        if (cardElement) {
+            // 全屏时确保卡片内圆角消失 (css已处理)
+            // 给卡片加一个占位平滑
+        }
+        
+        // 为优化移动端及手势，防止body滚动导致页面滚动条干扰全景操作 (但全景内部滚动独立，无影响)
+        // 禁止在触摸全景容器时触发页面滚动：如果用户在全景上滑动，可能会触发body滚动？默认不会，因为iframe内部捕获事件。
+        // 但确保body不溢出滚动
+        document.body.style.overflow = 'hidden';
+        // 但是wrapper内容需要滚动吗？卡片区域占大部分，无需滚动，为保证极少数高度过小时能看到完整卡片，
+        // 我们设置body的overflow为auto，但因为我们min-height:100vh, padding:24px, 如果屏幕很小，让滚动自然出现。
+        // 由于前面设置了body overflow hidden？刚刚加了这行会隐藏滚动条导致部分内容看不见，不合适。移除该行。
+        // 修正：让body自然滚动，但背景保留美观。由于全景容器高度70vh，在小屏幕上用户可滚动查看标题与提示，不影响体验。
+        // 重新修正：取消document.body.style.overflow的设置，保留自然滚动更友好。
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>承志堂 · 水墨涂色</title>
+    <link rel="stylesheet" href="../css/涂色游戏.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+        <!-- 返回按钮 - 添加在这里 -->
+    <a href="../html/index.html?return=true" id="backButton" class="back-link">
+    <img src="../pic/图标/001.png" alt="返回" class="back-icon">
+</a>
+    
+    <div class="app">
+        <!-- 左侧工具栏 -->
+        <div class="tools-panel">
+            <div class="tool-section">
+                <h3>工具</h3>
+                <div class="tool-buttons">
+                    <button id="pencil" class="tool-btn active" title="画笔">
+                        <i class="ri-pencil-fill"></i>
+                    </button>
+                    <button id="eraser" class="tool-btn" title="橡皮擦">
+                        <i class="ri-eraser-fill"></i>
+                    </button>
+                    <button id="undo" class="tool-btn" title="撤销">
+                        <i class="ri-arrow-go-back-line"></i>
+                    </button>
+                    <button id="redo" class="tool-btn" title="重做">
+                        <i class="ri-arrow-go-forward-line"></i>
+                    </button>
+                    <button id="clear" class="tool-btn" title="清空绘制">
+                        <i class="ri-delete-bin-fill"></i>
+                    </button>
+                    <button id="save" class="tool-btn" title="保存图片">
+                        <i class="ri-download-2-line"></i>
+                    </button>
+                    <button id="print" class="tool-btn" title="打印">
+                        <i class="ri-printer-line"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h3>画笔设置</h3>
+                <div class="slider-container">
+                    <label>大小: <span id="brushSizeValue">8</span> px</label>
+                    <input type="range" id="brushSize" min="1" max="50" value="8" step="1">
+                </div>
+                <div class="slider-container">
+                    <label>透明度: <span id="opacityValue">100</span>%</label>
+                    <input type="range" id="opacity" min="0" max="100" value="100" step="1">
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h3>颜色</h3>
+                <div class="color-preview">
+                    <div class="current-color" id="currentColor" style="background-color: #FF0000;"></div>
+                    <input type="color" id="colorPicker" value="#FF0000">
+                </div>
+                <div class="preset-colors">
+                    <div class="preset-color" style="background-color: #FF0000;"></div>
+                    <div class="preset-color" style="background-color: #871F78;"></div>
+                    <div class="preset-color" style="background-color: #32CD99;"></div>
+                    <div class="preset-color" style="background-color: #00FFFF;"></div>
+                    <div class="preset-color" style="background-color: #238E23;"></div>
+                    <div class="preset-color" style="background-color: #DBDB70;"></div>
+                    <div class="preset-color" style="background-color: #B87333;"></div>
+                    <div class="preset-color" style="background-color: #A8A8A8;"></div>
+                    <div class="preset-color" style="background-color: #8FBC8F;"></div>
+                    <div class="preset-color" style="background-color: #E6E8FA;"></div>
+                    <div class="preset-color" style="background-color: #5C3317;"></div>
+                    <div class="preset-color" style="background-color: #7093DB;"></div>
+                    <div class="preset-color" style="background-color: #D9D919;"></div>
+                    <div class="preset-color" style="background-color: #4F2F4F;"></div>
+                    <div class="preset-color" style="background-color: #2F4F2F;"></div>
+                    <div class="preset-color" style="background-color: #000000;"></div>
+                    <div class="preset-color" style="background-color: #FF7F00;"></div>
+                    <div class="preset-color" style="background-color: #8E2323;"></div>
+                    <div class="preset-color" style="background-color: #5959AB;"></div>
+                    <div class="preset-color" style="background-color: #42426F;"></div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h3>线稿选择</h3>
+                <div class="sketch-selector">
+                    <button data-sketch="1" class="sketch-btn active">线稿 1</button>
+                    <button data-sketch="2" class="sketch-btn">线稿 2</button>
+                    <button data-sketch="3" class="sketch-btn">线稿 3</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧画布区 -->
+        <div class="canvas-area">
+            <div class="canvas-wrapper">
+                <canvas id="backgroundCanvas" class="bg-canvas"></canvas>
+                <canvas id="drawCanvas" class="draw-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/涂色游戏.js"></script>
+</body>
+</html>

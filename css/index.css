@@ -1,0 +1,412 @@
+/* ========== 全局重置 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif SC', '楷体', 'Microsoft YaHei', serif;
+    background: #2b2b1f;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* 可选：美化滚动条 */
+body::-webkit-scrollbar {
+    width: 6px;
+    background: #2b2b1f;
+}
+body::-webkit-scrollbar-thumb {
+    background: #b47c48;
+    border-radius: 3px;
+}
+
+/* 水墨晕染背景层（固定全屏） */
+.ink-mist {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 40%, rgba(45, 40, 30, 0.3) 0%, rgba(20, 18, 12, 0.6) 100%);
+    pointer-events: none;
+    z-index: 0;
+    backdrop-filter: blur(2px);
+}
+
+/* 地图容器 */
+.map-container {
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    z-index: 2;
+    background: rgba(30, 26, 20, 0.2);
+}
+
+/* 背景图：宽度100%适应屏幕，高度自动 */
+.route-map-bg {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    filter: sepia(0.2) contrast(1.05) brightness(0.96);
+}
+
+/* 标记点悬浮层 */
+.markers-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 地图标记点（朱砂印） */
+.map-marker {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background: rgba(180, 80, 50, 0.85);
+    border: 2px solid rgba(230, 190, 120, 0.95);
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 0 0 0 rgba(200, 120, 70, 0.6), 0 2px 8px rgba(0,0,0,0.3);
+    z-index: 20;
+    backdrop-filter: blur(2px);
+}
+
+.map-marker::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    background: #e07c4c;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 6px #ffb47b;
+}
+
+/* 水波纹动画：缓慢扩散的涟漪效果 */
+.map-marker::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    /* 调整渐变：外圈颜色更深、更不透明 */
+    background: radial-gradient(circle, 
+        rgba(230, 190, 120, 0.7) 0%,      /* 内圈更亮 */
+        rgba(210, 140, 80, 0.5) 40%,      /* 中间过渡更明显 */
+        rgba(180, 100, 60, 0.3) 70%,      /* 外圈开始可见 */
+        rgba(150, 70, 40, 0.15) 100%);    /* 最外圈轻微可见，避免生硬 */
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.8;                         /* 提高初始不透明度 */
+    pointer-events: none;
+    animation: waterRipple 2.2s infinite ease-out;
+}
+
+@keyframes waterRipple {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0.8;                     /* 起始不透明度更高 */
+    }
+    50% {
+        opacity: 0.6;                     /* 中间保持可见 */
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);  /* 扩散范围更大 */
+        opacity: 0;                       /* 完全透明 */
+    }
+}
+
+.map-marker:hover {
+    transform: translate(-50%, -50%) scale(1.25);
+    background: rgba(210, 100, 60, 0.95);
+    box-shadow: 0 0 12px 4px rgba(230, 150, 80, 0.8);
+}
+
+/* 悬停时略微加快波纹，增加灵动感 */
+.map-marker:hover::after {
+    animation-duration: 1.4s;
+}
+
+/* ========== 弹窗样式 ========== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 12, 8, 0);
+    backdrop-filter: blur(0px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.25s ease, opacity 0.35s ease, backdrop-filter 0.3s;
+}
+
+.modal-overlay.active {
+    visibility: visible;
+    opacity: 1;
+    background-color: rgba(10, 8, 5, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.modal-container {
+    width: 90%;
+    max-width: 1100px;
+    max-height: 90vh;
+    background: #fef7e8;
+    background-image: radial-gradient(circle at 10% 20%, rgba(200,180,140,0.15) 2%, transparent 2.5%);
+    background-size: 22px 22px;
+    border-radius: 32px 24px 48px 28px;
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), inset 0 1px 4px rgba(255, 245, 215, 0.8);
+    transform: scale(0.92) translateY(18px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(210, 170, 100, 0.6);
+    position: relative;
+    overflow: visible;
+}
+
+.active .modal-container {
+    transform: scale(1) translateY(0);
+}
+
+.modal-inner {
+    position: relative;
+    padding: 28px 32px 36px;
+    z-index: 2;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 26px;
+    width: 44px;
+    height: 44px;
+    background: rgba(110, 70, 40, 0.2);
+    border: 1px solid #b2906e;
+    border-radius: 50%;
+    font-size: 32px;
+    line-height: 1;
+    color: #6b4c2c;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    z-index: 15;
+}
+
+.modal-close:hover {
+    background: #b47c48;
+    color: #fef0df;
+    transform: rotate(90deg);
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.modal-image-container {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    border-radius: 24px;
+    background: #f3ebd2;
+    padding: 8px;
+    border: 3px solid #e9dbbc;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.modal-image {
+    display: block;
+    max-width: 100%;
+    max-height: 55vh;
+    border-radius: 20px;
+    object-fit: contain;
+}
+
+.image-marker {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: rgba(180, 80, 50, 0.9);
+    border: 2px solid rgba(230, 190, 120, 0.9);
+    border-radius: 50%;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: all 0.2s;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.image-marker::before {
+    content: "⦿";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 16px;
+    color: #ffd966;
+    text-shadow: 0 0 2px #b45f2b;
+}
+
+.image-marker:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    background: rgba(210, 100, 60, 1);
+    box-shadow: 0 0 12px rgba(230, 150, 80, 0.8);
+}
+
+.image-marker:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2c2418;
+    color: #fae6c3;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+    font-family: inherit;
+    letter-spacing: 1px;
+    pointer-events: none;
+    z-index: 20;
+    border: 1px solid #c6a16e;
+}
+
+.modal-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #3a2a1c;
+    text-align: center;
+    padding: 16px 24px;
+    background: rgba(220, 200, 160, 0.35);
+    border-radius: 28px;
+    border-left: 4px solid #c6a16e;
+    border-right: 4px solid #c6a16e;
+    width: 100%;
+    backdrop-filter: blur(2px);
+}
+
+.quiz-option {
+    display: inline-block;
+    background: #d9c294;
+    padding: 10px 28px;
+    border-radius: 48px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #3a2a1c;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid #b8864b;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-option:hover {
+    background: #c6a16e;
+    transform: translateY(-3px);
+}
+
+.fun-button {
+    background: #b47c48;
+    color: #fef0df;
+    padding: 12px 32px;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 48px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    margin-top: 8px;
+}
+
+.fun-button:hover {
+    background: #9a6234;
+    transform: scale(1.02);
+}
+
+.quiz-feedback {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 24px;
+    background: rgba(180, 140, 100, 0.2);
+    text-align: center;
+    width: 100%;
+}
+
+.modal-brush {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    width: 140px;
+    height: 100px;
+    background: radial-gradient(ellipse at 30% 70%, rgba(70, 50, 30, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(12px);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .map-marker {
+        width: 44px;
+        height: 44px;
+    }
+    .map-marker::after {
+        width: 44px;
+        height: 44px;
+    }
+    .modal-container {
+        width: 95%;
+    }
+    .modal-inner {
+        padding: 20px;
+    }
+    .image-marker {
+        width: 28px;
+        height: 28px;
+    }
+    .image-marker::before {
+        font-size: 14px;
+    }
+    .modal-image {
+        max-height: 45vh;
+    }
+}
+/* 汪定贵专属弹窗装饰（可选） */
+.modal-text h3 {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+}
+.modal-text p:first-of-type {
+    margin-bottom: 12px;
+}
+.modal-text p:last-of-type {
+    border-top: 1px dashed #cbb27e;
+    padding-top: 12px;
+    margin-top: 8px;
+}

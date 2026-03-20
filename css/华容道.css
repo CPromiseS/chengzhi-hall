@@ -1,0 +1,306 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.section-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(145deg, #e8dcc0 0%, #cdb891 100%);
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 移除 padding，让内容完全占满屏幕 */
+    padding: 0;
+    overflow: hidden;
+}
+
+.game-container {
+    /* 移除最大宽度限制，占满全屏 */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    /* 适当增加左右内边距，避免完全贴边，但比原来小很多 */
+    padding: 1rem 2rem;
+}
+
+/* 左侧拼图区 - 增大比例 */
+.puzzle-area {
+    flex: 3;  /* 占据更多空间 */
+    min-width: 0;   /* 防止溢出 */
+    background: #2e241f;
+    padding: 18px;
+    border-radius: 48px;
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.puzzle-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.puzzle-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    background-color: #d9c49b;
+    z-index: 10;
+    transition: opacity 0.3s ease;
+}
+
+.full-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 5;
+    border-radius: 28px;
+}
+
+.grid-cell {
+    background-size: 300% 300%;
+    background-repeat: no-repeat;
+    transition: all 0.1s ease;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 2px #f7e9c3, 0 0 0 1px #8b6946;
+}
+
+/* 空格子样式 */
+.grid-cell.empty {
+    background: #e2cfaa !important;
+    box-shadow: inset 0 0 0 2px #e9dbbc, 0 0 0 1px #9b7a52;
+    position: relative;
+    cursor: default;
+}
+.grid-cell.empty::after {
+    content: "⚜️";
+    font-size: 2rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.45;
+    color: #a08354;
+    font-weight: 300;
+    pointer-events: none;
+}
+
+/* 控制栏 */
+.game-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 20px;
+    padding: 0 8px;
+}
+
+.ctrl-btn {
+    background: #f3e9ce;
+    border: none;
+    padding: 12px 32px;  /* 稍微增大按钮 */
+    border-radius: 60px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #4a2e1f;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+    font-family: inherit;
+    backdrop-filter: blur(4px);
+}
+
+.ctrl-btn:hover {
+    background: #ffe6b3;
+    transform: scale(0.97);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.victory-badge {
+    background: rgba(44, 34, 28, 0.7);
+    backdrop-filter: blur(8px);
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #f7e9c3;
+    letter-spacing: 1px;
+}
+
+/* 右侧介绍区 - 增大比例 */
+.info-area {
+    flex: 1.5;   /* 比原来更大，但保持与拼图区的视觉平衡 */
+    min-width: 320px;
+    max-width: 500px;
+    height: auto;
+    display: flex;
+    align-items: center;
+}
+
+.info-card {
+    background: rgba(32, 24, 19, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 48px;
+    padding: 2.5rem 2rem;  /* 增加内边距 */
+    color: #fdf8ed;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 235, 190, 0.3);
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.info-icon {
+    font-size: 3.8rem;
+    text-align: center;
+    margin-bottom: 0.8rem;
+}
+
+.info-card h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    text-align: center;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #e2bc7c;
+    display: inline-block;
+    width: auto;
+    padding-bottom: 6px;
+}
+
+.waiting-text, .detail-text {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    text-align: center;
+    margin: 1.2rem 0;
+}
+
+.ornament-line {
+    width: 70px;
+    height: 2px;
+    background: #e2bc7c;
+    margin: 20px auto;
+    border-radius: 2px;
+}
+
+.hint-text {
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 0.8;
+    background: rgba(0,0,0,0.3);
+    border-radius: 40px;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+/* 胜利后右侧介绍样式 */
+.detail-text {
+    text-align: left;
+    font-weight: 400;
+}
+.detail-text p {
+    margin-bottom: 14px;
+}
+.quote {
+    font-style: italic;
+    border-left: 3px solid #e2bc7c;
+    padding-left: 12px;
+    margin: 14px 0;
+    color: #f1e2b0;
+}
+
+/* 响应式：当屏幕较窄时切换为上下布局，并保持比例 */
+@media (max-width: 900px) {
+    .game-container {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+    .puzzle-area {
+        flex: none;
+        width: 90%;
+        max-width: 600px;
+    }
+    .info-area {
+        flex: none;
+        width: 90%;
+        max-width: 500px;
+        min-width: auto;
+    }
+    .info-card {
+        padding: 1.5rem;
+    }
+    .ctrl-btn {
+        padding: 8px 20px;
+    }
+}
+
+.back-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-icon {
+    width: 40px;
+    height: 40px;
+    display: block;
+    transition: transform 0.2s ease;
+    /* 可选：添加轻微阴影增强立体感 */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.back-icon:hover {
+    transform: scale(1.05);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .back-icon {
+        width: 32px;
+        height: 32px;
+    }
+    .back-link {
+        top: 12px;
+        left: 12px;
+    }
+}
