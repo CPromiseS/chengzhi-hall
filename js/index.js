@@ -109,7 +109,7 @@ const popupConfig = {
 const quizQuestions = [
     { question: "如果你是文臣，你将从哪个门进入？", options: ["左门", "右门", "中门"], correct: "左门", feedback: "✅ 答对！古代文臣走左门。" },
     { question: "如果你是武将，你将从哪个门进入？", options: ["左门", "右门", "中门"], correct: "右门", feedback: "✅ 答对！武将走右门。" },
-    { question: "如果你是地位极高的人（如皇帝），你将从哪个门进入？", options: ["左门", "右门", "中门"], correct: "中门", feedback: "✅ 答对！中门为至尊之门。\n\n📜 知识点：仪门是古代建筑中体现礼仪等级的重要标志，左文右武，中门仅供帝王或重要贵宾通行，体现了严格的封建礼制。" }
+    { question: "如果你是地位极高的人（如皇帝），你将从哪个门进入？", options: ["左门", "右门", "中门"], correct: "中门", feedback: "✅ 答对！中门为至尊之门。\n\n 知识点：仪门是古代建筑中体现礼仪等级的重要标志，左文右武，中门仅供帝王或重要贵宾通行，体现了严格的封建礼制。" }
 ];
 
 let quizStep = 0;
@@ -214,7 +214,7 @@ function renderNormalPopup(config, type) {
 
     let funButtonHtml = '';
     if (config.hasFunButton && type === 'paishange') {
-        funButtonHtml = `<button class="fun-button" id="funPhotoBtn">📸 趣味合影 · 穿越时光</button>`;
+        funButtonHtml = `<button class="fun-button" id="funPhotoBtn"> 趣味合影 · 穿越时光</button>`;
     }
 
     const html = `
@@ -252,7 +252,7 @@ function renderQuiz() {
             <div class="modal-image-container">
                 <img class="modal-image" src="${currentQuizData.config.image}" alt="仪门">
             </div>
-            <div class="modal-text">🎉 恭喜您完成仪门礼仪考验！ 🎉<br><br>${quizQuestions[2].feedback}</div>
+            <div class="modal-text"> 恭喜您完成仪门礼仪考验！<br><br>${quizQuestions[2].feedback}</div>
             <div class="quiz-option" id="closeQuizBtn" style="background:#b47c48; color:#fff; margin-top:10px;">关闭窗口</div>
         `;
         modalContentDiv.innerHTML = finalHtml;
@@ -270,7 +270,7 @@ function renderQuiz() {
         <div class="modal-image-container">
             <img class="modal-image" src="${currentQuizData.config.image}" alt="仪门">
         </div>
-        <div class="modal-text" style="font-size: 1.2rem; font-weight: bold;">📜 ${q.question}</div>
+        <div class="modal-text" style="font-size: 1.2rem; font-weight: bold;"> ${q.question}</div>
         <div class="quiz-feedback" id="quizFeedback"></div>
         <div class="sub-markers-area" style="justify-content:center; gap:15px;">${optionsHtml}</div>
     `;
