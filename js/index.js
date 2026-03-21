@@ -55,7 +55,7 @@ const popupConfig = {
         image: "https://picsum.photos/id/42/1000/700?grayscale&seed=shufang",
         text: "书房：主人读书习字、会友论道之所，书香门第的象征。",
         subMarkers: [
-            { text: "楹联", url: "https://example.com/yinglian", left: "55%", top: "40%" }
+            { text: "楹联", url: "../html/楹联.html", left: "55%", top: "40%" }
         ]
     },
     tunyunxuan: {
