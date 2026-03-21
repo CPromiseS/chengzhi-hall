@@ -7,7 +7,11 @@
 }
 
 body {
-    background: #2e241f;
+    background-image: url('../pic/找茬游戏/木.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -18,11 +22,12 @@ body {
 .game-container {
     max-width: 1600px;
     width: 100%;
-    background: #eadbc5;
+    background: transparent;
     border-radius: 32px 32px 24px 24px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(90, 60, 30, 0.3);
     overflow: hidden;
     border: 1px solid #b89a7a;
+    margin-top: 200px;
 }
 
 .game-header {
