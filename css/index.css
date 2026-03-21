@@ -67,81 +67,43 @@ body::-webkit-scrollbar-thumb {
     z-index: 10;
 }
 
-/* 地图标记点（朱砂印） */
+/* ========== 地图标记点（图片图标） ========== */
 .map-marker {
     position: absolute;
-    width: 36px;
-    height: 36px;
-    background: rgba(180, 80, 50, 0.85);
-    border: 2px solid rgba(230, 190, 120, 0.95);
-    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
     cursor: pointer;
     pointer-events: auto;
     transform: translate(-50%, -50%);
-    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    box-shadow: 0 0 0 0 rgba(200, 120, 70, 0.6), 0 2px 8px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease;
     z-index: 20;
-    backdrop-filter: blur(2px);
 }
 
-.map-marker::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 14px;
-    height: 14px;
-    background: #e07c4c;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 0 6px #ffb47b;
+/* 鼠标悬停时轻微放大 */
+.map-marker:hover {
+    transform: translate(-50%, -50%) scale(1.1);
 }
 
-/* 水波纹动画：缓慢扩散的涟漪效果 */
-.map-marker::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    /* 调整渐变：外圈颜色更深、更不透明 */
-    background: radial-gradient(circle, 
-        rgba(230, 190, 120, 0.7) 0%,      /* 内圈更亮 */
-        rgba(210, 140, 80, 0.5) 40%,      /* 中间过渡更明显 */
-        rgba(180, 100, 60, 0.3) 70%,      /* 外圈开始可见 */
-        rgba(150, 70, 40, 0.15) 100%);    /* 最外圈轻微可见，避免生硬 */
-    transform: translate(-50%, -50%) scale(0.8);
-    opacity: 0.8;                         /* 提高初始不透明度 */
-    pointer-events: none;
-    animation: waterRipple 2.2s infinite ease-out;
-}
+
 
 @keyframes waterRipple {
     0% {
         transform: translate(-50%, -50%) scale(0.8);
-        opacity: 0.8;                     /* 起始不透明度更高 */
+        opacity: 0.8;
     }
     50% {
-        opacity: 0.6;                     /* 中间保持可见 */
+        opacity: 0.5;
     }
     100% {
-        transform: translate(-50%, -50%) scale(2.5);  /* 扩散范围更大 */
-        opacity: 0;                       /* 完全透明 */
+        transform: translate(-50%, -50%) scale(2.2);
+        opacity: 0;
     }
 }
 
-.map-marker:hover {
-    transform: translate(-50%, -50%) scale(1.25);
-    background: rgba(210, 100, 60, 0.95);
-    box-shadow: 0 0 12px 4px rgba(230, 150, 80, 0.8);
-}
 
-/* 悬停时略微加快波纹，增加灵动感 */
-.map-marker:hover::after {
-    animation-duration: 1.4s;
-}
 
 /* ========== 弹窗样式 ========== */
 .modal-overlay {
@@ -370,6 +332,20 @@ body::-webkit-scrollbar-thumb {
     filter: blur(12px);
 }
 
+/* 汪定贵专属弹窗装饰（可选） */
+.modal-text h3 {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+}
+.modal-text p:first-of-type {
+    margin-bottom: 12px;
+}
+.modal-text p:last-of-type {
+    border-top: 1px dashed #cbb27e;
+    padding-top: 12px;
+    margin-top: 8px;
+}
+
 /* 响应式 */
 @media (max-width: 768px) {
     .map-marker {
@@ -377,8 +353,8 @@ body::-webkit-scrollbar-thumb {
         height: 44px;
     }
     .map-marker::after {
-        width: 44px;
-        height: 44px;
+        width: 52px;
+        height: 52px;
     }
     .modal-container {
         width: 95%;
@@ -396,17 +372,4 @@ body::-webkit-scrollbar-thumb {
     .modal-image {
         max-height: 45vh;
     }
-}
-/* 汪定贵专属弹窗装饰（可选） */
-.modal-text h3 {
-    font-size: 1.4rem;
-    letter-spacing: 2px;
-}
-.modal-text p:first-of-type {
-    margin-bottom: 12px;
-}
-.modal-text p:last-of-type {
-    border-top: 1px dashed #cbb27e;
-    padding-top: 12px;
-    margin-top: 8px;
 }

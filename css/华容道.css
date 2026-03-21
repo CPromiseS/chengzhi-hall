@@ -281,8 +281,8 @@ body {
 }
 
 .back-icon {
-    width: 40px;
-    height: 40px;
+    width: 120px;
+    height: 120px;
     display: block;
     transition: transform 0.2s ease;
     /* 可选：添加轻微阴影增强立体感 */
