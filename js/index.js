@@ -3,17 +3,17 @@
 // 适配背景图宽度100%、高度自适应，标记点跟随背景
 
 const markersData = [
-    { id: "fotang", name: "佛堂", left: "38.5%", top: "82%", icon: "../pic/图标/1.png" },
-    { id: "yutang", name: "鱼塘", left: "33%", top: "86%", icon: "../pic/图标/1.png" },
-    { id: "waiyuan", name: "外院", left: "45%", top: "95%", icon: "../pic/图标/1.png" },
-    { id: "tianjing", name: "天井", left: "50%", top: "73.5%", icon: "../pic/图标/1.png" },
-    { id: "yimen", name: "仪门", left: "48%", top: "79%", icon: "../pic/图标/1.png" },
-    { id: "shufang", name: "书房", left: "66%", top: "87%", icon: "../pic/图标/1.png" },
-    { id: "tunyunxuan", name: "吞云轩", left: "59%", top: "69%", icon: "../pic/图标/1.png" },
-    { id: "zhengtang", name: "正厅", left: "51.5%", top: "67%", icon: "../pic/图标/1.png" },
-    { id: "houting", name: "后厅", left: "47%", top: "60%", icon: "../pic/图标/1.png" },
-    { id: "paishange", name: "排山阁", left: "60%", top: "60%", icon: "../pic/图标/1.png" },
-    { id: "wangdinggui", name: "汪定贵", left: "90%", top: "95%", icon: "../pic/图标/1.png" },  // 👈 新增，位置可修改
+    { id: "fotang", name: "佛堂", left: "37%", top: "81%", icon: "../pic/图标/佛.png" },
+    { id: "yutang", name: "鱼塘", left: "33%", top: "86%", icon: "../pic/图标/鱼塘.png" },
+    { id: "waiyuan", name: "外院", left: "52%", top: "90%", icon: "../pic/图标/外院.png" },
+    { id: "tianjing", name: "天井", left: "51%", top: "73.5%", icon: "../pic/图标/天井.png" },
+    { id: "yimen", name: "仪门", left: "46%", top: "77%", icon: "../pic/图标/仪门.png" },
+    { id: "shufang", name: "书房", left: "66%", top: "85%", icon: "../pic/图标/书房.png" },
+    { id: "tunyunxuan", name: "吞云轩", left: "57%", top: "63%", icon: "../pic/图标/毒品.png" },
+    { id: "zhengtang", name: "正厅", left: "47%", top: "67%", icon: "../pic/图标/正厅.png" },
+    { id: "houting", name: "后厅", left: "47%", top: "55%", icon: "../pic/图标/后厅.png" },
+    { id: "paishange", name: "排山阁", left: "59%", top: "56%", icon: "../pic/图标/鸦片.png" },
+    { id: "wangdinggui", name: "汪定贵", left: "91%", top: "77%", icon: "../pic/图标/汪.png" },  // 👈 新增，位置可修改
 ];
 
 const popupConfig = {
@@ -157,6 +157,9 @@ function initMarkers() {
     markersData.forEach(marker => {
         const markerEl = document.createElement('div');
         markerEl.className = 'map-marker';
+        if (marker.id === 'wangdinggui') {
+            markerEl.classList.add('wang-marker');
+        }
         markerEl.style.left = marker.left;
         markerEl.style.top = marker.top;
         // 设置不同图标

@@ -70,8 +70,8 @@ body::-webkit-scrollbar-thumb {
 /* ========== 地图标记点（图片图标） ========== */
 .map-marker {
     position: absolute;
-    width: 60px;
-    height: 60px;
+    width: 85px;
+    height: 85px;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -85,6 +85,17 @@ body::-webkit-scrollbar-thumb {
 /* 鼠标悬停时轻微放大 */
 .map-marker:hover {
     transform: translate(-50%, -50%) scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(255, 217, 0, 0.8)) drop-shadow(0 0 30px rgba(255, 215, 0, 0.5));
+}
+
+/* 汪定贵图标单独放大 */
+.wang-marker {
+    width: 200px !important;
+    height: 200px !important;
+}
+
+.wang-marker:hover {
+    transform: translate(-50%, -50%) scale(1.15);
 }
 
 
