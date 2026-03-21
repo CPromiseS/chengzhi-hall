@@ -1,9 +1,23 @@
-/* 牛腿.css - 徽派牛腿八景照片墙专用样式（含承志堂全景） */
+/* style.css - 徽派牛腿八景照片墙专用样式 */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+.section-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+    z-index: 0;
+    pointer-events: none;
 }
 
 body {
@@ -48,7 +62,7 @@ body {
 }
 
 .culture-card h1 {
-    font-size: 2.2rem;
+    font-size: 1.9rem;
     font-weight: 300;
     letter-spacing: 6px;
     color: #f7e3b4;
@@ -73,7 +87,7 @@ body {
 }
 
 .main-desc {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     line-height: 1.6;
     color: #eee0cc;
     margin-bottom: 1.2rem;
@@ -81,7 +95,7 @@ body {
 }
 
 .sub-desc {
-    font-size: 0.95rem;
+    font-size: 1.1rem;
     line-height: 1.6;
     color: #cfc1aa;
     opacity: 0.9;
@@ -90,7 +104,7 @@ body {
 }
 
 .quote {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     font-weight: 300;
     color: #f3dead;
     padding: 1rem 0.5rem;
@@ -105,7 +119,7 @@ body {
     flex: 1;
     display: grid;
     grid-template-columns: repeat(4, 1fr);     /* 4列网格 */
-    grid-template-rows: repeat(3, 1fr);        /* 3行网格，共12格，9张图片占据部分格子 */
+    grid-template-rows: repeat(3, 1fr);        /* 3行网格，共12格，8张图片占据部分格子 */
     gap: 18px;
     height: 80vh;
     margin: auto 0;
@@ -137,23 +151,15 @@ body {
     grid-row: span 1;
 }
 
-/* 新增：16:9 全景比例 - 占2列1行，形成醒目的全景入口 */
-.wall-item[data-ratio="16-9"] {
-    grid-column: span 2;
-    grid-row: span 1;
-    aspect-ratio: 16 / 9;
-}
-
-/* 重新安排9张图片的位置（1张全景 + 8张牛腿），形成错落有致的照片墙 */
-.wall-item[data-index="0"] { grid-column: 1 / 3; grid-row: 1 / 2; }  /* 16:9 全景，占据顶部中间两列 */
-.wall-item[data-index="1"] { grid-column: 3 / 4; grid-row: 1 / 3; }  /* 9:16 原第0张，右上竖向 */
-.wall-item[data-index="2"] { grid-column: 4 / 5; grid-row: 1 / 3; }  /* 3:4 原第1张，最右竖向 */
-.wall-item[data-index="3"] { grid-column: 1 / 2; grid-row: 2 / 4; }  /* 2:3 原第2张，左侧长条 */
-.wall-item[data-index="4"] { grid-column: 2 / 3; grid-row: 2 / 3; }  /* 1:1 原第3张，中间方形 */
-.wall-item[data-index="5"] { grid-column: 3 / 4; grid-row: 3 / 4; }  /* 9:16 原第4张，右下上 */
-.wall-item[data-index="6"] { grid-column: 2 / 3; grid-row: 3 / 4; }  /* 3:4 原第5张，中下 */
-.wall-item[data-index="7"] { grid-column: 1 / 2; grid-row: 3 / 4; }  /* 2:3 原第6张，左下 */  /* 注意：这里原第6张data-index=6原本是2:3，现在对应新索引7 */
-.wall-item[data-index="8"] { grid-column: 4 / 5; grid-row: 3 / 4; }  /* 1:1 原第7张，右下 */
+/* 精心安排8张图片的位置，形成错落有致的照片墙 */
+.wall-item[data-index="0"] { grid-column: 1 / 2; grid-row: 1 / 3; }  /* 9:16 左上 */
+.wall-item[data-index="1"] { grid-column: 2 / 4; grid-row: 1 / 2; }  /* 3:4 占2列，顶部中间 */
+.wall-item[data-index="2"] { grid-column: 4 / 5; grid-row: 1 / 3; }  /* 2:3 右上 */
+.wall-item[data-index="3"] { grid-column: 2 / 3; grid-row: 2 / 3; }  /* 1:1 中间左 */
+.wall-item[data-index="4"] { grid-column: 3 / 4; grid-row: 2 / 4; }  /* 9:16 中间右，占2行 */
+.wall-item[data-index="5"] { grid-column: 1 / 2; grid-row: 3 / 4; }  /* 3:4 左下 */
+.wall-item[data-index="6"] { grid-column: 2 / 3; grid-row: 3 / 4; }  /* 2:3 中下 */
+.wall-item[data-index="7"] { grid-column: 4 / 5; grid-row: 3 / 4; }  /* 1:1 右下 */
 
 /* 照片墙项目基础样式 */
 .wall-item {
@@ -181,20 +187,6 @@ body {
     pointer-events: none;
 }
 
-/* iframe填充 - 用于全景图 */
-.wall-item iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-    pointer-events: auto; /* 允许与全景图交互 */
-}
-
-/* 全景图特殊处理：不应用图片的滤镜效果 */
-.wall-item[data-ratio="16-9"] {
-    background: #1a261a; /* 更深的背景色突出全景 */
-}
-
 /* 悬停效果：放大并显示文字 */
 .wall-item:hover {
     z-index: 100;
@@ -206,11 +198,6 @@ body {
 .wall-item:hover img {
     transform: scale(1.08);
     filter: grayscale(0) brightness(1.05);
-}
-
-/* 全景图悬停时不需要缩放iframe，但保持边框效果 */
-.wall-item[data-ratio="16-9"]:hover {
-    transform: scale(1.02); /* 稍微小一点缩放，避免交互区域过大 */
 }
 
 /* 图片下方遮罩文字 (默认隐藏，hover显现) */
@@ -226,17 +213,10 @@ body {
     transition: transform 0.3s ease-out;
     backdrop-filter: blur(3px);
     border-top: 1px solid #dbbd95;
-    pointer-events: none; /* 让点击穿透到图片或iframe */
 }
 
 .wall-item:hover .item-caption {
     transform: translateY(0);
-}
-
-/* 全景图的文字遮罩稍微调整，避免遮挡交互区域过多 */
-.wall-item[data-ratio="16-9"] .item-caption {
-    padding: 1rem 1.2rem 0.8rem 1.2rem;
-    background: linear-gradient(to top, #1f2a1f, #2f4030c0 70%, transparent);
 }
 
 .item-caption h3 {
@@ -285,4 +265,39 @@ body {
 .wall-item {
     opacity: 1;
     visibility: visible;
+}
+
+.back-link {
+    position: fixed;
+    top: -5px;
+    left: -20px;
+    z-index: 1000;
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-icon {
+    width: 120px;
+    height: 120px;
+    display: block;
+    transition: transform 0.2s ease;
+    /* 可选：添加轻微阴影增强立体感 */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.back-icon:hover {
+    transform: scale(1.05);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .back-icon {
+        width: 32px;
+        height: 32px;
+    }
+    .back-link {
+        top: 12px;
+        left: 12px;
+    }
 }
