@@ -39,14 +39,14 @@ const popupConfig = {
         ]
     },
     tianjing: {
-        image: "https://picsum.photos/id/158/1000/700?grayscale&seed=tianjing",
+        image: "../pic/标记/天井.jpg",
         text: "天井：四水归堂，寓意财气不外流，采光通风之妙。",
         subMarkers: [
             { text: "天井探秘", url: "https://example.com/tianjing", left: "50%", top: "50%" }
         ]
     },
     yimen: {
-        image: "https://picsum.photos/id/104/1000/700?grayscale&seed=yimen",
+        image: "../pic/标记/仪门.jpg",
         text: "仪门：古代礼仪之门，彰显身份等级。",
         subMarkers: [],
         isQuiz: true
