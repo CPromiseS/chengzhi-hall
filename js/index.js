@@ -12,7 +12,7 @@ const markersData = [
     { id: "tunyunxuan", name: "吞云轩", left: "57%", top: "63%", icon: "../pic/图标/毒品.png" },
     { id: "zhengtang", name: "正厅", left: "47%", top: "67%", icon: "../pic/图标/正厅.png" },
     { id: "houting", name: "后厅", left: "47%", top: "55%", icon: "../pic/图标/后厅.png" },
-    { id: "paishange", name: "排山阁", left: "59%", top: "56%", icon: "../pic/图标/鸦片.png" },
+    { id: "paishange", name: "排山阁", left: "59%", top: "56%", icon: "../pic/图标/麻将.png" },
     { id: "wangdinggui", name: "汪定贵", left: "91%", top: "77%", icon: "../pic/图标/汪.png" },  // 👈 新增，位置可修改
 ];
 
