@@ -175,15 +175,13 @@ body {
 
 .info-card {
     background-image: url('../pic/四喜登梅/华容道.png');
-    background-size: 190%;
-    background-position: center;
+    background-size: 190%;          /* 图片大小，可调范围 150% ~ 220% */
+    background-position: 50% 55%;   /* 水平居中，垂直位置55% (数值越大图片越靠下) */
     background-repeat: no-repeat;
     background-color: transparent;
     border-radius: 48px;
-    padding: 2.5rem 2rem;
+    padding: 15rem 2rem 0.5rem 2rem;   /* 上边距加大，将文字整体下推 */
     color: #3e341d;
-    box-shadow: none;
-    border: none;
     width: 100%;
     min-height: 600px;
     transition: all 0.3s ease;
@@ -210,7 +208,7 @@ body {
 }
 
 .waiting-text, .detail-text {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     line-height: 1.5;
     text-align: center;
     margin: 1.2rem 0;
@@ -236,19 +234,17 @@ body {
 
 /* 胜利后右侧介绍样式 */
 .detail-text {
+    max-width: 75%;          /* 宽度为父容器的80%，可调整为 70%、85% 等 */
+    margin-left: auto;
+    margin-right: auto;
     text-align: left;
     font-weight: 400;
+     font-size: 1.15rem;
 }
 .detail-text p {
-    margin-bottom: 14px;
+    margin-bottom: 70px;
 }
-.quote {
-    font-style: italic;
-    border-left: 3px solid #e2bc7c;
-    padding-left: 12px;
-    margin: 14px 0;
-    color: #f1e2b0;
-}
+
 
 /* 响应式：当屏幕较窄时切换为上下布局，并保持比例 */
 @media (max-width: 900px) {
@@ -278,8 +274,8 @@ body {
 
 .back-link {
     position: fixed;
-    top: 20px;
-    left: 20px;
+    top: 5px;
+    left: -20px;
     z-index: 1000;
     display: block;
     cursor: pointer;
@@ -287,8 +283,8 @@ body {
 }
 
 .back-icon {
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
     display: block;
     transition: transform 0.2s ease;
     /* 可选：添加轻微阴影增强立体感 */

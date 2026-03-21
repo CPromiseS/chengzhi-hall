@@ -18,12 +18,12 @@ const markersData = [
 
 const popupConfig = {
     fotang: {
-        image: "https://picsum.photos/id/130/1000/700?grayscale&seed=fotang",
+        image: "../pic/标记/佛堂.jpg",
         text: "佛堂：主人长年在外经商，母亲会在此为儿子祈福，祈愿平安顺遂。",
         subMarkers: []
     },
     yutang: {
-        image: "https://picsum.photos/id/20/1000/700?grayscale&seed=yutang",
+        image: "../pic/标记/鱼塘.jpg",
         text: "鱼塘：连接村里水源，古人通过观察鱼的死活判断是否有人下毒，是重要的安全预警系统。",
         subMarkers: [
             { text: "美人靠", url: "https://example.com/meirenkao", left: "30%", top: "45%" },
@@ -31,7 +31,7 @@ const popupConfig = {
         ]
     },
     waiyuan: {
-        image: "https://picsum.photos/id/96/1000/700?grayscale&seed=waiyuan",
+        image: "../pic/标记/外院.jpg",
         text: "外院：承志堂的外院空间，彰显徽派建筑的气派。",
         subMarkers: [
             { text: "马头墙", url: "../html/马头墙.html", left: "25%", top: "35%" },
@@ -52,21 +52,21 @@ const popupConfig = {
         isQuiz: true
     },
     shufang: {
-        image: "https://picsum.photos/id/42/1000/700?grayscale&seed=shufang",
+        image: "../pic/标记/书房.jpg",
         text: "书房：主人读书习字、会友论道之所，书香门第的象征。",
         subMarkers: [
-            { text: "楹联", url: "../html/楹联.html", left: "55%", top: "40%" }
+            { text: "楹联", url: "../html/联联.html", left: "55%", top: "40%" }
         ]
     },
     tunyunxuan: {
-        image: "https://picsum.photos/id/169/1000/700?grayscale&seed=tunyun",
+        image: "../pic/标记/吞云轩.jpg",
         text: "吞云轩：吸鸦片之所，天花板雕刻精美，警示后人远离毒品。",
         subMarkers: [
             { text: "天花藻井", url: "../html/涂色游戏.html", left: "50%", top: "30%" }
         ]
     },
     zhengtang: {
-        image: "https://picsum.photos/id/30/1000/700?grayscale&seed=zhengtang",
+        image: "../pic/标记/正厅.jpg",
         text: "正厅：家族议事、婚丧嫁娶的重要场所。",
         subMarkers: [
             { text: "东瓶西镜", url: "https://example.com/dongpingxijing", left: "35%", top: "55%" },
@@ -74,7 +74,7 @@ const popupConfig = {
         ]
     },
     houting: {
-        image: "https://picsum.photos/id/119/1000/700?grayscale&seed=houting",
+        image: "../pic/标记/后厅.jpg",
         text: "后厅：家族内眷活动区域。",
         subMarkers: [
             { text: "瓷像", url: "https://example.com/cixiang", left: "40%", top: "35%" },
@@ -82,7 +82,7 @@ const popupConfig = {
         ]
     },
     paishange: {
-        image: "https://picsum.photos/id/225/1000/700?grayscale&seed=paishan",
+        image: "../pic/标记/排山阁.jpg",
         text: "排山阁：当时吸食鸦片的主要场所，现为历史警示展区。",
         subMarkers: [],
         hasFunButton: true

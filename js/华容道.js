@@ -80,17 +80,13 @@ function victory() {
     // 更新右侧介绍为四喜登梅石雕详细内容
     infoArea.innerHTML = `
         <div class="info-card">
-            <div class="info-icon">🪨</div>
-            <h2>承志堂 · 四喜登梅</h2>
             <div class="detail-text">
-                <p><strong>“四喜登梅”石雕</strong> 坐落于宏村承志堂前厅，为徽州三雕之极品。图案以喜鹊登梅为主题，四只喜鹊姿态各异，寓“四喜临门，喜上眉梢”。</p>
-                <p>匠人以细腻的圆雕、透雕技法，将梅花枝干苍劲、喜鹊灵动的瞬间凝固于青石之上，寄托了古代徽商对家族昌盛、科甲连登的殷切期盼。</p>
-                <div class="quote">“石上梅开五福，檐前鹊报三元” —— 徽州匠语</div>
-                <p>整幅作品层次丰富，空间感极强，是晚清徽派石雕艺术的巅峰之作。如今您亲手将碎片归位，仿佛重现当年工匠巧夺天工之妙。</p>
-                <p style="margin-top: 12px; text-align:center;">🎉 恭喜解锁完整石雕神韵 🎉</p>
+                <strong>“四喜登梅”石雕</strong> 图案以喜鹊登梅为主题，四只喜鹊姿态各异，寓“四喜临门，喜上眉梢”。<br>
+                匠人以细腻的圆雕、透雕技法，将梅花枝干苍劲、喜鹊灵动的瞬间凝固于青石之上。<br>
+                整幅作品层次丰富，空间感极强，是晚清徽派石雕艺术的巅峰之作。如今您亲手将碎片归位，仿佛重现当年工匠巧夺天工之妙。
+                <p style="margin-top: 25px; text-align:center;">🎉 恭喜解锁完整石雕神韵 🎉</p>
             </div>
-            <div class="ornament-line"></div>
-            <div class="hint-text">⭐ 点击下方按钮可重新挑战 ⭐</div>
+            
         </div>
     `;
 }
@@ -107,11 +103,8 @@ function resetVictoryUI() {
     // 重置右侧介绍为默认等待界面
     infoArea.innerHTML = `
         <div class="info-card waiting-card">
-            <div class="info-icon">🏮</div>
-            <h2>四喜登梅 · 华容道</h2>
             <p class="waiting-text">移动图块，将散落的石雕碎片归位<br>完成拼图后，右侧将呈现<br><strong>「承志堂四喜登梅石雕」</strong>的完整介绍</p>
             <div class="ornament-line"></div>
-            <div class="hint-text">🎯 点击与空格相邻的图块即可滑动</div>
         </div>
     `;
 }
