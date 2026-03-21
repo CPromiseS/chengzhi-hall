@@ -1,0 +1,453 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+
+.section-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+    z-index: 0;
+    pointer-events: none;
+}
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #e8d9b0 0%, #cbbf8c 100%);
+    font-family: 'Segoe UI', '华文楷书', 'Microsoft YaHei', '楷体', 'KaiTi', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    background: rgba(245, 235, 200, 0.7);
+    border-radius: 4rem 2rem 4rem 2rem;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3), inset 0 1px 4px rgba(255, 255, 200, 0.8);
+    backdrop-filter: blur(2px);
+    padding: 1.5rem 2rem 2rem;
+    transition: all 0.2s;
+}
+
+/* 卷轴头饰 */
+.scroll-header {
+    text-align: center;
+    margin-bottom: 1.8rem;
+    border-bottom: 2px solid #b87c4f;
+    display: inline-block;
+    width: 100%;
+}
+
+.scroll-header h1 {
+    font-size: 2.6rem;
+    color: #3e2a1f;
+    text-shadow: 3px 3px 0 #e9cf9e;
+    letter-spacing: 6px;
+    font-weight: 500;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #6b4c3b;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 1rem;
+    font-size: 1rem;
+    background: #efe3c9;
+    padding: 0.4rem 1.2rem;
+    border-radius: 40px;
+    width: 100%;
+}
+
+.ink-badge {
+    background: #4a2c1a;
+    color: #f7e9c3;
+    padding: 0.2rem 1rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+/* 楹联卷轴区 */
+.couplet-scroll {
+    background: #fef6e0;
+    border-radius: 80px 20px 80px 20px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2), inset 0 1px 0 #fff9e8;
+    padding: 1.8rem;
+    margin-bottom: 2rem;
+}
+
+.couplet-paper {
+    background: #fffef7;
+    padding: 2rem 1.8rem;
+    border-radius: 32px 8px 32px 8px;
+    box-shadow: inset 0 0 0 1px #f3e5c0, 0 8px 18px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.location-badge {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: #c5a16b;
+    color: #2d2418;
+    font-size: 0.8rem;
+    padding: 0.2rem 1rem;
+    border-radius: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.couplet-content {
+    text-align: center;
+    font-size: 1.8rem;
+    line-height: 2.8rem;
+    color: #2c221b;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.upper-line, .lower-line {
+    letter-spacing: 2px;
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+
+/* 填空槽位样式 */
+.blank-slot {
+    display: inline-block;
+    min-width: 2.2rem;
+    background: #f0e5cf;
+    border-bottom: 4px dotted #b97f47;
+    margin: 0 0.2rem;
+    text-align: center;
+    font-size: 1.9rem;
+    font-weight: bold;
+    color: #3b2a1f;
+    cursor: pointer;
+    transition: 0.1s linear;
+    border-radius: 8px;
+    padding: 0 0.2rem;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.blank-slot.filled {
+    border-bottom: 2px solid #7c5d3c;
+    background: #e9dbbc;
+    color: #1f3b2c;
+    cursor: default;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.seal-mark {
+    text-align: right;
+    margin-top: 1.8rem;
+    font-size: 0.8rem;
+    color: #a86f3c;
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+/* 卡片区 */
+.cards-area {
+    background: rgba(230, 210, 160, 0.5);
+    border-radius: 48px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.8rem;
+    backdrop-filter: blur(4px);
+}
+
+.cards-title {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #5a3e2a;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+/* 飘浮卡片样式 */
+.card {
+    background: linear-gradient(145deg, #fff2db, #ffebc2);
+    width: 80px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: #4b2a15;
+    border-radius: 20px 8px 20px 8px;
+    box-shadow: 5px 8px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,200,0.8);
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-family: '楷体', 'KaiTi', serif;
+    animation: float 3s infinite ease-in-out;
+    transform-origin: center;
+}
+
+.card.active {
+    background: #dac292;
+    box-shadow: 0 0 0 3px #c69c6d, 0 4px 10px black;
+    transform: scale(1.05);
+    color: #2d1b0e;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.02);
+    background: #ffe1aa;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 错误抖动动画 */
+.shake {
+    animation: shakeAnim 0.3s ease-in-out 0s 2;
+}
+
+@keyframes shakeAnim {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+    100% { transform: translateX(0); }
+}
+
+/* 墨迹晕开特效 */
+.ink-splash {
+    position: relative;
+    animation: inkBlot 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+    z-index: 10;
+}
+
+@keyframes inkBlot {
+    0% {
+        text-shadow: 0 0 0 rgba(0,0,0,0);
+        background: radial-gradient(circle, rgba(80,50,20,0) 0%, rgba(80,50,20,0) 100%);
+    }
+    30% {
+        text-shadow: 0 0 5px #3e2a1f;
+        background: radial-gradient(circle, rgba(80,50,20,0.3) 0%, rgba(80,50,20,0) 70%);
+    }
+    100% {
+        text-shadow: 0 0 0 transparent;
+        background: radial-gradient(circle, rgba(80,50,20,0) 0%, rgba(80,50,20,0) 100%);
+    }
+}
+
+/* 按钮 */
+.action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+button {
+    background: #634d32;
+    border: none;
+    padding: 0.7rem 1.8rem;
+    font-size: 1.1rem;
+    font-family: inherit;
+    font-weight: bold;
+    color: #fcf3df;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: 0.15s;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+
+button:hover:not(:disabled) {
+    background: #8b623f;
+    transform: scale(0.97);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.reset-btn {
+    background: #3f5c3c;
+}
+
+.completion-message {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #b45f2b;
+    min-height: 3rem;
+}
+
+/* 移动端适配 */
+@media (max-width: 720px) {
+    .container {
+        padding: 1rem;
+    }
+    .couplet-content {
+        font-size: 1.2rem;
+        line-height: 2rem;
+    }
+    .blank-slot {
+        min-width: 1.8rem;
+        font-size: 1.4rem;
+    }
+    .card {
+        width: 65px;
+        height: 75px;
+        font-size: 2.2rem;
+    }
+    .action-bar button {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* 原有样式保持不变，以下是新增弹窗样式 */
+
+/* 弹窗遮罩 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(20, 12, 6, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.2s, opacity 0.2s;
+}
+
+.modal-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-card {
+    background: #fff7ea;
+    width: 320px;
+    max-width: 85%;
+    border-radius: 48px 24px 48px 24px;
+    padding: 28px 20px 32px;
+    text-align: center;
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5), inset 0 1px 3px #fff3df;
+    border: 1px solid #e5c896;
+    transform: scale(0.9);
+    transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.modal-overlay.active .modal-card {
+    transform: scale(1);
+}
+
+.modal-icon {
+    font-size: 3.8rem;
+    margin-bottom: 12px;
+}
+
+.modal-message {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #553d25;
+    margin: 8px 0;
+    font-family: '华文楷书', '楷体', serif;
+    letter-spacing: 2px;
+}
+
+.modal-sub {
+    font-size: 0.9rem;
+    color: #aa7a4a;
+    margin-bottom: 24px;
+    border-top: 1px dashed #dec68c;
+    padding-top: 12px;
+}
+
+.modal-btn {
+    background: #b78f56;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 8px 32px;
+    border-radius: 60px;
+    color: #2f2418;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 3px 0 #684f2c;
+    transition: 0.08s linear;
+}
+
+.modal-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #684f2c;
+}
+
+.back-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-icon {
+    width: 120px;
+    height: 120px;
+    display: block;
+    transition: transform 0.2s ease;
+    /* 可选：添加轻微阴影增强立体感 */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.back-icon:hover {
+    transform: scale(1.05);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .back-icon {
+        width: 32px;
+        height: 32px;
+    }
+    .back-link {
+        top: 12px;
+        left: 12px;
+    }
+}

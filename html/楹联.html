@@ -1,0 +1,67 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>承志堂 · 徽商家训楹联雅趣</title>
+    <link rel="stylesheet" href="../css/楹联.css">
+</head>
+<body>
+    <a href="../html/index.html?return=true" id="backButton" class="back-link">
+    <img src="../pic/图标/1.png" alt="返回" class="back-icon">
+</a>
+  <div class="section-bg" style="background-image: url('../pic/马头墙/5.png');"></div>
+    <div class="container">
+        <!-- 古风卷轴头饰 -->
+        <div class="scroll-header">
+            <h1>承志堂 · 楹联养心</h1>
+            <p class="subtitle">徽商家训 · 择字归位</p>
+            <div class="progress-info">
+                <span id="coupletIndex">第1 / 11副</span>
+                <span class="ink-badge">墨韵传家</span>
+            </div>
+        </div>
+
+        <!-- 主楹联展示区 (卷轴风格) -->
+        <div class="couplet-scroll">
+            <div class="couplet-paper">
+                <div class="location-badge" id="locationBadge">前堂</div>
+                <div class="couplet-content" id="coupletContent">
+                    <!-- 动态渲染上下联与填空槽 -->
+                </div>
+                <div class="seal-mark">⚘ 承志堂印 ⚘</div>
+            </div>
+        </div>
+
+        <!-- 备选字区 (飘浮识字卡片) -->
+        <div class="cards-area">
+            <div class="cards-title">✧ 飘香识字卡 ✧</div>
+            <div class="cards-container" id="cardsContainer">
+                <!-- 动态生成可点击卡片 -->
+            </div>
+        </div>
+
+        <!-- 操作栏 -->
+        <div class="action-bar">
+            <button class="nav-btn" id="prevBtn" disabled>◀ 上一副</button>
+            <button class="reset-btn" id="resetCurrentBtn">🖌 重置此联</button>
+            <button class="nav-btn" id="nextBtn">下一副 ▶</button>
+        </div>
+        <div class="completion-message" id="completionMsg"></div>
+    </div>
+
+    <!-- 自定义弹窗 -->
+    <div id="finalModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-icon">🏮</div>
+            <div class="modal-message">家训入心</div>
+            <div class="modal-message">墨香满堂</div>
+            <div class="modal-sub">承志堂前 文脉流长</div>
+            <button class="modal-btn" id="closeModalBtn">妙哉</button>
+        </div>
+    </div>
+
+    <script src="../js/楹联.js"></script>
+</body>
+</html>
