@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>承志堂 · 终生平静 | 钟声瓶镜雅趣</title>
+    <link rel="stylesheet" href="../css/摆放.css">
+</head>
+<body>
+    <a href="../html/index.html?return=true" id="backButton" class="back-link">
+    <img src="../pic/图标/1.png" alt="返回" class="back-icon">
+</a>
+<div class="section-bg" style="background-image: url('../pic/背景/5.png');"></div>
+    <div class="app-container">
+        <!-- 游戏区域 -->
+        <main class="game-zone">
+            <div class="game-canvas" id="gameCanvas">
+                <!-- 三个水波纹交互点（位置可在 CSS 中自由调整） -->
+                <div class="drop-spot" data-spot="mirror" data-filled="false">
+                    <div class="ripple-effect"></div>
+                    <div class="spot-placeholder"></div>
+                    <div class="spot-image"></div>
+                </div>
+                <div class="drop-spot" data-spot="clock" data-filled="false">
+                    <div class="ripple-effect"></div>
+                    <div class="spot-placeholder"></div>
+                    <div class="spot-image"></div>
+                </div>
+                <div class="drop-spot" data-spot="vase" data-filled="false">
+                    <div class="ripple-effect"></div>
+                    <div class="spot-placeholder"></div>
+                    <div class="spot-image"></div>
+                </div>
+
+                <!-- 最终原图（完成时覆盖整个游戏区域） -->
+                <div class="final-artwork" id="finalArtwork">
+                    <img src="../pic/摆放/02.jpg" alt="终生平静原图">
+                </div>
+            </div>
+        </main>
+
+        <!-- 右侧操作栏 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="drag-list" id="dragList">
+                <div class="drag-item" data-type="vase" data-placed="false">
+                    <div class="drag-img-wrapper">
+                        <img src="../pic/摆放/04.png" alt="时钟">
+                    </div>
+                    <span>时钟 · 终生</span>
+                </div>
+                <div class="drag-item" data-type="mirror" data-placed="false">
+                    <div class="drag-img-wrapper">
+                        <img src="../pic/摆放/03.png" alt="花瓶">
+                    </div>
+                    <span>花瓶 · 平安</span>
+                </div>
+                <div class="drag-item" data-type="clock" data-placed="false">
+                    <div class="drag-img-wrapper">
+                        <img src="../pic/摆放/05.png" alt="镜子">
+                    </div>
+                    <span>镜子 · 宁静</span>
+                </div>
+            </div>
+            <!-- 典故介绍（完成时显示） -->
+            <div class="intro-text" id="introText" style="display: none;">
+                <h3>承志堂 · 终生平静</h3>
+                <p>徽州古建“承志堂”中堂陈设，取“钟声瓶镜”谐音雅意：<strong>钟（终）声（生）瓶（平）镜（静）</strong>，祈愿一生平安、岁月宁静。</p>
+                <p>钟声悠远，瓶安永固，镜鉴清明。三者合一，寓意家宅和顺，心绪长宁。此乃徽商儒雅之精神寄托，亦为中式美学之凝练。</p>
+                <p class="quote">钟鸣鼎食 · 瓶镜双辉</p>
+                <button class="reset-btn" id="resetGameBtn">重 置 游 戏</button>
+            </div>
+        </aside>
+    </div>
+    <div id="dragCloneContainer" style="position: fixed; top:0; left:0; z-index: 9999; pointer-events: none;"></div>
+    <script src="../js/摆放.js"></script>
+</body>
+</html>

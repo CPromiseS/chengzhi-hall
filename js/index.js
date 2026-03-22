@@ -14,9 +14,9 @@ const markersData = [
     { id: "houting", name: "后厅", left: "47%", top: "55%", icon: "../pic/图标/后厅.png" },
     { id: "paishange", name: "排山阁", left: "59%", top: "56%", icon: "../pic/图标/麻将.png" },
     { id: "wangdinggui", name: "汪定贵", left: "91%", top: "77%", icon: "../pic/图标/汪.png" },
-    { id: "jianjie", name: "简介", left: "5%", top: "60%", icon: "../pic/图标/简介.png", className: "large-marker" },
-    { id: "yunyou", name: "云游", left: "5%", top: "85%", icon: "../pic/图标/云游.png", className: "large-marker" },
-    { id: "buju", name: "布局", left: "5%", top: "93%", icon: "../pic/图标/布局.png", className: "large-marker" }
+    { id: "jianjie", name: "简介", left: "5%", top: "60%", icon: "../pic/图标/简介.png", className: "large-marker", url: "https://example.com/jianjie" },
+    { id: "yunyou", name: "云游", left: "5%", top: "85%", icon: "../pic/图标/云游.png", className: "large-marker", url: "../html/穿越云游.html" },
+    { id: "buju", name: "布局", left: "5%", top: "93%", icon: "../pic/图标/布局.png", className: "large-marker", url: "https://example.com/buju" }
 ];
 
 const popupConfig = {
@@ -58,7 +58,7 @@ const popupConfig = {
         image: "../pic/标记/书房.jpg",
         text: "书房：主人读书习字、会友论道之所，书香门第的象征。",
         subMarkers: [
-            { text: "楹联", url: "../html/联联.html", left: "55%", top: "40%" }
+            { text: "楹联", url: "../html/楹联.html", left: "55%", top: "40%" }
         ]
     },
     tunyunxuan: {
@@ -72,7 +72,7 @@ const popupConfig = {
         image: "../pic/标记/正厅.jpg",
         text: "正厅：家族议事、婚丧嫁娶的重要场所。",
         subMarkers: [
-            { text: "东瓶西镜", url: "https://example.com/dongpingxijing", left: "35%", top: "55%" },
+            { text: "东瓶西镜", url: "../html/摆放.html", left: "35%", top: "55%" },
             { text: "木雕", url: "../html/找茬游戏.html", left: "70%", top: "45%" }
         ]
     },
@@ -189,7 +189,13 @@ function initMarkers() {
         markerEl.setAttribute('data-id', marker.id);
         markerEl.addEventListener('click', (e) => {
             e.stopPropagation();
-            openModal(marker.id);
+            if (marker.url) {
+                // 保存当前滚动位置
+                localStorage.setItem('chengzhi_scroll_top', window.pageYOffset || document.documentElement.scrollTop);
+                window.location.href = marker.url;
+            } else {
+                openModal(marker.id);
+            }
         });
         markersLayer.appendChild(markerEl);
     });
