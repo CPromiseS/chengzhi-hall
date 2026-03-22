@@ -13,11 +13,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 图片配置 - 竖版2:3比例图片（可替换为自己的图片地址）
     const imageUrls = {
-        1: '../pic/马头墙/南屏.jpg', // 一叠
-        2: '../pic/马头墙/唐模.jpg', // 二叠
-        3: '../pic/马头墙/西递.jpg', // 三叠
-        4: '../pic/马头墙/宏村.jpg',  // 四叠
-        5: '../pic/马头墙/棠樾.jpg'  // 五叠
+        1: '../pic/马头墙/一.jpg', // 一叠
+        2: '../pic/马头墙/二.jpg', // 二叠
+        3: '../pic/马头墙/三.jpg', // 三叠
+        4: '../pic/马头墙/四.jpg',  // 四叠
+        5: '../pic/马头墙/五.jpg'  // 五叠
     };
 
     // 各叠数对应的完整信息
@@ -186,5 +186,5 @@ document.addEventListener('DOMContentLoaded', function() {
         // 不做阻止，保持自然滚动捕捉
     }, { passive: true });
 
-    console.log("🏯 马头墙科普全屏翻页版已加载");
+    console.log(" 马头墙科普全屏翻页版已加载");
 });
