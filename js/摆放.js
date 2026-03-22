@@ -68,8 +68,8 @@
             // 调整克隆内容样式
             const clonedImg = contentClone.querySelector('img, svg');
             if (clonedImg) {
-                clonedImg.style.width = '85%';
-                clonedImg.style.height = '85%';
+                clonedImg.style.width = '200%';
+                clonedImg.style.height = '200%';
                 clonedImg.style.objectFit = 'contain';
             }
             dragItem.classList.add('hidden-item');

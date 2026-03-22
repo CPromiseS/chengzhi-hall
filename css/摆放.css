@@ -185,6 +185,22 @@ body {
 .drop-spot[data-filled="true"] .spot-placeholder {
     opacity: 0;
 }
+.drop-spot[data-filled="true"] {
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.drop-spot[data-filled="true"] .spot-image {
+    border: none !important;
+    background: transparent !important;
+}
+.drop-spot[data-filled="true"] .spot-image .drag-img-wrapper {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
 
 /* 最终原图（完成时覆盖整个游戏区域） */
 .final-artwork {

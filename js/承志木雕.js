@@ -1,7 +1,7 @@
 // script.js - 徽派牛腿八景照片墙 (固定位置，仅悬停效果)
 
 (function() {
-    console.log('🪵 徽州牛腿 · 八景照片墙');
+    console.log(' 徽州牛腿 · 八景照片墙');
 
     const wall = document.getElementById('photoWall');
     const items = Array.from(document.querySelectorAll('.wall-item'));
@@ -49,13 +49,13 @@
                 bottom: 30px;
                 left: 50%;
                 transform: translateX(-50%);
-                background: #1f2c1fe6;
+                background: #493f35e6;
                 color: #f7e5c2;
                 padding: 12px 32px;
                 border-radius: 50px;
                 font-size: 1rem;
-                backdrop-filter: blur(16px);
-                border: 1px solid #c7a86b;
+                backdrop-filter: blur(10px);
+                border: 1px solid #564d3dff;
                 box-shadow: 0 10px 30px black;
                 z-index: 1000;
                 letter-spacing: 1px;
