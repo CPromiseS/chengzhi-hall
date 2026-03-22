@@ -57,7 +57,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
-    padding: 16px 24px 8px 24px;
+    padding: 2px 24px 1px 24px;
 }
 
 /* 左侧大图区域：扩大并下移 */

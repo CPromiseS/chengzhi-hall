@@ -58,7 +58,7 @@ const popupConfig = {
         image: "../pic/标记/书房.jpg",
         text: "书房：主人读书习字、会友论道之所，书香门第的象征。",
         subMarkers: [
-            { text: "楹联", url: "../html/联联.html", left: "55%", top: "40%" }
+            { text: "楹联", url: "../html/楹联.html", left: "55%", top: "40%" }
         ]
     },
     tunyunxuan: {
@@ -72,7 +72,7 @@ const popupConfig = {
         image: "../pic/标记/正厅.jpg",
         text: "正厅：家族议事、婚丧嫁娶的重要场所。",
         subMarkers: [
-            { text: "东瓶西镜", url: "https://example.com/dongpingxijing", left: "35%", top: "55%" },
+            { text: "东瓶西镜", url: "../html/摆放.html", left: "35%", top: "55%" },
             { text: "木雕", url: "../html/找茬游戏.html", left: "70%", top: "45%" }
         ]
     },
