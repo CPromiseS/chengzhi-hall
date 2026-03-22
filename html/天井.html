@@ -1,106 +1,520 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>承志堂 · 天井智慧 | 四水归堂</title>
-    <link rel="stylesheet" href="../css/天井.css">
-    <link href="https://fonts.googleapis.com/css?family=Oswald|Noto+Serif+SC:400,500,600,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>徽州天井 · 四水归堂 | 古村意象</title>
+  <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,600" rel="stylesheet">
+  <style>
+    /* 基础重置 & 字体 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      color: #FFFFFF;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+      font-family: 'yingbikaishujianti', 'Oswald', 'Noto Serif SC', serif;
+      background-color: #000;
+    }
+    @font-face {
+      font-family: 'yingbikaishujianti';
+      src: url(../yingbikaishujianti.TTF);
+      font-display: swap;
+    }
+
+    /* 头部导航 */
+    header {
+      font-family: 'yingbikaishujianti', sans-serif;
+      position: fixed;
+      display: block;
+      width: 100%;
+      height: 48px;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 90;
+      background: transparent;
+    }
+    header .header-inner {
+      padding: 12px 1.5%;
+    }
+    header .header-inner .logo {
+      position: relative;
+      display: inline;
+      width: auto;
+      height: auto;
+      float: left;
+    }
+    header .header-inner .logo a {
+      position: relative;
+      display: inline;
+      width: auto;
+      height: auto;
+      color: #FFFFFF;
+      outline: 0px none;
+      text-decoration: none;
+      transition: all 0.35s ease-in-out;
+      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 2px;
+    }
+    header .header-inner .logo a:hover {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    header .header-inner nav {
+      position: relative;
+      display: inline;
+      margin: 0;
+      padding: 0;
+      float: right;
+    }
+    header .header-inner nav li {
+      position: relative;
+      display: inline;
+      margin-left: 20px;
+      list-style: none;
+    }
+    header .header-inner nav li a {
+      font-family: 'yingbikaishujianti', sans-serif;
+      position: relative;
+      font-size: 13px;
+      color: #FFFFFF;
+      text-decoration: none;
+      line-height: 24px;
+      transition: all 0.35s ease-in-out;
+      letter-spacing: 1px;
+    }
+    header .header-inner nav li a:hover {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* slideshow 主要容器 */
+    section.slideshow {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100vh;
+      margin: 0 auto;
+      visibility: hidden;
+      overflow: hidden;
+    }
+
+    /* 左侧圆形导航 (保持原有交互) */
+    section.slideshow ul.navigation {
+      position: absolute;
+      display: block;
+      width: 640px;
+      height: 640px;
+      padding: 0;
+      margin: 0;
+      left: -230px;
+      top: 50%;
+      margin-top: -320px;
+      z-index: 10;
+    }
+    section.slideshow ul.navigation li.navigation-item {
+      position: absolute;
+      display: inline-block;
+      overflow: hidden;
+      width: 120px;
+      height: 120px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: border 0.6s ease-in-out;
+    }
+    section.slideshow ul.navigation li.navigation-item .rotate-holder {
+      position: fixed;
+      display: block;
+      width: 0;
+      height: 0;
+      left: -9999px;
+      top: -9999px;
+    }
+    section.slideshow ul.navigation li.navigation-item .background-holder {
+      position: absolute;
+      display: block;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      border-radius: 50%;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+    }
+    section.slideshow ul.navigation li.navigation-item:hover .background-holder {
+      opacity: 0.75;
+    }
+    section.slideshow ul.navigation li.navigation-item.active .background-holder {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* detail 层：背景与文字 */
+    section.slideshow .detail {
+      position: absolute;
+      display: block;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 8;
+    }
+    section.slideshow .detail .detail-item {
+      position: absolute;
+      display: block;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+    }
+    section.slideshow .detail .detail-item .headline {
+      position: absolute;
+      display: block;
+      width: 100%;
+      max-width: calc(100% - 480px);
+      height: 126px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      overflow: visible;
+      white-space: nowrap;
+      box-sizing: border-box;
+      z-index: 12;
+      pointer-events: none;
+      text-shadow: 0 2px 15px rgba(0,0,0,0.35);
+      text-align: center;
+    }
+    section.slideshow .detail .detail-item .headline .letter {
+      font-family: 'yingbikaishujianti', sans-serif;
+      position: relative;
+      display: inline-block;
+      opacity: 0;
+      visibility: hidden;
+      color: #FFFFFF;
+      font-size: 100px;
+      line-height: 110px;
+      font-weight:600;
+      font-kerning: none;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+      left: -120px; 
+    }
+
+    /* 背景图片/视频层 */
+    section.slideshow .detail .detail-item .background {
+      position: absolute;
+      display: block;
+      width: calc(100% + 100px);
+      height: calc(100% + 100px);
+      top: -50px;
+      right: -50px;
+      bottom: -50px;
+      left: -50px;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      z-index: 1;
+    }
+    .video-background {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* 左侧黑色渐变遮罩 (柔化过渡) */
+    .black-mask-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.35) 40%, transparent 100%);
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    /* 右侧白色渐变遮罩 (从右到左强遮罩，确保文字背景舒适) */
+    .white-gradient-mask {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 62%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.92) 55%, rgba(255,255,245,0.96) 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* 文本内容容器 — 优雅展示长文，靠右清晰 */
+    .text-content-wrapper {
+      position: absolute;
+      top: 8%;
+      right: 4%;
+      width: 28%;
+      max-width: 580px;
+      height: 84%;
+      z-index: 15;
+      color: #2c3e4e;
+      font-family: 'Noto Serif SC', '宋体', Georgia, serif;
+      text-shadow: none;
+      pointer-events: none;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      background: transparent;
+      backdrop-filter: blur(0px);
+    }
+    .text-content-wrapper::-webkit-scrollbar {
+      width: 4px;
+      background: rgba(0,0,0,0.1);
+    }
+    .text-content-wrapper::-webkit-scrollbar-thumb {
+      background: #b0927a;
+      border-radius: 4px;
+    }
+
+    .text-content {
+      width: 100%;
+      color: #1e2a36;
+      padding-right: 12px;
+    }
+    .text-content h3 {
+      font-size: 32px;
+      color: #8b2c1d;
+      margin-top: 0;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #c6a27a;
+      padding-bottom: 8px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      font-family: 'yingbikaishujianti', 'Oswald', sans-serif;
+    }
+    .text-content p.zz {
+      font-size: 17px;
+      font-weight: 400;
+      color: #1e2e3f;
+      margin: 0 0 12px 0;
+      text-align: justify;
+      line-height: 1.55;
+    }
+    .text-content p.zz .keyword {
+      color: #aa4c3a;
+      font-weight: 700;
+      display: inline-block;
+      margin-right: 6px;
+      font-size: 19px;
+      letter-spacing: 0.8px;
+      font-family: inherit;
+    }
+
+    /* 响应式优化 */
+    @media (max-width: 1400px) {
+      .text-content-wrapper { width: 32%; right: 3%; top: 7%; }
+      .black-mask-left { width: 35%; }
+    }
+    @media (max-width: 1200px) {
+      .white-gradient-mask { width: 70%; }
+      .black-mask-left { width: 30%; background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.25) 70%, transparent 100%); }
+      .text-content-wrapper { width: 38%; right: 2%; top: 6%; height: 86%; }
+      .text-content h3 { font-size: 28px; }
+      .text-content p.zz { font-size: 16px; }
+    }
+    @media (max-width: 900px) {
+      .white-gradient-mask { width: 85%; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.94) 45%, rgba(255,255,250,0.98) 100%); }
+      .black-mask-left { width: 25%; }
+      .text-content-wrapper { width: 55%; right: 3%; top: 8%; height: 78%; }
+      .text-content p.zz { font-size: 15px; }
+      .text-content h3 { font-size: 24px; }
+    }
+    @media (max-width: 650px) {
+      .text-content-wrapper { width: 70%; right: 4%; top: 12%; height: 70%; }
+      .headline .letter { font-size: 70px !important; line-height: 1.2 !important; }
+    }
+    section.slideshow .detail .detail-item.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-icon {
+    width: 120px;
+    height: 120px;
+    display: block;
+    transition: transform 0.2s ease;
+    /* 可选：添加轻微阴影增强立体感 */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.back-icon:hover {
+    transform: scale(1.05);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .back-icon {
+        width: 32px;
+        height: 32px;
+    }
+    .back-link {
+        top: 12px;
+        left: 12px;
+    }
+}
+  </style>
 </head>
 <body>
+<a href="../html/index.html?return=true" id="backButton" class="back-link">
+    <img src="../pic/图标/1.png" alt="返回" class="back-icon">
+</a>
+<header>
+  <div class="header-inner">
+    <nav>
+      <ul>
+        <li><a href="#"><span>四水归堂</span></a></li>
+        <li><a href="#"><span>光影诗学</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
 <section class="slideshow">
-    <!-- 左侧圆形导航：3项，转盘布局自动计算角度 -->
-    <ul class="navigation">
-        <li class="navigation-item active">
-            <span class="rotate-holder"></span>
-            <span class="background-holder" style="background-image: url(../pic/tianjing/overview.jpg);"></span>
-        </li>
-        <li class="navigation-item">
-            <span class="rotate-holder"></span>
-            <span class="background-holder" style="background-image: url(../pic/tianjing/洒金_采光.jpg);"></span>
-        </li>
-        <li class="navigation-item">
-            <span class="rotate-holder"></span>
-            <span class="background-holder" style="background-image: url(../pic/tianjing/流银_四水归堂.jpg);"></span>
-        </li>
-    </ul>
+  <!-- 左侧圆形导航 -->
+  <ul class="navigation">
+    <li class="navigation-item active"><span class="rotate-holder"></span><span class="background-holder" style="background-image: url(../pic/古村意象/宏村.jpg);"></span></li>
+    <li class="navigation-item"><span class="rotate-holder"></span><span class="background-holder" style="background-image: url(../pic/古村意象/西递.jpg);"></span></li>
+    <li class="navigation-item"><span class="rotate-holder"></span><span class="background-holder" style="background-image: url(../pic/古村意象/呈坎.jpg);"></span></li>
+    <li class="navigation-item"><span class="rotate-holder"></span><span class="background-holder" style="background-image: url(../pic/古村意象/唐模.jpg);"></span></li>
+    <li class="navigation-item"><span class="rotate-holder"></span><span class="background-holder" style="background-image: url(../pic/古村意象/棠樾.jpg);"></span></li>
+    <li class="navigation-item"><span class="rotate-holder"></span><span class="background-holder" style="background-image: url(../pic/古村意象/南屏.jpg);"></span></li>
+  </ul>
 
-    <div class="detail">
-        <!-- 第一章：天井总览（静态背景） -->
-        <div class="detail-item active">
-            <div class="headline">天井·九井经纬</div>
-            <div class="background" style="background-image: url(../pic/tianjing/chenzhitang_aerial.jpg);"></div>
-            <div class="black-mask-left"></div>
-            <div class="white-gradient-mask"></div>
-            <div class="text-content-wrapper">
-                <div class="text-content">
-                    <h3>承志堂 · 九井纳气，四水归堂</h3>
-                    <p class="zz">
-                        <span class="keyword">宏构九井</span>
-                        徽州宏村承志堂，占地2100平方米，坐拥60余间房，共设9个天井。徽人谓之“四水归堂”，不仅解决采光通风，更将雨水（财气）纳于自家院落，寓意“肥水不流外人田”。<br>
-                        <span class="keyword">功能区块对应天井</span>
-                        每一处功能皆有天井相配：前厅天井（最大，正厅迎宾）、后厅天井（长辈起居）、吞云轩天井（吸烟室专属）、排山阁天井（麻将室采光）、偏厅厢房廊道天井，形成立体空气循环系统。高深天井使冷空气下沉、热空气上升，盛夏亦阴凉如秋。<br>
-                        <span class="keyword">构造之精</span>
-                        屋檐向内坡（四水归堂），瓦当滴水精工；天井池以黟县青石铺砌，池底设金钱形地漏，暗喻聚宝盆；阶沿石为青石通道，雨天观雨不湿鞋；二层美人靠与木格窗，光影半明半暗，营造宗族内敛气场。<br>
-                        <span class="keyword">藏巧于拙</span>
-                        地下暗渠弯曲如迷宫，去水有情，既防堵塞又隔臭气；雨水渗入石板缝，调节木构湿度；天井水池更是古代消防水源。九井藏心，巨商汪定贵以九倍“纳财入口”彰显财富渴望，亦成就徽派建筑理性与诗意的巅峰。
-                    </p>
-                </div>
-            </div>
+  <div class="detail">
+    <!-- 页面1：宏村承志堂 (保留原有) -->
+    <div class="detail-item active">
+      <div class="headline">承志堂·天井</div>
+      <div class="background" style="background-image: url(../pic/古村意象/宏村.jpg);"></div>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>承志堂 · 九井纳气，四水归堂</h3>
+          <p class="zz"><span class="keyword">宏构九井</span>徽州宏村承志堂，占地2100平方米，坐拥60余间房，共设9个天井。徽人谓之“四水归堂”，不仅解决采光通风，更将雨水（财气）纳于自家院落，寓意“肥水不流外人田”。<br><span class="keyword">功能区块对应天井</span>每一处功能皆有天井相配：前厅天井（最大，正厅迎宾）、后厅天井（长辈起居）、吞云轩天井（吸烟室专属）、排山阁天井（麻将室采光）、偏厅厢房廊道天井，形成立体空气循环系统。高深天井使冷空气下沉、热空气上升，盛夏亦阴凉如秋。<br><span class="keyword">构造之精</span>屋檐向内坡（四水归堂），瓦当滴水精工；天井池以黟县青石铺砌，池底设金钱形地漏，暗喻聚宝盆；阶沿石为青石通道，雨天观雨不湿鞋；二层美人靠与木格窗，光影半明半暗，营造宗族内敛气场。<br><span class="keyword">藏巧于拙</span>地下暗渠弯曲如迷宫，去水有情，既防堵塞又隔臭气；雨水渗入石板缝，调节木构湿度；天井水池更是古代消防水源。九井藏心，巨商汪定贵以九倍“纳财入口”彰显财富渴望，亦成就徽派建筑理性与诗意的巅峰。</p>
         </div>
-
-        <!-- 第二章：洒金 · 光影采风（视频背景） -->
-        <div class="detail-item">
-            <div class="headline">洒金·光影天井</div>
-            <video class="video-background" autoplay muted loop playsinline>
-                <source src="../video/sajin_light.mp4" type="video/mp4">
-                您的浏览器不支持 video 标签。
-            </video>
-            <div class="black-mask-left"></div>
-            <div class="white-gradient-mask"></div>
-            <div class="text-content-wrapper">
-                <div class="text-content">
-                    <h3>洒金 · 天井光影诗学</h3>
-                    <p class="zz">
-                        <span class="keyword">采光之智</span>
-                        天井如“光之容器”，高墙深院将直射阳光柔化为漫射光，室内半明半暗，深邃而含蓄。强烈的阳光被屋檐与高墙过滤，进入厅堂的光线均匀温和，既满足起居照明，又避免西晒酷热。<br>
-                        <span class="keyword">空气循环</span>
-                        天井利用热压原理形成自然通风：冷空气从天井下沉，热空气沿天井上升逸出，整座宅院如同会呼吸的生命体。承志堂九井布局使气流贯穿60余间房，梅雨季不潮，盛夏不燥，比现代空调更节能智慧。<br>
-                        <span class="keyword">光影美学</span>
-                        阳光透过木格窗洒落，在青石板上投下变幻的光影，形成“洒金”之景。二层美人靠处，女眷可隔窗望见天井光影，私密中保持与外界微妙联系。这种“半明半暗”的环境，正是徽州人内敛性格与宗族礼制的空间表达。
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- 第三章：流银 · 四水归堂（视频背景） -->
-        <div class="detail-item">
-            <div class="headline">流银·四水归堂</div>
-            <video class="video-background" autoplay muted loop playsinline>
-                <source src="../video/liuyin_rain.mp4" type="video/mp4">
-                您的浏览器不支持 video 标签。
-            </video>
-            <div class="black-mask-left"></div>
-            <div class="white-gradient-mask"></div>
-            <div class="text-content-wrapper">
-                <div class="text-content">
-                    <h3>流银 · 四水归堂，财气循环</h3>
-                    <p class="zz">
-                        <span class="keyword">四水归堂</span>
-                        天井四周屋顶均向内坡，雨水沿瓦当汇入天井池，象征“财气”不外流。徽商汪定贵以9个天井寓意“九路财源”，将财富渴望镌刻在建筑基因中。<br>
-                        <span class="keyword">排水暗渠 · 去水有情</span>
-                        天井池下设有弯曲暗渠，水流需拐数道弯才排出宅外，风水称“去水有情”，象征财气眷恋不舍；实用上弯曲管道可沉淀泥沙、隔绝臭气。雨水最终汇入宏村人工水圳，完成生态循环。<br>
-                        <span class="keyword">聚宝盆意象</span>
-                        天井池以黟县青石铺砌，池底金钱形地漏精雕细琢，名为“聚宝盆”。雨水落入其中，即“财入宝盆”，体现了徽州人“以水为财”的传统智慧。<br>
-                        <span class="keyword">生态智慧</span>
-                        雨水除排走外，部分渗入土壤补充宅基湿度，防止木柱干裂；天井水池兼具消防功能，无自来水年代是守护家宅的“生命泉”。
-                    </p>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
+
+    <!-- 页面2：西递 洒金·光影天井 (保留) -->
+    <div class="detail-item">
+      <div class="headline">洒金</div>
+      <video class="video-background" autoplay muted loop playsinline>
+        <source src="../video/洒金.mp4" type="video/mp4">
+      </video>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>洒金 · 天井光影诗学</h3>
+          <p class="zz"><span class="keyword">采光之智</span>天井如“光之容器”，高墙深院将直射阳光柔化为漫射光，室内半明半暗，深邃而含蓄。强烈的阳光被屋檐与高墙过滤，进入厅堂的光线均匀温和，既满足起居照明，又避免西晒酷热。<br><span class="keyword">空气循环</span>天井利用热压原理形成自然通风：冷空气从天井下沉，热空气沿天井上升逸出，整座宅院如同会呼吸的生命体。承志堂九井布局使气流贯穿60余间房，梅雨季不潮，盛夏不燥，比现代空调更节能智慧。<br><span class="keyword">光影美学</span>阳光透过木格窗洒落，在青石板上投下变幻的光影，形成“洒金”之景。二层美人靠处，女眷可隔窗望见天井光影，私密中保持与外界微妙联系。这种“半明半暗”的环境，正是徽州人内敛性格与宗族礼制的空间表达。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 页面3：呈坎 流银·四水归堂 (保留) -->
+    <div class="detail-item">
+      <div class="headline">流银</div>
+      <video class="video-background" autoplay muted loop playsinline>
+        <source src="../video/流银.mp4" type="video/mp4">
+      </video>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>流银 · 四水归堂，财气循环</h3>
+          <p class="zz"><span class="keyword">四水归堂</span>天井四周屋顶均向内坡，雨水沿瓦当汇入天井池，象征“财气”不外流。徽商汪定贵以9个天井寓意“九路财源”，将财富渴望镌刻在建筑基因中。<br><span class="keyword">排水暗渠 · 去水有情</span>天井池下设有弯曲暗渠，水流需拐数道弯才排出宅外，风水称“去水有情”，象征财气眷恋不舍；实用上弯曲管道可沉淀泥沙、隔绝臭气。雨水最终汇入宏村人工水圳，完成生态循环。<br><span class="keyword">聚宝盆意象</span>天井池以黟县青石铺砌，池底金钱形地漏精雕细琢，名为“聚宝盆”。雨水落入其中，即“财入宝盆”，体现了徽州人“以水为财”的传统智慧。<br><span class="keyword">生态智慧</span>雨水除排走外，部分渗入土壤补充宅基湿度，防止木柱干裂；天井水池兼具消防功能，无自来水年代是守护家宅的“生命泉”。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 页面4：唐模 → 天井的历史演变 (全新) -->
+    <div class="detail-item">
+      <div class="headline">千年演进</div>
+      <div class="background" style="background-image: url(../pic/古村意象/唐模.jpg);"></div>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>天井源流 · 从汉唐明器到徽州圭臬</h3>
+          <p class="zz"><span class="keyword">汉晋滥觞</span>天井之形，最早可溯至汉代明器陶楼与魏晋坞堡中的“地坑院”雏形，彼时为采光防御之需。至唐宋，北方合院民居广泛运用“天井”调节气候，随着中原士族南迁徽州，此构型与山地环境融合，初现徽派天井之端倪。<br><span class="keyword">南宋定型</span>《营造法式》传播及程朱理学影响，徽州天井在宋代逐步确立“三间两厢、明堂天井”的基本单元。呈坎、唐模等地遗址可见早期窄院天井，尺度精巧，重礼制而尚内敛。<br><span class="keyword">明清鼎盛</span>徽商崛起，巨贾竞相造宅，天井由实用转向礼制与财富象征。明代天井高深狭长，以御火灾、防盗；清代则更显开阔，九井、十二井格局涌现，并融入风水“四水归堂”理论，形成完整范式。<br><span class="keyword">近世传承</span>民国至今，天井虽淡出日常营建，但其生态智慧与诗意美学成为徽州文化核心符号，被当代建筑学者誉为“会呼吸的庭院”，千年演化映照出中国人居的天地观。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 页面5：棠樾 → 天井的营造技艺 (全新) -->
+    <div class="detail-item">
+      <div class="headline">营造法式</div>
+      <div class="background" style="background-image: url(../pic/古村意象/棠樾.jpg);"></div>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>匠心天工 · 徽州天井营造密码</h3>
+          <p class="zz"><span class="keyword">比例权衡</span>天井尺度有严格规矩：进深与檐高比多为1:1.2至1:1.5，保证冬日阳光入正堂，夏日斜阳避于檐下。井深（天井高度）与井宽形成“黄金通风截面”，使气流匀畅。<br><span class="keyword">屋面举折</span>四周屋顶向内陡坡，瓦作“倒水”工艺精湛，滴水瓦当层层叠涩，使雨水精准坠入天井池，不致溅湿阶沿。檐口木构件采用“鹅颈轩”或“船篷轩”，既美觀又导风。<br><span class="keyword">石材心法</span>天井地面以黟县青石或茶园石铺墁，中央设“金钱眼”或“海棠池”地漏，雕刻蝙蝠、铜钱纹。石板之下设“马槽”暗渠，曲折通出，遵循“三弯九转”去水有情，暗渠壁抹桐油防渗。<br><span class="keyword">木作精魂</span>天井四周梁架多采用“穿斗式”与“插梁式”结合，柱网通透。二层设“美人靠”或飞来椅，雀替、撑拱精雕瑞兽，井壁常饰以砖雕“戏文人物”，匠心与风水浑然一体，成就冬暖夏凉、防潮避火的智慧系统。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 页面6：南屏 → 天井的功能集成 (全新) -->
+    <div class="detail-item">
+      <div class="headline">四时之功</div>
+      <div class="background" style="background-image: url(../pic/古村意象/南屏.jpg);"></div>
+      <div class="black-mask-left"></div>
+      <div class="white-gradient-mask"></div>
+      <div class="text-content-wrapper">
+        <div class="text-content">
+          <h3>藏风纳气 · 天井的多维功能</h3>
+          <p class="zz"><span class="keyword">生态调节</span>天井是古代“绿色空调”，利用热压差形成全天候自然通风，夏季降湿3-5℃，冬季阻隔寒风。光井漫射使室内照度柔和，减少眩光，同时防止木构暴晒开裂。<br><span class="keyword">礼制空间</span>天井划分尊卑秩序：正厅天井最为敞亮，供家族议事；偏厅天井为女眷活动区；后井用于仆役出入。通过天井进深、高低彰显宗法等级，“内外有别，男女有序”。<br><span class="keyword">蓄财象征</span>“四水归堂”将雨水视作天财，天井池即聚宝盆，徽商借此寄托财源广进之愿。每逢雨时，四檐落水声如银铃，称作“流银”，心理暗示与文化认同交织。<br><span class="keyword">安全防御</span>高墙天井构成封闭堡垒，防盗防火，天井中储水大缸常年蓄满，为消防提供关键水源。同时天井也是紧急疏散时的采光标识，亦承担晾晒、集会功能，一井多用，成为徽州民居的功能中枢与精神核芯。</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
@@ -109,5 +523,22 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.2/plugins/CSSPlugin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.2/plugins/TextPlugin.min.js"></script>
 <script src="../js/天井.js"></script>
+
+<script>
+  // 确保幻灯片在背景加载后可见
+  $(document).ready(function(){
+    $('.slideshow').imagesLoaded({ background: true }, function() {
+      $('.slideshow').css('visibility', 'visible');
+    });
+    // 如果因视频导致延迟，同样处理
+    setTimeout(function(){
+      if($('.slideshow').css('visibility') === 'hidden') $('.slideshow').css('visibility', 'visible');
+    }, 800);
+  });
+  // 避免tilt报错（原脚本依赖但已无卡片效果，仅占位）
+  if(typeof VanillaTilt !== 'undefined') {
+    // 无卡片不操作
+  }
+</script>
 </body>
 </html>

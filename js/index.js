@@ -45,7 +45,7 @@ const popupConfig = {
         image: "../pic/标记/天井.jpg",
         text: "天井：四水归堂，寓意财气不外流，采光通风之妙。",
         subMarkers: [
-            { text: "天井探秘", url: "https://example.com/tianjing", left: "50%", top: "50%" }
+            { text: "天井探秘", url: "../html/天井.html", left: "50%", top: "50%" }
         ]
     },
     yimen: {
@@ -371,7 +371,8 @@ function onPageLoad() {
     
     // 恢复保存的滚动位置（从子页面返回时）
     const savedScrollTop = localStorage.getItem('chengzhi_scroll_top');
-    if (savedScrollTop !== null) {
+    const hasScrollPosition = savedScrollTop !== null;
+    if (hasScrollPosition) {
         // 等待一下确保图片完全加载后滚动
         setTimeout(() => {
             window.scrollTo({
@@ -382,8 +383,10 @@ function onPageLoad() {
         localStorage.removeItem('chengzhi_scroll_top');
     }
     
+    // 检查是否从子页面返回，恢复弹窗状态
     const restored = checkReturnFromChild();
-    if (!restored) {
+    // 如果没有从子页面返回，但有保存的滚动位置，也尝试恢复弹窗状态
+    if (!restored && !hasScrollPosition) {
         restoreModalState();
     }
 }
