@@ -98,6 +98,15 @@ body::-webkit-scrollbar-thumb {
     transform: translate(-50%, -50%) scale(1.15);
 }
 
+.large-marker {
+    width: 180px !important;
+    height: 180px !important;
+}
+
+.large-marker:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
 
 
 @keyframes waterRipple {

@@ -13,7 +13,10 @@ const markersData = [
     { id: "zhengtang", name: "正厅", left: "47%", top: "67%", icon: "../pic/图标/正厅.png" },
     { id: "houting", name: "后厅", left: "47%", top: "55%", icon: "../pic/图标/后厅.png" },
     { id: "paishange", name: "排山阁", left: "59%", top: "56%", icon: "../pic/图标/麻将.png" },
-    { id: "wangdinggui", name: "汪定贵", left: "91%", top: "77%", icon: "../pic/图标/汪.png" },  // 👈 新增，位置可修改
+    { id: "wangdinggui", name: "汪定贵", left: "91%", top: "77%", icon: "../pic/图标/汪.png" },
+    { id: "jianjie", name: "简介", left: "5%", top: "60%", icon: "../pic/图标/简介.png", className: "large-marker" },
+    { id: "yunyou", name: "云游", left: "5%", top: "85%", icon: "../pic/图标/云游.png", className: "large-marker" },
+    { id: "buju", name: "布局", left: "5%", top: "93%", icon: "../pic/图标/布局.png", className: "large-marker" }
 ];
 
 const popupConfig = {
@@ -102,7 +105,22 @@ const popupConfig = {
                 </p>
             </div>
         `,
-        subMarkers: []   // 无子标记点，如需要可添加（如“盐业传奇”、“捐资事迹”等）
+        subMarkers: []   // 无子标记点，如需要可添加（如"盐业传奇"、"捐资事迹"等）
+    },
+    jianjie: {
+        image: "../pic/标记/简介.jpg",
+        text: "简介：承志堂是徽派建筑的杰出代表，展现了徽商的辉煌历史。",
+        subMarkers: []
+    },
+    yunyou: {
+        image: "../pic/标记/云游.jpg",
+        text: "云游：通过全景漫游技术，沉浸式体验承志堂的建筑之美。",
+        subMarkers: []
+    },
+    buju: {
+        image: "../pic/标记/布局.jpg",
+        text: "布局：承志堂采用典型的徽派建筑布局，九天井、三进院落。",
+        subMarkers: []
     },
 };
 
@@ -160,9 +178,11 @@ function initMarkers() {
         if (marker.id === 'wangdinggui') {
             markerEl.classList.add('wang-marker');
         }
+        if (marker.className) {
+            markerEl.classList.add(marker.className);
+        }
         markerEl.style.left = marker.left;
         markerEl.style.top = marker.top;
-        // 设置不同图标
         if (marker.icon) {
             markerEl.style.backgroundImage = `url('${marker.icon}')`;
         }
