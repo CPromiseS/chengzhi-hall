@@ -29,7 +29,7 @@ const popupConfig = {
         image: "../pic/标记/鱼塘.jpg",
         text: "鱼塘：连接村里水源，古人通过观察鱼的死活判断是否有人下毒，是重要的安全预警系统。",
         subMarkers: [
-            { text: "美人靠", url: "https://example.com/meirenkao", left: "30%", top: "45%" },
+            { text: "美人靠", url: "#meirenkao", left: "30%", top: "45%", image: "../pic//标记/美人靠.jpg", popupText: "美人靠：徽派建筑中的特色构件，又称'美人座'或'飞来椅'。通常设置在天井四周或走廊外侧，栏杆向外倾斜，便于倚靠观赏。美人靠造型优美，雕工精细，是徽派建筑中兼具实用与装饰功能的经典设计。" },
             { text: "四喜登梅", url: "../html/华容道.html", left: "70%", top: "60%" }
         ]
     },
@@ -38,7 +38,7 @@ const popupConfig = {
         text: "外院：承志堂的外院空间，彰显徽派建筑的气派。",
         subMarkers: [
             { text: "马头墙", url: "../html/马头墙.html", left: "25%", top: "35%" },
-            { text: "八面门", url: "https://example.com/bamianmen", left: "65%", top: "55%" }
+            { text: "八字门", url: "#bazimen", left: "65%", top: "55%", popupText: "八字门：徽派建筑中常见的门楼形式，因门框呈八字形向外敞开而得名。八字门造型庄重，寓意'开门纳福'，是徽派建筑中彰显主人身份地位的重要标志。" }
         ]
     },
     tianjing: {
@@ -80,8 +80,8 @@ const popupConfig = {
         image: "../pic/标记/后厅.jpg",
         text: "后厅：家族内眷活动区域。",
         subMarkers: [
-            { text: "瓷像", url: "https://example.com/cixiang", left: "40%", top: "35%" },
-            { text: "柱础", url: "https://example.com/zhuchu", left: "65%", top: "60%" }
+            { text: "瓷像", url: "#cixiang", left: "40%", top: "35%", image: "../pic/标记/瓷像.jpg", popupText: "瓷像：后厅中陈列的精美瓷器摆件，多为明清时期的官窑精品，体现了主人的文化品位和财富实力。" },
+            { text: "柱础", url: "#zhuchu", left: "65%", top: "60%", image: "../pic/标记/柱础.jpg", popupText: "柱础：又称柱顶石，是支撑木柱的基石。徽派建筑的柱础多采用青石或花岗岩雕刻而成，造型古朴，雕工精细，既实用又美观。" }
         ]
     },
     paishange: {
@@ -91,21 +91,40 @@ const popupConfig = {
         hasFunButton: true
     },
     wangdinggui: {
-        image: "https://picsum.photos/id/104/1000/700?grayscale&seed=wangdinggui", // 可替换为实际画像
         text: `
-            <div style="text-align:center;">
-                <h3 style="color:#b47c48; margin-bottom:12px;">汪定贵 · 徽商巨贾</h3>
-                <p style="line-height:1.6; margin-bottom:12px;">
-                    汪定贵（1804-1875），字静斋，安徽黟县人。清代著名徽商，承志堂建造者。 
-                    早年赴江西景德镇经营瓷器，后转营盐业、典当，富甲一方。 
-                    咸丰五年（1855年）耗资白银60万两，在家乡宏村修建承志堂，被誉为“民间故宫”。
+            <div style="text-align:left; padding:10px;">
+                <h3 style="color:#b47c48; margin-bottom:15px; font-size:1.4rem;">汪定贵 · 徽商巨贾</h3>
+                
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
+                    <strong>汪定贵</strong>（1804-1875），字静斋，安徽黟县宏村人。清代著名徽商，承志堂建造者。早年家境贫寒，赴江西景德镇经营瓷器生意，凭借诚信经营和敏锐商业眼光，逐步积累财富。后转营盐业、典当业，生意遍布江南各地，成为当地首富。
                 </p>
-                <p style="line-height:1.6; font-style:italic; border-top:1px dashed #cbb27e; padding-top:10px;">
+                
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
+                    <strong>承志堂兴建：</strong>咸丰五年（1855年），汪定贵耗资白银60万两，在家乡宏村修建承志堂。整座建筑占地约2100平方米，建筑面积超过3000平方米，拥有厅堂、厢房、回廊及花园共60余间。建筑采用“前堂后寝”的经典布局，融合徽派建筑精华，被誉为“民间故宫”。
+                </p>
+                
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
+                    <strong>商业成就：</strong>汪定贵在盐业和典当业取得巨大成功，其商业网络覆盖安徽、江西、江苏、浙江等地。他注重诚信经营，与各地商贾建立良好关系，生意兴隆。同时，他积极投身公益事业，捐资助学、修桥铺路，造福乡里。
+                </p>
+                
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
+                    <strong>社会地位：</strong>汪定贵通过捐资获得二品顶戴，成为朝廷命官，实现“以商入仕，以仕护商”的徽商理想。这一身份既提升了其社会地位，也为商业发展提供了政治保护。尽管身居高位，他始终心系故土，将大部分财富用于家乡建设。
+                </p>
+                
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
+                    <strong>建筑艺术：</strong>承志堂内部装饰极为精美，尤以“三雕”艺术著称——木雕、砖雕、石雕。前厅横梁上的“唐肃宗宴官图”、后厅的“百子闹元宵”等木雕作品，人物神态惟妙惟肖，层次分明，堪称清代徽雕的巅峰之作。全宅木雕构件多达1400余件，每一处都凝聚着古代匠人的智慧与心血。
+                </p>
+                
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
+                    <strong>历史意义：</strong>承志堂不仅是汪定贵个人财富的象征，更是徽商文化和徽派建筑的杰出代表。1988年，承志堂被列为全国重点文物保护单位，如今已成为研究徽州社会经济与建筑文化的珍贵标本。汪定贵的故事，也成为了徽商精神的生动写照。
+                </p>
+                
+                <p style="line-height:1.6; font-style:italic; border-top:1px dashed #cbb27e; padding-top:12px; margin-top:15px; color:#8b6f4c;">
                     “以商入仕，以仕护商” —— 汪定贵捐资得二品顶戴，却始终心系故土，将徽商精神融入宅院每一处雕刻。
                 </p>
             </div>
         `,
-        subMarkers: []   // 无子标记点，如需要可添加（如"盐业传奇"、"捐资事迹"等）
+        subMarkers: []
     },
     jianjie: {
         image: "../pic/标记/简介.jpg",
@@ -225,6 +244,68 @@ function closeModal() {
     }, 300);
 }
 
+function showMarkerPopup(marker, image, text) {
+    if (!image && !text) return;
+    
+    const existingPopup = document.querySelector('.marker-popup');
+    if (existingPopup) {
+        existingPopup.remove();
+    }
+    
+    const popup = document.createElement('div');
+    popup.className = 'marker-popup';
+    
+    let content = '';
+    if (image) {
+        content += `<img src="${image}" alt="图片">`;
+    }
+    if (text) {
+        content += `<div class="marker-popup-text">${text}</div>`;
+    }
+    
+    content += `<button class="marker-popup-close">&times;</button>`;
+    
+    popup.innerHTML = content;
+    
+    const markerRect = marker.getBoundingClientRect();
+    const modalImageContainer = document.querySelector('.modal-image-container');
+    
+    if (modalImageContainer) {
+        modalImageContainer.appendChild(popup);
+        
+        let left = markerRect.left - modalImageContainer.getBoundingClientRect().left;
+        let top = markerRect.top - modalImageContainer.getBoundingClientRect().top;
+        
+        if (left + 300 > modalImageContainer.offsetWidth) {
+            left = left - 300;
+        } else {
+            left = left + 40;
+        }
+        
+        if (top + 200 > modalImageContainer.offsetHeight) {
+            top = top - 200;
+        } else {
+            top = top - 50;
+        }
+        
+        popup.style.left = left + 'px';
+        popup.style.top = top + 'px';
+    }
+    
+    const closeBtn = popup.querySelector('.marker-popup-close');
+    closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        popup.remove();
+    });
+    
+    document.addEventListener('click', function closePopup(e) {
+        if (!popup.contains(e.target) && !marker.contains(e.target)) {
+            popup.remove();
+            document.removeEventListener('click', closePopup);
+        }
+    });
+}
+
 function renderNormalPopup(config, type) {
     let imageMarkersHtml = '';
     if (config.subMarkers && config.subMarkers.length > 0) {
@@ -233,7 +314,9 @@ function renderNormalPopup(config, type) {
                 <div class="image-marker" 
                      style="left: ${marker.left}; top: ${marker.top};"
                      data-url="${marker.url}"
-                     data-tooltip="${marker.text}"></div>
+                     data-tooltip="${marker.text}"
+                     data-image="${marker.image || ''}"
+                     data-popup-text="${marker.popupText || ''}"></div>
             `;
         });
     }
@@ -243,11 +326,18 @@ function renderNormalPopup(config, type) {
         funButtonHtml = `<button class="fun-button" id="funPhotoBtn"> 趣味合影 · 穿越时光</button>`;
     }
 
+    let imageHtml = '';
+    if (config.image) {
+        imageHtml = `
+            <div class="modal-image-container">
+                <img class="modal-image" src="${config.image}" alt="${type}实景" onerror="this.src='https://picsum.photos/id/104/1000/700';">
+                ${imageMarkersHtml}
+            </div>
+        `;
+    }
+
     const html = `
-        <div class="modal-image-container">
-            <img class="modal-image" src="${config.image}" alt="${type}实景" onerror="this.src='https://picsum.photos/id/104/1000/700';">
-            ${imageMarkersHtml}
-        </div>
+        ${imageHtml}
         <div class="modal-text">${config.text}</div>
         ${funButtonHtml}
     `;
@@ -258,8 +348,12 @@ function renderNormalPopup(config, type) {
     el.addEventListener('click', (e) => {
         e.stopPropagation();
         const url = el.getAttribute('data-url');
-        if (url && url !== '#') {
-            // 保存当前滚动位置
+        const image = el.getAttribute('data-image');
+        const popupText = el.getAttribute('data-popup-text');
+        
+        if (url && url.startsWith('#')) {
+            showMarkerPopup(el, image, popupText);
+        } else if (url && url !== '#') {
             localStorage.setItem('chengzhi_scroll_top', window.pageYOffset);
             window.location.href = url;
         }
