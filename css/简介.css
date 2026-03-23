@@ -114,13 +114,11 @@ body {
 }
 
 .floating-image-wrapper {
-    /* 容器完全透明，仅用于包裹图片和实现动画 */
-    width: 85%;
-    max-width: 500px;
+    width: 95%;
+    max-width: 800px;   /* 更大，让插图3更明显 */
     margin: 0 auto;
     animation: floatImage 5s ease-in-out infinite;
     cursor: pointer;
-    /* 确保没有任何背景或边框 */
     background: transparent;
     box-shadow: none;
     border: none;
@@ -130,16 +128,15 @@ body {
     width: 100%;
     height: auto;
     display: block;
-    /* 移除圆角和阴影，图片边缘完全透明 */
     border-radius: 0;
     box-shadow: none;
     background: transparent;
-    transition: transform 0.35s ease;
+    transition: transform 0.3s ease, opacity 0.2s ease; /* 确保 transform 过渡 */
 }
 
-.floating-img:hover {
-    transform: scale(1.02); /* 保留轻微放大效果，若不需要可删除这行 */
-}
+
+
+
 /* 动画：上下浮动 */
 @keyframes floatImage {
     0% {
@@ -188,7 +185,7 @@ body {
     }
     .floating-image-wrapper {
         width: 80%;
-        max-width: 380px;
+        max-width: 380px;   /* 移动端保持原比例，不放大 */
         animation: none;
     }
     .main-title {
