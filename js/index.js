@@ -16,7 +16,7 @@ const markersData = [
     { id: "wangdinggui", name: "汪定贵", left: "91%", top: "77%", icon: "../pic/图标/汪.png" },
     { id: "jianjie", name: "简介", left: "5%", top: "60%", icon: "../pic/图标/简介.png", className: "large-marker", url: "../html/简介.html" },
     { id: "yunyou", name: "云游", left: "5%", top: "85%", icon: "../pic/图标/云游.png", className: "large-marker", url: "../html/穿越云游.html" },
-    { id: "buju", name: "布局", left: "5%", top: "93%", icon: "../pic/图标/布局.png", className: "large-marker", url: "https://example.com/buju" }
+    { id: "buju", name: "布局", left: "5%", top: "93%", icon: "../pic/图标/布局.png", className: "large-marker", url: "../html/布局.html" }
 ];
 
 const popupConfig = {

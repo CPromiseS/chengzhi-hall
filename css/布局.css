@@ -1,0 +1,325 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none; /* 避免拖动干扰，不影响文本选择 */
+}
+
+body {
+    font-family: 'Segoe UI', 'Noto Serif SC', 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Roboto, serif;
+    overflow: hidden;
+    background-color: #1a2a1f;
+    color: #2c2418;
+}
+
+/* 全屏滚动容器 */
+.fullpage-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sections-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+}
+
+/* 每一屏基础样式 */
+.section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: brightness(0.96);
+    overflow-y: auto;
+    /* 优雅滚动条 */
+    scrollbar-width: thin;
+}
+
+/* 背景图片蒙层 (提高文字可读性) */
+.section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  
+    backdrop-filter: blur(1.5px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 内容卡片容器 — 半透明质感，提升可读性 */
+.content-card {
+    position: relative;
+    z-index: 2;
+    width: 85%;
+    max-width: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    background: rgba(245, 240, 230, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 2rem;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(230, 210, 170, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* 文字区域 */
+.text-area {
+    flex: 1;
+    padding: 0.8rem;
+    animation: fadeSlideUp 0.6s ease-out;
+}
+
+.text-area h2 {
+    font-size: 2.3rem;
+    margin-bottom: 1rem;
+    color: #3a2a1f;
+    border-left: 6px solid #b87c4f;
+    padding-left: 1rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.text-area .sub {
+    font-size: 1rem;
+    color: #6a4e2e;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+}
+
+.text-area p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #2e241a;
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+.layout-tag {
+    display: inline-block;
+    background: #b87c4f;
+    color: #fff3e0;
+    padding: 0.2rem 1rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: normal;
+    margin-top: 0.5rem;
+}
+
+/* 图片区域 — 悬浮效果核心 */
+.image-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    background: #efe3cf;
+    cursor: pointer;
+}
+
+.image-area img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease, box-shadow 0.3s ease;
+    object-fit: cover;
+    border-radius: 1.5rem;
+}
+
+/* 悬浮效果 */
+.image-area:hover {
+    transform: scale(1.02) translateY(-6px);
+    box-shadow: 0 28px 35px -12px rgba(0, 0, 0, 0.4);
+}
+
+.image-area:hover img {
+    transform: scale(1.03);
+    filter: brightness(1.02) contrast(1.02);
+}
+
+/* 反向布局 (图片在左，文字在右) */
+.section.reverse .content-card {
+    flex-direction: row-reverse;
+}
+
+/* 响应式: 小屏改为上下结构 */
+@media (max-width: 900px) {
+    .content-card {
+        flex-direction: column !important;
+        width: 90%;
+        padding: 1.5rem;
+        gap: 1.8rem;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    .text-area h2 {
+        font-size: 1.8rem;
+    }
+    .text-area p {
+        font-size: 0.95rem;
+    }
+    .image-area {
+        width: 100%;
+        max-height: 280px;
+    }
+}
+
+/* 导航点 (bullets) */
+.nav-dots {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 245, 225, 0.7);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(100, 70, 40, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+.dot.active {
+    background: #e2b87a;
+    transform: scale(1.4);
+    box-shadow: 0 0 8px #ffdd99;
+    border-color: #f5c28e;
+}
+
+.dot:hover {
+    background: #d99e4a;
+    transform: scale(1.2);
+}
+
+/* 上下箭头提示 (轻交互) */
+.scroll-hint {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    color: #f5e6d3;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    pointer-events: none;
+    font-weight: 300;
+    transition: opacity 0.5s;
+    font-family: monospace;
+}
+
+/* 自定义滚动条 */
+.section::-webkit-scrollbar {
+    width: 5px;
+}
+.section::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2);
+    border-radius: 5px;
+}
+.section::-webkit-scrollbar-thumb {
+    background: #b87c4f;
+    border-radius: 5px;
+}
+
+/* 动画 */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 每页独立背景图片 (用户可以自行替换url) */
+.section-1 {
+    background-image: url('../pic/背景/10.png'); /* 承志堂 徽州古建 可替换 */
+}
+.section-2 {
+    background-image: url('../pic/背景/10.png'); /* 回字型 替换为真实徽派图 */
+}
+.section-3 {
+    background-image: url('../pic/背景/10.png'); /* 凹字型 */
+}
+.section-4 {
+    background-image: url('../pic/背景/10.png'); /* 日字型 */
+}
+.section-5 {
+    background-image: url('../pic/背景/10.png'); /* H型布局 */
+}
+
+/* 优雅文字强调 */
+.highlight {
+    color: #b45f2b;
+    font-weight: 600;
+}
+footer {
+    font-size: 0.7rem;
+    text-align: right;
+    margin-top: 1rem;
+    opacity: 0.7;
+}
+.back-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-icon {
+    width: 120px;
+    height: 120px;
+    display: block;
+    transition: transform 0.2s ease;
+    /* 可选：添加轻微阴影增强立体感 */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.back-icon:hover {
+    transform: scale(1.05);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .back-icon {
+        width: 32px;
+        height: 32px;
+    }
+    .back-link {
+        top: 12px;
+        left: 12px;
+    }
+}
