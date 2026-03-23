@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>排山阁 · 徽州麻将文化</title>
+    <link rel="stylesheet" href="../css/麻将.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="../html/index.html?return=true" id="backButton" class="back-link">
+    <img src="../pic/图标/1.png" alt="返回" class="back-icon">
+</a>
+    <div class="page-container">
+        <!-- 左侧：文化介绍区 -->
+        <div class="culture-section">
+            <div class="culture-card">
+                <div class="title-decoration"></div>
+                <h1>🀆 排山阁 · 徽商牌韵</h1>
+                <p class="subtitle">承志堂 · 清末徽州麻将文化</p>
+                
+                <div class="culture-content">
+                    <div class="intro-block">
+                        <h2>🏮 排山阁 · 徽商雅趣</h2>
+                        <p>承志堂内的<strong>“排山阁”</strong>是专设的麻将室，取名“排山”，暗指码牌时如排山倒海之势，亦含“推倒重来”的豁达。徽州商人常年在外奔波，回乡后以牌会友，麻将不仅是消遣，更是<strong>社交应酬、商业谈判</strong>的重要场合。</p>
+                    </div>
+                    
+                    <div class="intro-block">
+                        <h2>🀄️ 麻将中的徽州密码</h2>
+                        <p>徽商将经商哲学融入牌局：<strong>“發”</strong>寓意财源广进，<strong>“白板”</strong>象征清白传家，<strong>“红中”</strong>寄托高中及第之愿。四圈牌对应四季轮回，输赢间讲究“牌品如人品”，体现徽骆驼坚韧、守信的风骨。</p>
+                    </div>
+                    
+                    <div class="intro-block">
+                        <h2>🎋 闺阁之声 · 女性社交</h2>
+                        <p>徽州男人常年在外，家中女眷通过麻将联络感情、传递信息。排山阁也成为女性<strong>维系家族纽带、交流持家之道</strong>的重要空间，牌桌之上见智慧，方寸之间显从容。</p>
+                    </div>
+                </div>
+                
+                <div class="quote">
+                    “牌品如人品，输赢看气度” —— 徽商古训
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧：占卜互动区 -->
+        <div class="fortune-section">
+            <div class="fortune-card">
+                <div class="fortune-header">
+                    <span class="icon">🀆</span>
+                    <h2>摸一签 · 今日牌运</h2>
+                    <span class="icon">🎴</span>
+                </div>
+                
+                <!-- 抽牌结果展示区（3D翻转容器） -->
+                <div class="result-area">
+                    <div class="flip-container" id="flipContainer">
+                        <div class="flipper" id="flipper">
+                            <!-- 正面（牌面） -->
+                            <div class="front" id="tileFront">
+                                <div class="tile-symbol">🀫</div>
+                                <div class="tile-name"></div>
+                            </div>
+                            <!-- 背面 -->
+                            <div class="back" id="tileBack">
+                                <div class="back-pattern">🀆</div>
+                                <div class="back-text">摸一签</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 签文区域 -->
+                    <div class="fortune-text" id="fortuneText">
+                        <!-- 初始提示 -->
+                        <span class="hint-light">轻触下方按钮，翻转牌面，卜算今日运势</span>
+                    </div>
+                </div>
+                
+                <!-- 抽牌按钮 -->
+                <button class="draw-btn" id="drawBtn">
+                    <span>🎲</span> 摸一签 · 今日牌运 <span>🀆</span>
+                </button>
+                
+                <!-- 附加说明 -->
+                <div class="note">
+                    * 牌签内容源自徽州牌谚与民间智慧，仅供娱乐
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/麻将.js"></script>
+</body>
+</html>
