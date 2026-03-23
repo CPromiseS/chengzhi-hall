@@ -2,22 +2,32 @@
 // 添加状态保存功能，支持从子页面返回时恢复弹窗状态
 // 适配背景图宽度100%、高度自适应，标记点跟随背景
 
-const markersData = [
-    { id: "fotang", name: "佛堂", left: "37%", top: "81%", icon: "../pic/图标/佛.png" },
-    { id: "yutang", name: "鱼塘", left: "33%", top: "86%", icon: "../pic/图标/鱼塘.png" },
-    { id: "waiyuan", name: "外院", left: "52%", top: "90%", icon: "../pic/图标/外院.png" },
-    { id: "tianjing", name: "天井", left: "51%", top: "73.5%", icon: "../pic/图标/天井.png" },
-    { id: "yimen", name: "仪门", left: "46%", top: "77%", icon: "../pic/图标/仪门.png" },
-    { id: "shufang", name: "书房", left: "66%", top: "85%", icon: "../pic/图标/书房.png" },
-    { id: "tunyunxuan", name: "吞云轩", left: "57%", top: "63%", icon: "../pic/图标/毒品.png" },
-    { id: "zhengtang", name: "正厅", left: "47%", top: "67%", icon: "../pic/图标/正厅.png" },
-    { id: "houting", name: "后厅", left: "47%", top: "55%", icon: "../pic/图标/后厅.png" },
-    { id: "paishange", name: "排山阁", left: "59%", top: "56%", icon: "../pic/图标/麻将.png" },
-    { id: "wangdinggui", name: "汪定贵", left: "91%", top: "77%", icon: "../pic/图标/汪.png" },
-    { id: "jianjie", name: "简介", left: "5%", top: "60%", icon: "../pic/图标/简介.png", className: "large-marker", url: "../html/简介.html" },
-    { id: "yunyou", name: "云游", left: "5%", top: "85%", icon: "../pic/图标/云游.png", className: "large-marker", url: "../html/穿越云游.html" },
-    { id: "buju", name: "布局", left: "5%", top: "93%", icon: "../pic/图标/布局.png", className: "large-marker", url: "../html/布局.html" }
-];
+const pageMarkers = {
+    1: [
+        // 第一页：只有图片，无标记点
+    ],
+    2: [
+        // 第二页：简介页面，无标记点
+    ],
+    3: [
+        // 第三页：布局页面，无标记点
+    ],
+    4: [
+        // 第四页：标记点页面
+        { id: "fotang", name: "佛堂", left: "37%", top: "81%", icon: "../pic/图标/佛.png" },
+        { id: "yutang", name: "鱼塘", left: "33%", top: "86%", icon: "../pic/图标/鱼塘.png" },
+        { id: "waiyuan", name: "外院", left: "52%", top: "90%", icon: "../pic/图标/外院.png" },
+        { id: "tianjing", name: "天井", left: "51%", top: "73.5%", icon: "../pic/图标/天井.png" },
+        { id: "yimen", name: "仪门", left: "46%", top: "77%", icon: "../pic/图标/仪门.png" },
+        { id: "shufang", name: "书房", left: "66%", top: "85%", icon: "../pic/图标/书房.png" },
+        { id: "tunyunxuan", name: "吞云轩", left: "57%", top: "63%", icon: "../pic/图标/毒品.png" },
+        { id: "zhengtang", name: "正厅", left: "47%", top: "67%", icon: "../pic/图标/正厅.png" },
+        { id: "houting", name: "后厅", left: "47%", top: "55%", icon: "../pic/图标/后厅.png" },
+        { id: "paishange", name: "排山阁", left: "59%", top: "56%", icon: "../pic/图标/麻将.png" },
+        { id: "wangdinggui", name: "汪定贵", left: "91%", top: "77%", icon: "../pic/图标/汪.png" },
+        { id: "yunyou", name: "云游", left: "5%", top: "85%", icon: "../pic/图标/云游.png", className: "large-marker", url: "../html/穿越云游.html" }
+    ]
+};
 
 const popupConfig = {
     fotang: {
@@ -153,11 +163,32 @@ let quizStep = 0;
 let currentQuizData = null;
 
 const markersLayer = document.getElementById('markersLayer');
+
+// 页面切换变量
+let currentPage = 1;
+const totalPages = 4;
 const modalOverlay = document.getElementById('modalOverlay');
 const modalContentDiv = document.getElementById('modalContent');
 const modalCloseBtn = document.getElementById('modalCloseBtn');
 const cameraVideo = document.getElementById('cameraVideo');
 const photoCanvas = document.getElementById('photoCanvas');
+
+// 页面位置保存和恢复
+function saveCurrentPage() {
+    localStorage.setItem('chengzhi_current_page', currentPage);
+}
+
+function restoreCurrentPage() {
+    const savedPage = localStorage.getItem('chengzhi_current_page');
+    if (savedPage) {
+        const page = parseInt(savedPage);
+        if (page >= 1 && page <= totalPages) {
+            currentPage = page;
+            updatePagePosition();
+        }
+        localStorage.removeItem('chengzhi_current_page');
+    }
+}
 
 function saveModalState(modalType) {
     if (modalType) {
@@ -189,35 +220,72 @@ function checkReturnFromChild() {
     return false;
 }
 
-function initMarkers() {
-    markersLayer.innerHTML = '';
-    markersData.forEach(marker => {
-        const markerEl = document.createElement('div');
-        markerEl.className = 'map-marker';
-        if (marker.id === 'wangdinggui') {
-            markerEl.classList.add('wang-marker');
+function updatePagePosition() {
+    const pageSections = document.querySelectorAll('.page-section');
+    pageSections.forEach((section, index) => {
+        const pageIndex = index + 1;
+        if (pageIndex === currentPage) {
+            section.style.transform = 'translateY(0)';
+        } else if (pageIndex < currentPage) {
+            section.style.transform = 'translateY(-100vh)';
+        } else {
+            section.style.transform = 'translateY(100vh)';
         }
-        if (marker.className) {
-            markerEl.classList.add(marker.className);
-        }
-        markerEl.style.left = marker.left;
-        markerEl.style.top = marker.top;
-        if (marker.icon) {
-            markerEl.style.backgroundImage = `url('${marker.icon}')`;
-        }
-        markerEl.setAttribute('data-id', marker.id);
-        markerEl.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (marker.url) {
-                // 保存当前滚动位置
-                localStorage.setItem('chengzhi_scroll_top', window.pageYOffset || document.documentElement.scrollTop);
-                window.location.href = marker.url;
-            } else {
-                openModal(marker.id);
-            }
-        });
-        markersLayer.appendChild(markerEl);
     });
+}
+
+function goToPage(page) {
+    if (page >= 1 && page <= totalPages) {
+        currentPage = page;
+        updatePagePosition();
+    }
+}
+
+function initMarkers() {
+    // 为每个页面渲染标记点
+    for (let page = 1; page <= totalPages; page++) {
+        const pageMarkersEl = document.querySelector(`.page-markers[data-page="${page}"]`);
+        if (pageMarkersEl) {
+            pageMarkersEl.innerHTML = '';
+            const markers = pageMarkers[page] || [];
+            markers.forEach(marker => {
+                const markerEl = document.createElement('div');
+                markerEl.className = 'map-marker';
+                if (marker.id === 'wangdinggui') {
+                    markerEl.classList.add('wang-marker');
+                }
+                if (marker.className) {
+                    markerEl.classList.add(marker.className);
+                }
+                markerEl.style.left = marker.left;
+                markerEl.style.top = marker.top;
+                if (marker.icon) {
+                    markerEl.style.backgroundImage = `url('${marker.icon}')`;
+                }
+                markerEl.setAttribute('data-id', marker.id);
+                markerEl.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (marker.url) {
+                        if (marker.url === '#') {
+                            // 特殊处理：简介和布局按钮跳转到对应页面
+                            if (marker.id === 'jianjie') {
+                                goToPage(2);
+                            } else if (marker.id === 'buju') {
+                                goToPage(3);
+                            }
+                        } else {
+                            saveCurrentPage();  // 保存当前页面
+                            localStorage.setItem('chengzhi_scroll_top', window.pageYOffset || document.documentElement.scrollTop);
+                            window.location.href = marker.url;
+                        }
+                    } else {
+                        openModal(marker.id);
+                    }
+                });
+                pageMarkersEl.appendChild(markerEl);
+            });
+        }
+    }
 }
 
 function openModal(type) {
@@ -225,6 +293,7 @@ function openModal(type) {
     if (!config) return;
 
     saveModalState(type);
+    saveCurrentPage();  // 保存当前页面
 
     if (type === 'yimen') {
         quizStep = 0;
@@ -241,6 +310,7 @@ function closeModal() {
     saveModalState(null);
     setTimeout(() => {
         modalContentDiv.innerHTML = '';
+        restoreCurrentPage();  // 恢复页面位置
     }, 300);
 }
 
@@ -354,6 +424,7 @@ function renderNormalPopup(config, type) {
         if (url && url.startsWith('#')) {
             showMarkerPopup(el, image, popupText);
         } else if (url && url !== '#') {
+            saveCurrentPage();  // 保存当前页面
             localStorage.setItem('chengzhi_scroll_top', window.pageYOffset);
             window.location.href = url;
         }
@@ -458,139 +529,85 @@ modalOverlay.addEventListener('click', (e) => {
 });
 modalCloseBtn.addEventListener('click', closeModal);
 
-const routeMapImg = document.getElementById('routeMapBg');
+function initPages() {
+    updatePagePosition();
+    
+    // 确保页面始终有滚动条空间，防止滚动条消失导致页面晃动
+    document.body.style.overflowY = 'scroll';
+    
+    // 监听鼠标滚轮
+    let isScrolling = false;
+    let scrollTimeout = null;
+    
+    document.addEventListener('wheel', (e) => {
+        if (isScrolling) {
+            e.preventDefault();
+            return;
+        }
+        
+        const delta = e.deltaY;
+        const scrollDirection = delta > 0 ? 1 : -1;
+        
+        // 清除之前的超时
+        if (scrollTimeout) {
+            clearTimeout(scrollTimeout);
+        }
+        
+        // 设置新的超时，延迟执行页面切换
+        scrollTimeout = setTimeout(() => {
+            isScrolling = true;
+            
+            if (scrollDirection > 0) {
+                goToPage(currentPage + 1);
+            } else {
+                goToPage(currentPage - 1);
+            }
+            
+            setTimeout(() => {
+                isScrolling = false;
+            }, 600);
+        }, 50);
+        
+        e.preventDefault();
+    }, { passive: false });
+    
+    // 监听键盘
+    document.addEventListener('keydown', (e) => {
+        if (isScrolling) return;
+        
+        if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            isScrolling = true;
+            goToPage(currentPage - 1);
+            setTimeout(() => {
+                isScrolling = false;
+            }, 600);
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            isScrolling = true;
+            goToPage(currentPage + 1);
+            setTimeout(() => {
+                isScrolling = false;
+            }, 600);
+        }
+    });
+}
 
 function onPageLoad() {
     initMarkers();
+    initPages();
     
-    // 恢复保存的滚动位置（从子页面返回时）
-    const savedScrollTop = localStorage.getItem('chengzhi_scroll_top');
-    const hasScrollPosition = savedScrollTop !== null;
-    if (hasScrollPosition) {
-        // 等待一下确保图片完全加载后滚动
-        setTimeout(() => {
-            window.scrollTo({
-                top: parseInt(savedScrollTop),
-                behavior: 'auto'  // 立即跳转，不用平滑避免与弹窗动画冲突
-            });
-        }, 50);
-        localStorage.removeItem('chengzhi_scroll_top');
-    }
+    // 恢复保存的页面位置
+    restoreCurrentPage();
     
     // 检查是否从子页面返回，恢复弹窗状态
     const restored = checkReturnFromChild();
-    // 如果没有从子页面返回，但有保存的滚动位置，也尝试恢复弹窗状态
-    if (!restored && !hasScrollPosition) {
+    if (!restored) {
         restoreModalState();
     }
 }
 
-if (routeMapImg.complete) {
-    onPageLoad();
-} else {
-    routeMapImg.addEventListener('load', onPageLoad);
-}
+// 初始化
+onPageLoad();
 
-console.log('承志堂 · 水墨画卷已展开，背景宽度100%，仅竖向滚动，标记点跟随背景');
-
-// 在原有代码之后添加
-(function() {
-    let isScrolling = false;          // 滚动动画中避免重复触发
-    let scrollTimeout = null;
-    let viewportHeight = window.innerHeight;
-    let totalHeight = 0;               // 背景图实际高度
-    let totalScreens = 0;              // 总屏数（视口高度为单位）
-    let currentScreen = 0;             // 当前屏索引（从0开始）
-
-    // 获取背景图实际高度（通过 .map-container 的高度）
-    function updateDimensions() {
-        const mapContainer = document.querySelector('.map-container');
-        if (!mapContainer) return;
-        totalHeight = mapContainer.scrollHeight;
-        viewportHeight = window.innerHeight;
-        totalScreens = Math.ceil(totalHeight / viewportHeight);
-        // 计算当前屏幕索引
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        currentScreen = Math.round(scrollTop / viewportHeight);
-        currentScreen = Math.min(Math.max(0, currentScreen), totalScreens - 1);
-    }
-
-    // 滚动到指定屏
-    function scrollToScreen(screenIndex) {
-        if (screenIndex < 0) screenIndex = 0;
-        if (screenIndex >= totalScreens) screenIndex = totalScreens - 1;
-        if (screenIndex === currentScreen) return;
-
-        const targetScrollTop = screenIndex * viewportHeight;
-        currentScreen = screenIndex;
-        isScrolling = true;
-        window.scrollTo({
-            top: targetScrollTop,
-            behavior: 'smooth'
-        });
-        // 动画结束后解锁
-        setTimeout(() => {
-            isScrolling = false;
-        }, 500);
-    }
-
-    // 滚轮事件
-    function onWheel(e) {
-        if (isScrolling) return;
-        const delta = e.deltaY > 0 ? 1 : -1;
-        const newScreen = currentScreen + delta;
-        if (newScreen >= 0 && newScreen < totalScreens) {
-            e.preventDefault();
-            scrollToScreen(newScreen);
-        }
-    }
-
-    // 键盘事件
-    function onKeyDown(e) {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-            e.preventDefault();
-            scrollToScreen(currentScreen + 1);
-        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-            e.preventDefault();
-            scrollToScreen(currentScreen - 1);
-        }
-    }
-
-    // 滚动监听（用于同步当前屏索引）
-    function onScroll() {
-        if (isScrolling) return;
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const newScreen = Math.round(scrollTop / viewportHeight);
-        if (newScreen !== currentScreen && newScreen >= 0 && newScreen < totalScreens) {
-            currentScreen = newScreen;
-        }
-    }
-
-    // 窗口大小改变时重新计算
-    function onResize() {
-        updateDimensions();
-        // 重新定位到当前屏，避免错位
-        scrollToScreen(currentScreen);
-    }
-
-    // 初始化滚动控制（在背景图加载完成后调用）
-    function initFullPageScroll() {
-        updateDimensions();
-        window.addEventListener('wheel', onWheel, { passive: false });
-        window.addEventListener('keydown', onKeyDown);
-        window.addEventListener('scroll', onScroll);
-        window.addEventListener('resize', onResize);
-        // 确保首次滚动位置正确（如果当前不在屏边界）
-        if (window.pageYOffset % viewportHeight !== 0) {
-            scrollToScreen(Math.round(window.pageYOffset / viewportHeight));
-        }
-    }
-
-    // 等待背景图加载完成后启动
-    const routeMapImg = document.getElementById('routeMapBg');
-    if (routeMapImg.complete) {
-        initFullPageScroll();
-    } else {
-        routeMapImg.addEventListener('load', initFullPageScroll);
-    }
-})();
+console.log('承志堂 · 四页布局已初始化，支持鼠标滚轮和键盘上下箭头切换页面');

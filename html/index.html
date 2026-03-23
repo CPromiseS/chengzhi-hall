@@ -11,9 +11,110 @@
     <div class="ink-mist"></div>
     
     <div class="map-container" id="mapContainer">
-        <!-- 背景图：超大尺寸，将按原尺寸显示，页面可滚动 -->
-        <img src="../pic/背景/首页.png" alt="水墨承志堂路线图" class="route-map-bg" id="routeMapBg">
-        <div class="markers-layer" id="markersLayer"></div>
+        <!-- 第一页：首页（只有图片） -->
+        <div class="page-section" data-page="1" style="background-image: url('../pic/背景/06.png');"></div>
+        
+        <!-- 第二页：简介 -->
+        <div class="page-section" data-page="2" style="background-image: url('../pic/背景/01.png');">
+            <div class="intro-page-content">
+                <div class="intro-text-section">
+                    <div class="intro-text-content">
+                        <div class="intro-title-wrapper">
+                            <h1 class="intro-main-title">承志堂</h1>
+                            <div class="intro-title-underline"></div>
+                            <p class="intro-subtitle">清末盐商汪定贵私宅 · 徽派建筑瑰宝</p>
+                        </div>
+                        
+                        <div class="intro-card">
+                            <p class="intro-text">
+                                承志堂坐落于安徽省黟县宏村，始建于清咸丰五年（1855年），是清末大盐商汪定贵的私家宅邸。 
+                                整座建筑占地约2100平方米，建筑面积超过3000平方米，拥有厅堂、厢房、回廊及花园共60余间，
+                                被誉为“<strong class="intro-highlight">民间故宫</strong>”，是徽派古民居中规模最大、保存最完整的建筑典范之一。
+                            </p>
+                            <p class="intro-text">
+                                宅内最为人称道的是精湛绝伦的“<strong class="intro-highlight">三雕</strong>”艺术——木雕、砖雕、石雕。前厅横梁上的
+                                <strong>“唐肃宗宴官图”</strong>木雕、后厅的<strong>“百子闹元宵”</strong>木雕，人物神态惟妙惟肖，层次分明，
+                                堪称清代徽雕的巅峰之作。全宅木雕构件多达1400余件，每一处都凝聚着古代匠人的智慧与心血。
+                            </p>
+                            <p class="intro-text">
+                                建筑布局采用“前堂后寝”的经典结构，并设有外院、内院、书房、鱼塘厅等，空间层层递进。
+                                整座宅院排水、采光、通风设计极为科学，体现了“天人合一”的传统居住哲学。1988年，
+                                承志堂被列为<strong class="intro-highlight">全国重点文物保护单位</strong>，如今已成为研究徽州社会经济与建筑文化的珍贵标本。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="intro-image-section">
+                    <div class="intro-floating-image-wrapper">
+                        <img src="../pic/背景/插图3.png" alt="承志堂主视觉（抠图）" class="intro-floating-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第三页：布局 -->
+        <div class="page-section" data-page="3" style="background-image: url('../pic/背景/01.png');">
+            <div class="layout-page-content">
+                <h2 class="layout-title">承志堂 · 空间布局</h2>
+                <div class="layout-sections">
+                    <!-- 第一部分：回字型基础 -->
+                    <div class="layout-section">
+                        <div class="layout-image-wrapper">
+                            <img src="../pic/布局/回型.png" alt="回字型基础" class="layout-image">
+                        </div>
+                        <div class="layout-text">
+                            <h3 class="layout-section-title">回字型基础</h3>
+                            <p>外围高墙封闭，内部以天井为中心组织空间，体现“四水归堂”的聚财观念，形成内向围合的安全感。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="layout-arrow"></div>
+                    
+                    <!-- 第二部分：凹字型主体 -->
+                    <div class="layout-section">
+                        <div class="layout-image-wrapper">
+                            <img src="../pic/布局/凹形.png" alt="凹字型主体" class="layout-image">
+                        </div>
+                        <div class="layout-text">
+                            <h3 class="layout-section-title">凹字型主体</h3>
+                            <p>正厅与东西厢房构成三合院形态，前部开敞，凸显正厅的礼仪地位，同时两侧厢房满足居住需求。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="layout-arrow"></div>
+                    
+                    <!-- 第三部分：日字型纵深 -->
+                    <div class="layout-section">
+                        <div class="layout-image-wrapper">
+                            <img src="../pic/布局/日型.png" alt="日字型纵深" class="layout-image">
+                        </div>
+                        <div class="layout-text">
+                            <h3 class="layout-section-title">日字型纵深</h3>
+                            <p>前后设置两个天井，形成前厅、中天井、后厅的递进关系，既区分内外公私，又改善通风采光，使宅院具备多进深宅邸的等级感。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="layout-arrow"></div>
+                    
+                    <!-- 第四部分：附加元素 -->
+                    <div class="layout-section">
+                        <div class="layout-image-wrapper">
+                            <img src="../pic/布局/H型.png" alt="附加元素" class="layout-image">
+                        </div>
+                        <div class="layout-text">
+                            <h3 class="layout-section-title">附加元素</h3>
+                            <p>融入鱼塘厅、书房等偏院，通过回廊串联，使整体平面在规整中富有变化，适应盐商巨贾的复杂功能需求。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第四页：标记点 -->
+        <div class="page-section" data-page="4" style="background-image: url('../pic/背景/04.png');">
+            <div class="page-markers" data-page="4"></div>
+        </div>
     </div>
     
     <!-- 弹窗 Modal -->
