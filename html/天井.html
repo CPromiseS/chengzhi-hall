@@ -106,17 +106,17 @@
       overflow: hidden;
     }
 
-    /* 左侧圆形导航 (保持原有交互) */
+    /* 左侧圆形导航 — 半径缩小至560px，使右侧间距更紧凑 */
     section.slideshow ul.navigation {
       position: absolute;
       display: block;
-      width: 640px;
-      height: 640px;
+      width: 560px;          /* 原 640px，缩小半径以减小右侧竖直间距 */
+      height: 560px;
       padding: 0;
       margin: 0;
-      left: -230px;
+      left: -200px;          /* 适当右移，保证左侧露出合适数量 */
       top: 50%;
-      margin-top: -320px;
+      margin-top: -280px;    /* 高度的一半 */
       z-index: 10;
     }
     section.slideshow ul.navigation li.navigation-item {
@@ -353,8 +353,8 @@
       .white-gradient-mask { width: 85%; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.94) 45%, rgba(255,255,250,0.98) 100%); }
       .black-mask-left { width: 25%; }
       .text-content-wrapper { width: 55%; right: 3%; top: 8%; height: 78%; }
-      .text-content p.zz { font-size: 15px; }
       .text-content h3 { font-size: 24px; }
+      .text-content p.zz { font-size: 15px; }
     }
     @media (max-width: 650px) {
       .text-content-wrapper { width: 70%; right: 4%; top: 12%; height: 70%; }
@@ -365,39 +365,34 @@
       visibility: visible;
     }
     .back-link {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 1000;
-    display: block;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-.back-icon {
-    width: 120px;
-    height: 120px;
-    display: block;
-    transition: transform 0.2s ease;
-    /* 可选：添加轻微阴影增强立体感 */
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-}
-
-.back-icon:hover {
-    transform: scale(1.05);
-}
-
-/* 移动端适配 */
-@media (max-width: 768px) {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      display: block;
+      cursor: pointer;
+      text-decoration: none;
+    }
     .back-icon {
+      width: 120px;
+      height: 120px;
+      display: block;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+    .back-icon:hover {
+      transform: scale(1.05);
+    }
+    @media (max-width: 768px) {
+      .back-icon {
         width: 32px;
         height: 32px;
-    }
-    .back-link {
+      }
+      .back-link {
         top: 12px;
         left: 12px;
+      }
     }
-}
   </style>
 </head>
 <body>
@@ -427,7 +422,7 @@
   </ul>
 
   <div class="detail">
-    <!-- 页面1：宏村承志堂 (保留原有) -->
+    <!-- 页面1：宏村承志堂 -->
     <div class="detail-item active">
       <div class="headline">承志堂·天井</div>
       <div class="background" style="background-image: url(../pic/古村意象/宏村.jpg);"></div>
@@ -441,7 +436,7 @@
       </div>
     </div>
 
-    <!-- 页面2：西递 洒金·光影天井 (保留) -->
+    <!-- 页面2：西递 洒金·光影天井 -->
     <div class="detail-item">
       <div class="headline">洒金</div>
       <video class="video-background" autoplay muted loop playsinline>
@@ -457,7 +452,7 @@
       </div>
     </div>
 
-    <!-- 页面3：呈坎 流银·四水归堂 (保留) -->
+    <!-- 页面3：呈坎 流银·四水归堂 -->
     <div class="detail-item">
       <div class="headline">流银</div>
       <video class="video-background" autoplay muted loop playsinline>
@@ -473,7 +468,7 @@
       </div>
     </div>
 
-    <!-- 页面4：唐模 → 天井的历史演变 (全新) -->
+    <!-- 页面4：唐模 → 天井的历史演变 -->
     <div class="detail-item">
       <div class="headline">千年演进</div>
       <div class="background" style="background-image: url(../pic/古村意象/唐模.jpg);"></div>
@@ -487,7 +482,7 @@
       </div>
     </div>
 
-    <!-- 页面5：棠樾 → 天井的营造技艺 (全新) -->
+    <!-- 页面5：棠樾 → 天井的营造技艺 -->
     <div class="detail-item">
       <div class="headline">营造法式</div>
       <div class="background" style="background-image: url(../pic/古村意象/棠樾.jpg);"></div>
@@ -501,7 +496,7 @@
       </div>
     </div>
 
-    <!-- 页面6：南屏 → 天井的功能集成 (全新) -->
+    <!-- 页面6：南屏 → 天井的功能集成 -->
     <div class="detail-item">
       <div class="headline">四时之功</div>
       <div class="background" style="background-image: url(../pic/古村意象/南屏.jpg);"></div>
@@ -530,15 +525,10 @@
     $('.slideshow').imagesLoaded({ background: true }, function() {
       $('.slideshow').css('visibility', 'visible');
     });
-    // 如果因视频导致延迟，同样处理
     setTimeout(function(){
       if($('.slideshow').css('visibility') === 'hidden') $('.slideshow').css('visibility', 'visible');
     }, 800);
   });
-  // 避免tilt报错（原脚本依赖但已无卡片效果，仅占位）
-  if(typeof VanillaTilt !== 'undefined') {
-    // 无卡片不操作
-  }
 </script>
 </body>
 </html>

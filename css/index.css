@@ -465,7 +465,7 @@ body::-webkit-scrollbar-thumb {
 /* 第二页：简介页面样式 */
 .intro-page-content {
     position: relative;
-    height: 80%;
+    height: 85%;
     display: flex;
     align-items: center;
     padding: 1rem;
@@ -476,7 +476,7 @@ body::-webkit-scrollbar-thumb {
 .intro-text-section {
     flex: 1.2;
     padding:1rem;
-    max-width: 600px;
+    max-width: 700px;
 }
 
 .intro-text-content {
@@ -487,7 +487,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .intro-main-title {
-    font-size: 3rem;
+    font-size: 3.2rem;
     font-weight: 700;
     font-family: 'Noto Serif SC', serif;
     color: #7a4a2a;
@@ -505,7 +505,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .intro-subtitle {
-    font-size: 1.3rem;
+    font-size: 1.8rem;
     font-weight: 400;
     color: #8f6a42;
     letter-spacing: 1px;
@@ -522,7 +522,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .intro-text {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     line-height: 1.6;
     color: #3a2c21;
     margin-bottom: 0.8rem;
@@ -544,10 +544,18 @@ body::-webkit-scrollbar-thumb {
     justify-content: center;
 }
 
-.intro-floating-image-wrapper {
+.intro-model-container {
     width: 90%;
-    max-width: 500px;
-    animation: floatImage 5s ease-in-out infinite;
+    max-width: 700px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border-radius: 24px;
+    background:transparent;
+    /* 移除 animation: floatImage 5s ease-in-out infinite; */
+    cursor: grab;
+}
+.intro-model-container:active {
+    cursor: grabbing;
 }
 
 .intro-floating-img {
@@ -570,10 +578,10 @@ body::-webkit-scrollbar-thumb {
 }
 
 .layout-title {
-    font-size: 2.5rem;
+    font-size: 3rem;
     font-weight: 600;
     color: #7a4a2a;
-    margin-bottom: 2rem;
+    margin-bottom: 10rem;
     text-align: center;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
@@ -583,7 +591,7 @@ body::-webkit-scrollbar-thumb {
     align-items: center;
     justify-content: space-around;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1400px;
     flex-wrap: nowrap;
     gap: 1rem;
 }
@@ -602,13 +610,13 @@ body::-webkit-scrollbar-thumb {
 
 .layout-section {
     flex: 1;
-    max-width: 280px;
+    max-width: 340px;
     text-align: center;
 }
 
 .layout-image-wrapper {
     margin-bottom: 1rem;
-    height: 200px;
+    height: 300px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -619,32 +627,66 @@ body::-webkit-scrollbar-thumb {
     max-height: 100%;
     object-fit: contain;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+ 
 }
 
 .layout-section-title {
-    font-size: 1.3rem;
+    font-size: 1.8rem;
     font-weight: 600;
     color: #7a4a2a;
     margin-bottom: 0.8rem;
 }
 
 .layout-text {
-    font-size: 1rem;
+    font-size: 1.3rem;
     line-height: 1.5;
     color: #3a2c21;
     background: rgba(255, 248, 240, 0.7);
     padding: 1rem;
     border-radius: 12px;
 }
-
 .layout-arrow {
-    width: 40px;
-    height: 40px;
-    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%237a4a2a"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>') center no-repeat;
-    background-size: contain;
-    animation: pulse 1.5s infinite;
+    width: 48px;
+    height: 48px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
 }
+
+.layout-arrow::before {
+    content: "➡";                /* 实心粗箭头 */
+    font-size: 56px;
+    font-weight: bold;
+    line-height: 1;
+    color: #7a4a2a;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 8px rgba(180,124,72,0.6);
+    display: inline-block;
+    animation: inkFlow 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 4px rgba(180, 124, 72, 0.5));
+    transform-origin: center;
+}
+
+@keyframes inkFlow {
+    0% {
+        transform: scale(1) translateX(0);
+        opacity: 0.85;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2), 0 0 2px rgba(180,124,72,0.4);
+    }
+    50% {
+        transform: scale(1.15) translateX(4px);
+        opacity: 1;
+        text-shadow: 0 4px 8px rgba(0,0,0,0.4), 0 0 12px rgba(180,124,72,0.9);
+        filter: drop-shadow(0 0 8px rgba(180,124,72,0.8));
+    }
+    100% {
+        transform: scale(1) translateX(0);
+        opacity: 0.85;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2), 0 0 2px rgba(180,124,72,0.4);
+    }
+}
+
 
 @keyframes floatImage {
     0%, 100% { transform: translateY(0); }

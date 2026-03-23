@@ -6,6 +6,15 @@
     <title>我在承志堂 · 水墨巡境</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/index.css">
+    <!-- 导入 Three.js 所需模块映射 -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
 </head>
 <body>
     <div class="ink-mist"></div>
@@ -14,17 +23,13 @@
         <!-- 第一页：首页（只有图片） -->
         <div class="page-section" data-page="1" style="background-image: url('../pic/背景/06.png');"></div>
         
-        <!-- 第二页：简介 -->
+        <!-- 第二页：简介（右侧模型容器已就位） -->
         <div class="page-section" data-page="2" style="background-image: url('../pic/背景/简介.png');">
             <div class="intro-page-content">
+                <!-- 左侧文本区域 -->
                 <div class="intro-text-section">
                     <div class="intro-text-content">
-                        <div class="intro-title-wrapper">
-                           
-                            
-                            <p class="intro-subtitle">清末盐商汪定贵私宅 · 徽派建筑瑰宝</p>
-                        </div>
-                        
+                        <p class="intro-subtitle">清末盐商汪定贵私宅 · 徽派建筑瑰宝</p>
                         <div class="intro-card">
                             <p class="intro-text">
                                 承志堂坐落于安徽省黟县宏村，始建于清咸丰五年（1855年），是清末大盐商汪定贵的私家宅邸。 
@@ -44,11 +49,10 @@
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- 右侧模型容器（原图片已被替换） -->
                 <div class="intro-image-section">
-                    <div class="intro-floating-image-wrapper">
-                        <img src="../pic/背景/插图3.png" alt="承志堂主视觉（抠图）" class="intro-floating-img">
-                    </div>
+                    <div id="model-container" class="intro-model-container"></div>
                 </div>
             </div>
         </div>
@@ -56,7 +60,7 @@
         <!-- 第三页：布局 -->
         <div class="page-section" data-page="3" style="background-image: url('../pic/背景/空.png');">
             <div class="layout-page-content">
-                <h2 class="layout-title">承志堂 · 空间布局</h2>
+                <h2 class="layout-title">承志堂布局推演</h2>
                 <div class="layout-sections">
                     <!-- 第一部分：回字型基础 -->
                     <div class="layout-section">
@@ -100,7 +104,7 @@
                     <!-- 第四部分：附加元素 -->
                     <div class="layout-section">
                         <div class="layout-image-wrapper">
-                            <img src="../pic/布局/H型.png" alt="附加元素" class="layout-image">
+                            <img src="../pic/背景/插图3.png" alt="附加元素" class="layout-image">
                         </div>
                         <div class="layout-text">
                             <h3 class="layout-section-title">附加元素</h3>
@@ -132,6 +136,6 @@
     <video id="cameraVideo" style="position: fixed; top: -1000px; left: -1000px; width: 1px; height: 1px;"></video>
     <canvas id="photoCanvas" style="position: fixed; top: -1000px; left: -1000px;"></canvas>
     
-    <script src="../js/index.js"></script>
+    <script type="module" src="../js/index.js"></script>
 </body>
 </html>

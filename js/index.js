@@ -1,30 +1,26 @@
 // ========== 承志堂 · 完整交互逻辑 ==========
-// 添加状态保存功能，支持从子页面返回时恢复弹窗状态
-// 适配背景图宽度100%、高度自适应，标记点跟随背景
+// 新增：简介页右侧 3D 模型（可旋转）
+import * as THREE from 'https://unpkg.com/three@0.128.0/build/three.module.js';
+import { OrbitControls } from 'https://unpkg.com/three@0.128.0/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'https://unpkg.com/three@0.128.0/examples/jsm/loaders/GLTFLoader.js';
 
+// ---------- 原有配置数据（保持不变）----------
 const pageMarkers = {
-    1: [
-        // 第一页：只有图片，无标记点
-    ],
-    2: [
-        // 第二页：简介页面，无标记点
-    ],
-    3: [
-        // 第三页：布局页面，无标记点
-    ],
+    1: [],
+    2: [],
+    3: [],
     4: [
-        // 第四页：标记点页面
-        { id: "fotang", name: "佛堂", left: "37%", top: "81%", icon: "../pic/图标/佛.png" },
-        { id: "yutang", name: "鱼塘", left: "33%", top: "86%", icon: "../pic/图标/鱼塘.png" },
-        { id: "waiyuan", name: "外院", left: "52%", top: "90%", icon: "../pic/图标/外院.png" },
-        { id: "tianjing", name: "天井", left: "51%", top: "73.5%", icon: "../pic/图标/天井.png" },
-        { id: "yimen", name: "仪门", left: "46%", top: "77%", icon: "../pic/图标/仪门.png" },
-        { id: "shufang", name: "书房", left: "66%", top: "85%", icon: "../pic/图标/书房.png" },
-        { id: "tunyunxuan", name: "吞云轩", left: "57%", top: "63%", icon: "../pic/图标/毒品.png" },
-        { id: "zhengtang", name: "正厅", left: "47%", top: "67%", icon: "../pic/图标/正厅.png" },
-        { id: "houting", name: "后厅", left: "47%", top: "55%", icon: "../pic/图标/后厅.png" },
-        { id: "paishange", name: "排山阁", left: "59%", top: "56%", icon: "../pic/图标/麻将.png" },
-        { id: "wangdinggui", name: "汪定贵", left: "91%", top: "77%", icon: "../pic/图标/汪.png" },
+        { id: "fotang", name: "佛堂", left: "37%", top: "62%", icon: "../pic/图标/佛.png" },
+        { id: "yutang", name: "鱼塘", left: "33%", top: "72%", icon: "../pic/图标/鱼塘.png" },
+        { id: "waiyuan", name: "外院", left: "52%", top: "85%", icon: "../pic/图标/外院.png" },
+        { id: "tianjing", name: "天井", left: "52%", top: "44.5%", icon: "../pic/图标/天井.png" },
+        { id: "yimen", name: "仪门", left: "46%", top: "55%", icon: "../pic/图标/仪门.png" },
+        { id: "shufang", name: "书房", left: "66%", top: "68%", icon: "../pic/图标/书房.png" },
+        { id: "tunyunxuan", name: "吞云轩", left: "57%", top: "27%", icon: "../pic/图标/毒品.png" },
+        { id: "zhengtang", name: "正厅", left: "46%", top: "37%", icon: "../pic/图标/正厅.png" },
+        { id: "houting", name: "后厅", left: "46%", top: "15%", icon: "../pic/图标/后厅.png" },
+        { id: "paishange", name: "排山阁", left: "59%", top: "12%", icon: "../pic/图标/麻将.png" },
+        { id: "wangdinggui", name: "汪定贵", left: "91%", top: "57%", icon: "../pic/图标/汪.png" },
         { id: "yunyou", name: "云游", left: "5%", top: "85%", icon: "../pic/图标/云游.png", className: "large-marker", url: "../html/穿越云游.html" }
     ]
 };
@@ -97,41 +93,21 @@ const popupConfig = {
     paishange: {
         image: "../pic/标记/排山阁.jpg",
         text: "排山阁：当时吸食鸦片的主要场所，现为历史警示展区。",
-        subMarkers: [],
-        hasFunButton: true
+        subMarkers: [
+            { text: "麻将", url: "../html/麻将.html", left: "35%", top: "55%" }
+        ]
     },
     wangdinggui: {
         text: `
             <div style="text-align:left; padding:10px;">
                 <h3 style="color:#b47c48; margin-bottom:15px; font-size:1.4rem;">汪定贵 · 徽商巨贾</h3>
-                
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
-                    <strong>汪定贵</strong>（1804-1875），字静斋，安徽黟县宏村人。清代著名徽商，承志堂建造者。早年家境贫寒，赴江西景德镇经营瓷器生意，凭借诚信经营和敏锐商业眼光，逐步积累财富。后转营盐业、典当业，生意遍布江南各地，成为当地首富。
-                </p>
-                
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
-                    <strong>承志堂兴建：</strong>咸丰五年（1855年），汪定贵耗资白银60万两，在家乡宏村修建承志堂。整座建筑占地约2100平方米，建筑面积超过3000平方米，拥有厅堂、厢房、回廊及花园共60余间。建筑采用“前堂后寝”的经典布局，融合徽派建筑精华，被誉为“民间故宫”。
-                </p>
-                
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
-                    <strong>商业成就：</strong>汪定贵在盐业和典当业取得巨大成功，其商业网络覆盖安徽、江西、江苏、浙江等地。他注重诚信经营，与各地商贾建立良好关系，生意兴隆。同时，他积极投身公益事业，捐资助学、修桥铺路，造福乡里。
-                </p>
-                
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
-                    <strong>社会地位：</strong>汪定贵通过捐资获得二品顶戴，成为朝廷命官，实现“以商入仕，以仕护商”的徽商理想。这一身份既提升了其社会地位，也为商业发展提供了政治保护。尽管身居高位，他始终心系故土，将大部分财富用于家乡建设。
-                </p>
-                
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
-                    <strong>建筑艺术：</strong>承志堂内部装饰极为精美，尤以“三雕”艺术著称——木雕、砖雕、石雕。前厅横梁上的“唐肃宗宴官图”、后厅的“百子闹元宵”等木雕作品，人物神态惟妙惟肖，层次分明，堪称清代徽雕的巅峰之作。全宅木雕构件多达1400余件，每一处都凝聚着古代匠人的智慧与心血。
-                </p>
-                
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;">
-                    <strong>历史意义：</strong>承志堂不仅是汪定贵个人财富的象征，更是徽商文化和徽派建筑的杰出代表。1988年，承志堂被列为全国重点文物保护单位，如今已成为研究徽州社会经济与建筑文化的珍贵标本。汪定贵的故事，也成为了徽商精神的生动写照。
-                </p>
-                
-                <p style="line-height:1.6; font-style:italic; border-top:1px dashed #cbb27e; padding-top:12px; margin-top:15px; color:#8b6f4c;">
-                    “以商入仕，以仕护商” —— 汪定贵捐资得二品顶戴，却始终心系故土，将徽商精神融入宅院每一处雕刻。
-                </p>
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>汪定贵</strong>（1804-1875），字静斋，安徽黟县宏村人。清代著名徽商，承志堂建造者。早年家境贫寒，赴江西景德镇经营瓷器生意，凭借诚信经营和敏锐商业眼光，逐步积累财富。后转营盐业、典当业，生意遍布江南各地，成为当地首富。</p>
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>承志堂兴建：</strong>咸丰五年（1855年），汪定贵耗资白银60万两，在家乡宏村修建承志堂。整座建筑占地约2100平方米，建筑面积超过3000平方米，拥有厅堂、厢房、回廊及花园共60余间。建筑采用“前堂后寝”的经典布局，融合徽派建筑精华，被誉为“民间故宫”。</p>
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>商业成就：</strong>汪定贵在盐业和典当业取得巨大成功，其商业网络覆盖安徽、江西、江苏、浙江等地。他注重诚信经营，与各地商贾建立良好关系，生意兴隆。同时，他积极投身公益事业，捐资助学、修桥铺路，造福乡里。</p>
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>社会地位：</strong>汪定贵通过捐资获得二品顶戴，成为朝廷命官，实现“以商入仕，以仕护商”的徽商理想。这一身份既提升了其社会地位，也为商业发展提供了政治保护。尽管身居高位，他始终心系故土，将大部分财富用于家乡建设。</p>
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>建筑艺术：</strong>承志堂内部装饰极为精美，尤以“三雕”艺术著称——木雕、砖雕、石雕。前厅横梁上的“唐肃宗宴官图”、后厅的“百子闹元宵”等木雕作品，人物神态惟妙惟肖，层次分明，堪称清代徽雕的巅峰之作。全宅木雕构件多达1400余件，每一处都凝聚着古代匠人的智慧与心血。</p>
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>历史意义：</strong>承志堂不仅是汪定贵个人财富的象征，更是徽商文化和徽派建筑的杰出代表。1988年，承志堂被列为全国重点文物保护单位，如今已成为研究徽州社会经济与建筑文化的珍贵标本。汪定贵的故事，也成为了徽商精神的生动写照。</p>
+                <p style="line-height:1.6; font-style:italic; border-top:1px dashed #cbb27e; padding-top:12px; margin-top:15px; color:#8b6f4c;">“以商入仕，以仕护商” —— 汪定贵捐资得二品顶戴，却始终心系故土，将徽商精神融入宅院每一处雕刻。</p>
             </div>
         `,
         subMarkers: []
@@ -150,7 +126,7 @@ const popupConfig = {
         image: "../pic/标记/布局.jpg",
         text: "布局：承志堂采用典型的徽派建筑布局，九天井、三进院落。",
         subMarkers: []
-    },
+    }
 };
 
 const quizQuestions = [
@@ -159,12 +135,9 @@ const quizQuestions = [
     { question: "如果你是地位极高的人（如皇帝），你将从哪个门进入？", options: ["左门", "右门", "中门"], correct: "中门", feedback: "✅ 答对！中门为至尊之门。\n\n 知识点：仪门是古代建筑中体现礼仪等级的重要标志，左文右武，中门仅供帝王或重要贵宾通行，体现了严格的封建礼制。" }
 ];
 
+// ---------- 全局变量 ----------
 let quizStep = 0;
 let currentQuizData = null;
-
-const markersLayer = document.getElementById('markersLayer');
-
-// 页面切换变量
 let currentPage = 1;
 const totalPages = 4;
 const modalOverlay = document.getElementById('modalOverlay');
@@ -173,7 +146,7 @@ const modalCloseBtn = document.getElementById('modalCloseBtn');
 const cameraVideo = document.getElementById('cameraVideo');
 const photoCanvas = document.getElementById('photoCanvas');
 
-// 页面位置保存和恢复
+// ---------- 页面切换相关函数 ----------
 function saveCurrentPage() {
     localStorage.setItem('chengzhi_current_page', currentPage);
 }
@@ -188,36 +161,6 @@ function restoreCurrentPage() {
         }
         localStorage.removeItem('chengzhi_current_page');
     }
-}
-
-function saveModalState(modalType) {
-    if (modalType) {
-        localStorage.setItem('chengzhi_modal_type', modalType);
-        localStorage.setItem('chengzhi_modal_timestamp', Date.now());
-    } else {
-        localStorage.removeItem('chengzhi_modal_type');
-    }
-}
-
-function restoreModalState() {
-    const savedType = localStorage.getItem('chengzhi_modal_type');
-    if (savedType && popupConfig[savedType]) {
-        setTimeout(() => {
-            openModal(savedType);
-            localStorage.removeItem('chengzhi_modal_type');
-        }, 300);
-        return true;
-    }
-    return false;
-}
-
-function checkReturnFromChild() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const isReturn = urlParams.get('return');
-    if (isReturn === 'true') {
-        return restoreModalState();
-    }
-    return false;
 }
 
 function updatePagePosition() {
@@ -241,8 +184,48 @@ function goToPage(page) {
     }
 }
 
+function initPages() {
+    updatePagePosition();
+    document.body.style.overflowY = 'scroll';
+    
+    let isScrolling = false;
+    let scrollTimeout = null;
+    
+    document.addEventListener('wheel', (e) => {
+        if (isScrolling) {
+            e.preventDefault();
+            return;
+        }
+        const delta = e.deltaY;
+        const scrollDirection = delta > 0 ? 1 : -1;
+        if (scrollTimeout) clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+            isScrolling = true;
+            if (scrollDirection > 0) goToPage(currentPage + 1);
+            else goToPage(currentPage - 1);
+            setTimeout(() => { isScrolling = false; }, 600);
+        }, 50);
+        e.preventDefault();
+    }, { passive: false });
+    
+    document.addEventListener('keydown', (e) => {
+        if (isScrolling) return;
+        if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            isScrolling = true;
+            goToPage(currentPage - 1);
+            setTimeout(() => { isScrolling = false; }, 600);
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            isScrolling = true;
+            goToPage(currentPage + 1);
+            setTimeout(() => { isScrolling = false; }, 600);
+        }
+    });
+}
+
+// ---------- 标记点初始化 ----------
 function initMarkers() {
-    // 为每个页面渲染标记点
     for (let page = 1; page <= totalPages; page++) {
         const pageMarkersEl = document.querySelector(`.page-markers[data-page="${page}"]`);
         if (pageMarkersEl) {
@@ -251,30 +234,20 @@ function initMarkers() {
             markers.forEach(marker => {
                 const markerEl = document.createElement('div');
                 markerEl.className = 'map-marker';
-                if (marker.id === 'wangdinggui') {
-                    markerEl.classList.add('wang-marker');
-                }
-                if (marker.className) {
-                    markerEl.classList.add(marker.className);
-                }
+                if (marker.id === 'wangdinggui') markerEl.classList.add('wang-marker');
+                if (marker.className) markerEl.classList.add(marker.className);
                 markerEl.style.left = marker.left;
                 markerEl.style.top = marker.top;
-                if (marker.icon) {
-                    markerEl.style.backgroundImage = `url('${marker.icon}')`;
-                }
+                if (marker.icon) markerEl.style.backgroundImage = `url('${marker.icon}')`;
                 markerEl.setAttribute('data-id', marker.id);
                 markerEl.addEventListener('click', (e) => {
                     e.stopPropagation();
                     if (marker.url) {
                         if (marker.url === '#') {
-                            // 特殊处理：简介和布局按钮跳转到对应页面
-                            if (marker.id === 'jianjie') {
-                                goToPage(2);
-                            } else if (marker.id === 'buju') {
-                                goToPage(3);
-                            }
+                            if (marker.id === 'jianjie') goToPage(2);
+                            else if (marker.id === 'buju') goToPage(3);
                         } else {
-                            saveCurrentPage();  // 保存当前页面
+                            saveCurrentPage();
                             localStorage.setItem('chengzhi_scroll_top', window.pageYOffset || document.documentElement.scrollTop);
                             window.location.href = marker.url;
                         }
@@ -288,13 +261,39 @@ function initMarkers() {
     }
 }
 
+// ---------- 弹窗相关 ----------
+function saveModalState(modalType) {
+    if (modalType) {
+        localStorage.setItem('chengzhi_modal_type', modalType);
+        localStorage.setItem('chengzhi_modal_timestamp', Date.now());
+    } else {
+        localStorage.removeItem('chengzhi_modal_type');
+    }
+}
+
+function restoreModalState() {
+    const savedType = localStorage.getItem('chengzhi_modal_type');
+    if (savedType && popupConfig[savedType]) {
+        setTimeout(() => {
+            openModal(savedType);
+            localStorage.removeItem('chengzhi_modal_type');
+        }, 300);
+        return true;
+    }
+    return false;
+}
+
+function checkReturnFromChild() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('return') === 'true') return restoreModalState();
+    return false;
+}
+
 function openModal(type) {
     const config = popupConfig[type];
     if (!config) return;
-
     saveModalState(type);
-    saveCurrentPage();  // 保存当前页面
-
+    saveCurrentPage();
     if (type === 'yimen') {
         quizStep = 0;
         currentQuizData = { type, config };
@@ -310,70 +309,8 @@ function closeModal() {
     saveModalState(null);
     setTimeout(() => {
         modalContentDiv.innerHTML = '';
-        restoreCurrentPage();  // 恢复页面位置
+        restoreCurrentPage();
     }, 300);
-}
-
-function showMarkerPopup(marker, image, text) {
-    if (!image && !text) return;
-    
-    const existingPopup = document.querySelector('.marker-popup');
-    if (existingPopup) {
-        existingPopup.remove();
-    }
-    
-    const popup = document.createElement('div');
-    popup.className = 'marker-popup';
-    
-    let content = '';
-    if (image) {
-        content += `<img src="${image}" alt="图片">`;
-    }
-    if (text) {
-        content += `<div class="marker-popup-text">${text}</div>`;
-    }
-    
-    content += `<button class="marker-popup-close">&times;</button>`;
-    
-    popup.innerHTML = content;
-    
-    const markerRect = marker.getBoundingClientRect();
-    const modalImageContainer = document.querySelector('.modal-image-container');
-    
-    if (modalImageContainer) {
-        modalImageContainer.appendChild(popup);
-        
-        let left = markerRect.left - modalImageContainer.getBoundingClientRect().left;
-        let top = markerRect.top - modalImageContainer.getBoundingClientRect().top;
-        
-        if (left + 300 > modalImageContainer.offsetWidth) {
-            left = left - 300;
-        } else {
-            left = left + 40;
-        }
-        
-        if (top + 200 > modalImageContainer.offsetHeight) {
-            top = top - 200;
-        } else {
-            top = top - 50;
-        }
-        
-        popup.style.left = left + 'px';
-        popup.style.top = top + 'px';
-    }
-    
-    const closeBtn = popup.querySelector('.marker-popup-close');
-    closeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        popup.remove();
-    });
-    
-    document.addEventListener('click', function closePopup(e) {
-        if (!popup.contains(e.target) && !marker.contains(e.target)) {
-            popup.remove();
-            document.removeEventListener('click', closePopup);
-        }
-    });
 }
 
 function renderNormalPopup(config, type) {
@@ -390,12 +327,10 @@ function renderNormalPopup(config, type) {
             `;
         });
     }
-
     let funButtonHtml = '';
     if (config.hasFunButton && type === 'paishange') {
         funButtonHtml = `<button class="fun-button" id="funPhotoBtn"> 趣味合影 · 穿越时光</button>`;
     }
-
     let imageHtml = '';
     if (config.image) {
         imageHtml = `
@@ -405,32 +340,24 @@ function renderNormalPopup(config, type) {
             </div>
         `;
     }
-
-    const html = `
-        ${imageHtml}
-        <div class="modal-text">${config.text}</div>
-        ${funButtonHtml}
-    `;
-
+    const html = `${imageHtml}<div class="modal-text">${config.text}</div>${funButtonHtml}`;
     modalContentDiv.innerHTML = html;
-
+    
     document.querySelectorAll('.image-marker').forEach(el => {
-    el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const url = el.getAttribute('data-url');
-        const image = el.getAttribute('data-image');
-        const popupText = el.getAttribute('data-popup-text');
-        
-        if (url && url.startsWith('#')) {
-            showMarkerPopup(el, image, popupText);
-        } else if (url && url !== '#') {
-            saveCurrentPage();  // 保存当前页面
-            localStorage.setItem('chengzhi_scroll_top', window.pageYOffset);
-            window.location.href = url;
-        }
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const url = el.getAttribute('data-url');
+            const image = el.getAttribute('data-image');
+            const popupText = el.getAttribute('data-popup-text');
+            if (url && url.startsWith('#')) {
+                showMarkerPopup(el, image, popupText);
+            } else if (url && url !== '#') {
+                saveCurrentPage();
+                localStorage.setItem('chengzhi_scroll_top', window.pageYOffset);
+                window.location.href = url;
+            }
+        });
     });
-});
-
     if (config.hasFunButton && type === 'paishange') {
         const funBtn = document.getElementById('funPhotoBtn');
         if (funBtn) funBtn.addEventListener('click', startCameraAndPhoto);
@@ -450,13 +377,11 @@ function renderQuiz() {
         document.getElementById('closeQuizBtn')?.addEventListener('click', closeModal);
         return;
     }
-
     const q = quizQuestions[quizStep];
     let optionsHtml = '';
     q.options.forEach(opt => {
         optionsHtml += `<div class="quiz-option" data-option="${opt}">${opt}</div>`;
     });
-
     const html = `
         <div class="modal-image-container">
             <img class="modal-image" src="${currentQuizData.config.image}" alt="仪门">
@@ -465,9 +390,7 @@ function renderQuiz() {
         <div class="quiz-feedback" id="quizFeedback"></div>
         <div class="sub-markers-area" style="justify-content:center; gap:15px;">${optionsHtml}</div>
     `;
-
     modalContentDiv.innerHTML = html;
-
     document.querySelectorAll('.quiz-option').forEach(opt => {
         opt.addEventListener('click', (e) => {
             const selected = opt.getAttribute('data-option');
@@ -483,45 +406,41 @@ function renderQuiz() {
     });
 }
 
-async function startCameraAndPhoto() {
-    try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        cameraVideo.srcObject = stream;
-        cameraVideo.style.position = 'fixed';
-        cameraVideo.style.top = '10%';
-        cameraVideo.style.left = '10%';
-        cameraVideo.style.width = '80%';
-        cameraVideo.style.height = 'auto';
-        cameraVideo.style.zIndex = '2000';
-        cameraVideo.style.border = '4px solid #c6a16e';
-        cameraVideo.style.borderRadius = '20px';
-        cameraVideo.style.boxShadow = '0 20px 40px rgba(0,0,0,0.5)';
-        cameraVideo.play();
-
-        const takePhoto = confirm('📸 点击确定拍摄趣味合影（排山阁主题），照片将添加水墨滤镜并保存');
-        if (takePhoto) {
-            const ctx = photoCanvas.getContext('2d');
-            photoCanvas.width = cameraVideo.videoWidth;
-            photoCanvas.height = cameraVideo.videoHeight;
-            ctx.drawImage(cameraVideo, 0, 0, photoCanvas.width, photoCanvas.height);
-            ctx.fillStyle = 'rgba(180, 140, 100, 0.25)';
-            ctx.fillRect(0, 0, photoCanvas.width, photoCanvas.height);
-            ctx.font = `bold ${photoCanvas.width * 0.05}px 'Noto Serif SC'`;
-            ctx.fillStyle = '#8b5a2b';
-            ctx.fillText('我在承志堂·排山阁', 20, photoCanvas.height - 30);
-
-            const photoDataUrl = photoCanvas.toDataURL('image/png');
-            const downloadLink = document.createElement('a');
-            downloadLink.download = '承志堂_趣味合影.png';
-            downloadLink.href = photoDataUrl;
-            downloadLink.click();
-            alert('合影已保存！');
-        }
-        stream.getTracks().forEach(track => track.stop());
-        cameraVideo.style.top = '-1000px';
-    } catch (err) {
-        alert('无法访问摄像头，请检查权限。\n' + err.message);
+function showMarkerPopup(marker, image, text) {
+    if (!image && !text) return;
+    const existingPopup = document.querySelector('.marker-popup');
+    if (existingPopup) existingPopup.remove();
+    const popup = document.createElement('div');
+    popup.className = 'marker-popup';
+    let content = '';
+    if (image) content += `<img src="${image}" alt="图片">`;
+    if (text) content += `<div class="marker-popup-text">${text}</div>`;
+    content += `<button class="marker-popup-close">&times;</button>`;
+    popup.innerHTML = content;
+    const markerRect = marker.getBoundingClientRect();
+    const modalImageContainer = document.querySelector('.modal-image-container');
+    if (modalImageContainer) {
+        modalImageContainer.appendChild(popup);
+        let left = markerRect.left - modalImageContainer.getBoundingClientRect().left;
+        let top = markerRect.top - modalImageContainer.getBoundingClientRect().top;
+        if (left + 300 > modalImageContainer.offsetWidth) left = left - 300;
+        else left = left + 40;
+        if (top + 200 > modalImageContainer.offsetHeight) top = top - 200;
+        else top = top - 50;
+        popup.style.left = left + 'px';
+        popup.style.top = top + 'px';
     }
+    const closeBtn = popup.querySelector('.marker-popup-close');
+    closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        popup.remove();
+    });
+    document.addEventListener('click', function closePopup(e) {
+        if (!popup.contains(e.target) && !marker.contains(e.target)) {
+            popup.remove();
+            document.removeEventListener('click', closePopup);
+        }
+    });
 }
 
 modalOverlay.addEventListener('click', (e) => {
@@ -529,85 +448,128 @@ modalOverlay.addEventListener('click', (e) => {
 });
 modalCloseBtn.addEventListener('click', closeModal);
 
-function initPages() {
-    updatePagePosition();
-    
-    // 确保页面始终有滚动条空间，防止滚动条消失导致页面晃动
-    document.body.style.overflowY = 'scroll';
-    
-    // 监听鼠标滚轮
-    let isScrolling = false;
-    let scrollTimeout = null;
-    
-    document.addEventListener('wheel', (e) => {
-        if (isScrolling) {
-            e.preventDefault();
+// ---------- 新增：3D 模型初始化（带尺寸等待和 fallback）----------
+function init3DModel() {
+    const container = document.getElementById('model-container');
+    if (!container) {
+        console.error('未找到模型容器 #model-container');
+        return;
+    }
+
+    function startWhenVisible() {
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+        if (width === 0 || height === 0) {
+            setTimeout(startWhenVisible, 100);
             return;
         }
+        startThree(width, height);
+    }
+
+    function startThree(width, height) {
+        const scene = new THREE.Scene();
+        scene.background = null; // 透明背景
+
+        const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+        camera.position.set(0, 1, 3);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(width, height);
+        container.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.rotateSpeed = 1.0;
+        controls.zoomSpeed = 1.2;
+        controls.enableZoom = true;
+        controls.enablePan = false;
+        controls.target.set(0, 0.5, 0);
         
-        const delta = e.deltaY;
-        const scrollDirection = delta > 0 ? 1 : -1;
-        
-        // 清除之前的超时
-        if (scrollTimeout) {
-            clearTimeout(scrollTimeout);
-        }
-        
-        // 设置新的超时，延迟执行页面切换
-        scrollTimeout = setTimeout(() => {
-            isScrolling = true;
-            
-            if (scrollDirection > 0) {
-                goToPage(currentPage + 1);
-            } else {
-                goToPage(currentPage - 1);
+        // 限制垂直角度：只能水平旋转（禁止上下翻转）
+        controls.maxPolarAngle = Math.PI / 2;   // 限制最大俯角为水平
+        controls.minPolarAngle = 0;             // 限制最小俯角为水平（实际可由相机初始位置决定）
+
+        // 光源
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+        dirLight.position.set(2, 5, 3);
+        scene.add(dirLight);
+        const backLight = new THREE.DirectionalLight(0xccaa88, 0.5);
+        backLight.position.set(-2, 1, -3);
+        scene.add(backLight);
+
+        // 可选：网格地面（调整透明度，几乎不可见，仅用于参考空间）
+        const gridHelper = new THREE.GridHelper(5, 20, 0xccaa88, 0xddbb99);
+        gridHelper.position.y = -0.8;
+        gridHelper.material.transparent = true;
+        gridHelper.material.opacity = 0.05;   // 更透明，减少存在感
+        scene.add(gridHelper);
+
+        let model = null;
+        const loader = new GLTFLoader();
+        const modelUrl = '../module/承志堂.glb';  // 请确认路径
+        loader.load(modelUrl,
+            (gltf) => {
+                model = gltf.scene;
+                // 自动缩放模型（增大缩放比例使模型更大）
+                const box = new THREE.Box3().setFromObject(model);
+                const center = box.getCenter(new THREE.Vector3());
+                const size = box.getSize(new THREE.Vector3());
+                const maxDim = Math.max(size.x, size.y, size.z);
+                const scale = 2.5 / maxDim;      // 原为 1.2，改为 1.8，模型更大
+                model.scale.set(scale, scale, scale);
+                model.position.set(-center.x * scale, -center.y * scale + 5, -center.z * scale);
+                scene.add(model);
+            },
+            undefined,
+            (error) => {
+                console.error('模型加载失败:', error);
+                // 加载失败时显示一个立方体占位
+                const geometry = new THREE.BoxGeometry(1, 1, 1);
+                const material = new THREE.MeshStandardMaterial({ color: 0xb47c48 });
+                const fallback = new THREE.Mesh(geometry, material);
+                fallback.position.y = 0.5;
+                scene.add(fallback);
+                model = fallback;
             }
-            
-            setTimeout(() => {
-                isScrolling = false;
-            }, 600);
-        }, 50);
-        
-        e.preventDefault();
-    }, { passive: false });
-    
-    // 监听键盘
-    document.addEventListener('keydown', (e) => {
-        if (isScrolling) return;
-        
-        if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            isScrolling = true;
-            goToPage(currentPage - 1);
-            setTimeout(() => {
-                isScrolling = false;
-            }, 600);
-        } else if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            isScrolling = true;
-            goToPage(currentPage + 1);
-            setTimeout(() => {
-                isScrolling = false;
-            }, 600);
+        );
+
+        let time = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.02;
+            if (model) {
+                model.position.y = Math.sin(time) * 0.05; // 上下浮动
+            }
+            controls.update();
+            renderer.render(scene, camera);
         }
-    });
+        animate();
+
+        window.addEventListener('resize', () => {
+            const newWidth = container.clientWidth;
+            const newHeight = container.clientHeight;
+            camera.aspect = newWidth / newHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(newWidth, newHeight);
+        });
+    }
+
+    startWhenVisible();
 }
 
+// ---------- 页面加载入口 ----------
 function onPageLoad() {
     initMarkers();
     initPages();
-    
-    // 恢复保存的页面位置
+    init3DModel();          // 新增：启动3D模型
     restoreCurrentPage();
-    
-    // 检查是否从子页面返回，恢复弹窗状态
     const restored = checkReturnFromChild();
-    if (!restored) {
-        restoreModalState();
-    }
+    if (!restored) restoreModalState();
 }
 
-// 初始化
 onPageLoad();
-
 console.log('承志堂 · 四页布局已初始化，支持鼠标滚轮和键盘上下箭头切换页面');
