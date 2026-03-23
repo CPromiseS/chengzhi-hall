@@ -33,12 +33,13 @@ body {
 .container {
     max-width: 1200px;
     width: 100%;
-    background: rgba(245, 235, 200, 0.7);
+    background: rgba(245, 235, 200, 0);
     border-radius: 4rem 2rem 4rem 2rem;
     box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3), inset 0 1px 4px rgba(255, 255, 200, 0.8);
     backdrop-filter: blur(2px);
     padding: 1.5rem 2rem 2rem;
     transition: all 0.2s;
+       margin-top: 10rem;
 }
 
 /* 卷轴头饰 */
@@ -170,7 +171,7 @@ body {
 
 /* 卡片区 */
 .cards-area {
-    background: rgba(230, 210, 160, 0.5);
+    background: rgba(199, 186, 152, 0.934);
     border-radius: 48px;
     padding: 1rem 1.5rem;
     margin-bottom: 1.8rem;
