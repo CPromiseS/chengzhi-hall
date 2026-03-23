@@ -465,16 +465,17 @@ body::-webkit-scrollbar-thumb {
 /* 第二页：简介页面样式 */
 .intro-page-content {
     position: relative;
-    height: 100%;
+    height: 80%;
     display: flex;
     align-items: center;
-    padding: 2rem;
+    padding: 1rem;
     z-index: 5;
+    margin-top: 8rem;
 }
 
 .intro-text-section {
     flex: 1.2;
-    padding: 2rem;
+    padding:1rem;
     max-width: 600px;
 }
 
@@ -492,7 +493,7 @@ body::-webkit-scrollbar-thumb {
     color: #7a4a2a;
     letter-spacing: 2px;
     line-height: 1.2;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.2rem;
 }
 
 .intro-title-underline {
@@ -510,13 +511,13 @@ body::-webkit-scrollbar-thumb {
     letter-spacing: 1px;
     text-transform: uppercase;
     opacity: 0.8;
-    margin-bottom: 2rem;
+    margin-bottom: 0.6rem;
 }
 
 .intro-card {
     background: rgba(255, 251, 245, 0.8);
     border-radius: 24px;
-    padding: 1.5rem;
+    padding: 1rem;
     border: 1px solid rgba(210, 170, 120, 0.2);
 }
 
@@ -524,7 +525,7 @@ body::-webkit-scrollbar-thumb {
     font-size: 1.1rem;
     line-height: 1.6;
     color: #3a2c21;
-    margin-bottom: 1.2rem;
+    margin-bottom: 0.8rem;
     text-align: justify;
 }
 
@@ -544,8 +545,8 @@ body::-webkit-scrollbar-thumb {
 }
 
 .intro-floating-image-wrapper {
-    width: 80%;
-    max-width: 400px;
+    width: 90%;
+    max-width: 500px;
     animation: floatImage 5s ease-in-out infinite;
 }
 
