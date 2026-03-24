@@ -649,7 +649,7 @@ body::-webkit-scrollbar-thumb {
 .layout-title {
     font-size: 3rem;
     font-weight: 600;
-    color: #7a4a2a;
+    color: #ffffff;
     margin-bottom: 10rem;
     text-align: center;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
@@ -730,8 +730,8 @@ body::-webkit-scrollbar-thumb {
     font-size: 56px;
     font-weight: bold;
     line-height: 1;
-    color: #7a4a2a;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 8px rgba(180,124,72,0.6);
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 8px rgba(232, 213, 194, 0.6);
     display: inline-block;
     animation: inkFlow 2s ease-in-out infinite;
     filter: drop-shadow(0 0 4px rgba(180, 124, 72, 0.5));
