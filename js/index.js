@@ -17,13 +17,13 @@ const pageMarkers = {
         { id: "yutang", name: "鱼塘", left: "33%", top: "65%", icon: "../pic/图标/鱼塘.png" },
         { id: "waiyuan", name: "外院", left: "52%", top: "85%", icon: "../pic/图标/外院.png" },
         { id: "tianjing", name: "天井", left: "52%", top: "44.5%", icon: "../pic/图标/天井.png" },
-        { id: "yimen", name: "仪门", left: "48%", top: "55%", icon: "../pic/图标/仪门.png" },
+        { id: "yimen", name: "仪门", left: "47%", top: "54%", icon: "../pic/图标/仪门.png" },
         { id: "shufang", name: "书房", left: "64%", top: "68%", icon: "../pic/图标/书房.png" },
-        { id: "tunyunxuan", name: "吞云轩", left: "57%", top: "24%", icon: "../pic/图标/毒品.png" },
+        { id: "tunyunxuan", name: "吞云轩", left: "57%", top: "28%", icon: "../pic/图标/毒品.png" },
         { id: "zhengtang", name: "正厅", left: "46%", top: "37%", icon: "../pic/图标/正厅.png" },
         { id: "houting", name: "后厅", left: "46%", top: "13%", icon: "../pic/图标/后厅.png" },
-        { id: "paishange", name: "排山阁", left: "59%", top: "9%", icon: "../pic/图标/麻将.png" },
-        { id: "wangdinggui", name: "汪定贵", left: "90%", top: "25%", icon: "../pic/图标/汪.png" },
+        { id: "paishange", name: "排山阁", left: "59%", top: "14%", icon: "../pic/图标/麻将.png" },
+        { id: "wangdinggui", name: "汪定贵", left: "90%", top: "30%", icon: "../pic/图标/汪.png" },
         { id: "yunyou", name: "云游", left: "5%", top: "85%", icon: "../pic/图标/云游.png", className: "large-marker", url: "../html/穿越云游.html" }
     ]
 };
