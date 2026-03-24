@@ -8,22 +8,22 @@ import { GLTFLoader } from 'https://unpkg.com/three@0.128.0/examples/jsm/loaders
 const pageMarkers = {
     1: [],
     2: [
-        { id: "shuju", name: "数据", left: "98%", top: "10%", icon: "../pic/图标/布局.png", className: "large-marker", url: "../html/数据.html" }
+        { id: "shuju", name: "数据", left: "98%", top: "10%", icon: "../pic/图标/数据.png", className: "large-marker", url: "../html/数据.html" }
     ],
    
     4: [
        
-        { id: "fotang", name: "佛堂", left: "37%", top: "62%", icon: "../pic/图标/佛.png" },
-        { id: "yutang", name: "鱼塘", left: "33%", top: "72%", icon: "../pic/图标/鱼塘.png" },
+        { id: "fotang", name: "佛堂", left: "37%", top: "63%", icon: "../pic/图标/佛.png" },
+        { id: "yutang", name: "鱼塘", left: "33%", top: "65%", icon: "../pic/图标/鱼塘.png" },
         { id: "waiyuan", name: "外院", left: "52%", top: "85%", icon: "../pic/图标/外院.png" },
         { id: "tianjing", name: "天井", left: "52%", top: "44.5%", icon: "../pic/图标/天井.png" },
-        { id: "yimen", name: "仪门", left: "46%", top: "55%", icon: "../pic/图标/仪门.png" },
-        { id: "shufang", name: "书房", left: "66%", top: "68%", icon: "../pic/图标/书房.png" },
-        { id: "tunyunxuan", name: "吞云轩", left: "57%", top: "27%", icon: "../pic/图标/毒品.png" },
+        { id: "yimen", name: "仪门", left: "48%", top: "55%", icon: "../pic/图标/仪门.png" },
+        { id: "shufang", name: "书房", left: "64%", top: "68%", icon: "../pic/图标/书房.png" },
+        { id: "tunyunxuan", name: "吞云轩", left: "57%", top: "24%", icon: "../pic/图标/毒品.png" },
         { id: "zhengtang", name: "正厅", left: "46%", top: "37%", icon: "../pic/图标/正厅.png" },
-        { id: "houting", name: "后厅", left: "46%", top: "15%", icon: "../pic/图标/后厅.png" },
-        { id: "paishange", name: "排山阁", left: "59%", top: "12%", icon: "../pic/图标/麻将.png" },
-        { id: "wangdinggui", name: "汪定贵", left: "91%", top: "57%", icon: "../pic/图标/汪.png" },
+        { id: "houting", name: "后厅", left: "46%", top: "13%", icon: "../pic/图标/后厅.png" },
+        { id: "paishange", name: "排山阁", left: "59%", top: "9%", icon: "../pic/图标/麻将.png" },
+        { id: "wangdinggui", name: "汪定贵", left: "90%", top: "25%", icon: "../pic/图标/汪.png" },
         { id: "yunyou", name: "云游", left: "5%", top: "85%", icon: "../pic/图标/云游.png", className: "large-marker", url: "../html/穿越云游.html" }
     ]
 };
