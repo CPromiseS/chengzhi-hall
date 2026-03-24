@@ -24,9 +24,8 @@ class ColoringApp {
         // 线稿图片 - 使用更可靠的图片源
         // 请将这三张图片替换为您的实际线稿图片路径
         this.sketchImages = {
-            1: '../pic/涂色游戏/5.png',
-            2: '../pic/涂色游戏/5.png',
-            3: '../pic/涂色游戏/5.png'
+            1: '../pic/涂色游戏/花1.png',
+            2: '../pic/涂色游戏/花2.png',
         };
         this.currentSketch = 1;
         this.sketchImgElement = new Image();

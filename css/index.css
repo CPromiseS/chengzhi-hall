@@ -186,6 +186,8 @@ body::-webkit-scrollbar-thumb {
 
 .modal-container.wang-modal {
     background-image: url('../pic/背景/汪.png');
+    background-size: cover;
+    background-position: center;
 }
 
 .modal-container.normal-modal {

@@ -202,6 +202,35 @@ input[type="range"]::-webkit-slider-thumb {
     justify-content: center;
 }
 
+.original-preview {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    max-width: 150px;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+}
+
+.original-preview h4 {
+    font-size: 0.9rem;
+    color: #5e3a22;
+    margin-bottom: 8px;
+    text-align: center;
+    border-bottom: 1px solid #e9ddc4;
+    padding-bottom: 4px;
+}
+
+.original-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
 .canvas-wrapper {
     position: relative;
     display: flex;
@@ -211,7 +240,7 @@ input[type="range"]::-webkit-slider-thumb {
     max-height: 70vh;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     border-radius: 16px;
-    overflow: auto;
+    overflow: hidden;
     background: #fff;
 }
 
@@ -249,6 +278,13 @@ input[type="range"]::-webkit-slider-thumb {
     }
     .preset-colors {
         grid-template-columns: repeat(8, 1fr);
+    }
+    .original-preview {
+        max-width: 120px;
+        padding: 8px;
+    }
+    .original-preview h4 {
+        font-size: 0.8rem;
     }
 }
 
