@@ -38,16 +38,16 @@ const popupConfig = {
         image: "../pic/标记/鱼塘.jpg",
         text: "鱼塘：连接村里水源，古人通过观察鱼的死活判断是否有人下毒，是重要的安全预警系统。",
         subMarkers: [
-            { text: "美人靠", url: "#meirenkao", left: "30%", top: "45%", image: "../pic//标记/美人靠.jpg", popupText: "美人靠：徽派建筑中的特色构件，又称'美人座'或'飞来椅'。通常设置在天井四周或走廊外侧，栏杆向外倾斜，便于倚靠观赏。美人靠造型优美，雕工精细，是徽派建筑中兼具实用与装饰功能的经典设计。" },
-            { text: "四喜登梅", url: "../html/华容道.html", left: "70%", top: "60%" }
+            { text: "美人靠", url: "#meirenkao", left: "40%", top: "60%", image: "../pic//标记/美人靠.jpg", popupText: "美人靠：徽派建筑中的特色构件，又称'美人座'或'飞来椅'。通常设置在天井四周或走廊外侧，栏杆向外倾斜，便于倚靠观赏。美人靠造型优美，雕工精细，是徽派建筑中兼具实用与装饰功能的经典设计。" },
+            { text: "四喜登梅", url: "../html/华容道.html", left: "80%", top: "40%" }
         ]
     },
     waiyuan: {
         image: "../pic/标记/外院.jpg",
         text: "外院：承志堂的外院空间，彰显徽派建筑的气派。",
         subMarkers: [
-            { text: "马头墙", url: "../html/马头墙.html", left: "25%", top: "35%" },
-            { text: "八字门", url: "#bazimen", left: "65%", top: "55%", popupText: "八字门：徽派建筑中常见的门楼形式，因门框呈八字形向外敞开而得名。八字门造型庄重，寓意'开门纳福'，是徽派建筑中彰显主人身份地位的重要标志。" }
+            { text: "马头墙", url: "../html/马头墙.html", left: "28%", top: "15%" },
+            { text: "八字门", url: "#bazimen", left: "75%", top: "50%", popupText: "八字门：徽派建筑中常见的门楼形式，因门框呈八字形向外敞开而得名。八字门造型庄重，寓意'开门纳福'，是徽派建筑中彰显主人身份地位的重要标志。" }
         ]
     },
     tianjing: {
@@ -67,37 +67,37 @@ const popupConfig = {
         image: "../pic/标记/书房.jpg",
         text: "书房：主人读书习字、会友论道之所，书香门第的象征。",
         subMarkers: [
-            { text: "楹联", url: "../html/楹联.html", left: "55%", top: "40%" }
+            { text: "楹联", url: "../html/楹联.html", left: "55%", top: "50%" }
         ]
     },
     tunyunxuan: {
         image: "../pic/标记/吞云轩.jpg",
         text: "吞云轩：吸鸦片之所，天花板绘制精美，抬头即看花。",
         subMarkers: [
-            { text: "天花藻井", url: "../html/涂色游戏.html", left: "50%", top: "30%" }
+            { text: "抬头看花", url: "../html/涂色游戏.html", left: "70%", top: "15%" }
         ]
     },
     zhengtang: {
         image: "../pic/标记/正厅.jpg",
         text: "正厅：家族议事、婚丧嫁娶的重要场所。",
         subMarkers: [
-            { text: "东瓶西镜", url: "../html/摆放.html", left: "35%", top: "55%" },
-            { text: "木雕", url: "../html/找茬游戏.html", left: "70%", top: "45%" }
+            { text: "东瓶西镜", url: "../html/摆放.html", left: "44%", top: "48%" },
+            { text: "木雕", url: "../html/找茬游戏.html", left: "55%", top: "18%" }
         ]
     },
     houting: {
         image: "../pic/标记/后厅.jpg",
         text: "后厅：长辈起居及接待内亲的场所。",
         subMarkers: [
-            { text: "瓷像", url: "#cixiang", left: "40%", top: "35%", image: "../pic/标记/瓷像.jpg", popupText: "瓷像：福星手捧如意寓意“天官赐福”，禄星身着官服象征“加官进禄”，寿星高额长须代表“长寿安康”。三星齐聚，共同寄托了家族福寿双全、绵延昌盛的美好祝愿。" },
-            { text: "柱础", url: "#zhuchu", left: "65%", top: "60%", image: "../pic/标记/柱础.jpg", popupText: "柱础：古人认为“础”是柱子的根基，将“寿”字刻在柱础上，不仅祝愿在此居住的长辈老人“根基稳固”、健康长寿，也象征着整个家族基业像生了根的柱子一样，屹立不倒，福寿绵长。。" }
+            { text: "瓷像", url: "#cixiang", left: "70%", top: "55%", image: "../pic/标记/瓷像.jpg", popupText: "瓷像：福星手捧如意寓意“天官赐福”，禄星身着官服象征“加官进禄”，寿星高额长须代表“长寿安康”。三星齐聚，共同寄托了家族福寿双全、绵延昌盛的美好祝愿。" },
+            { text: "柱础", url: "#zhuchu", left: "17%", top: "85%", image: "../pic/标记/柱础.jpg", popupText: "柱础：古人认为“础”是柱子的根基，将“寿”字刻在柱础上，不仅祝愿在此居住的长辈老人“根基稳固”、健康长寿，也象征着整个家族基业像生了根的柱子一样，屹立不倒，福寿绵长。。" }
         ]
     },
     paishange: {
         image: "../pic/标记/排山阁.jpg",
-        text: "排山阁：当时吸食鸦片的主要场所，现为历史警示展区。",
+        text: "排山阁：专门用来打麻将的娱乐场所",
         subMarkers: [
-            { text: "麻将", url: "../html/麻将.html", left: "35%", top: "55%" }
+            { text: "麻将", url: "../html/麻将.html", left: "20%", top: "80%" }
         ]
     },
     wangdinggui: {
