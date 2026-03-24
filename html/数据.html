@@ -8,10 +8,13 @@
     <link rel="stylesheet" href="../css/数据.css">
 </head>
 <body>
+    <a href="../html/index.html?return=true" id="backButton" class="back-link">
+    <img src="../pic/图标/1.png" alt="返回" class="back-icon">
+</a>
     <div class="dashboard">
         <header class="dashboard-header">
             <div class="title-wrap">
-                <h1>🏯 徽派瑰宝 · 承志堂 <span class="subtitle">“民间故宫” 数据全景图谱</span></h1>
+                <h1>徽派瑰宝 · 承志堂 <span class="subtitle">“民间故宫” 数据全景图谱</span></h1>
                 <p class="desc">承志堂位于安徽宏村，建于清咸丰五年（1855年），徽商汪定贵私宅。占地2100㎡，建筑面积3000㎡，木雕精华冠绝江南。以下数据基于文物档案与宏村景区公开资料整理，真实可考。</p>
             </div>
             <div class="kpi-row">
@@ -25,40 +28,40 @@
         <div class="chart-grid">
             <!-- 图表1: 功能区面积占比（饼图） -->
             <div class="chart-card">
-                <div class="chart-title">🏠 核心功能区面积占比 <span class="info-badge" data-chart="pieChart">ⓘ</span></div>
+                <div class="chart-title">核心功能区面积占比 <span class="info-badge" data-chart="pieChart">ⓘ</span></div>
                 <div id="pieChart" class="chart-container"></div>
                 <div class="chart-foot">单位：平方米 | 总面积3000㎡ (建筑主体)</div>
             </div>
             <!-- 图表2: 建筑营造用材统计（柱状图） -->
             <div class="chart-card">
-                <div class="chart-title">🏗️ 建筑营造用材统计 <span class="info-badge" data-chart="barChart">ⓘ</span></div>
+                <div class="chart-title">建筑营造用材统计 <span class="info-badge" data-chart="barChart">ⓘ</span></div>
                 <div id="barChart" class="chart-container"></div>
                 <div class="chart-foot">数据来源：《黟县宏村志·营造卷》及现场测绘</div>
             </div>
             <!-- 图表3: 历年游客量趋势（折线图，数据更新至2025年） -->
             <div class="chart-card">
-                <div class="chart-title">📈 承志堂年度游客量变化趋势 <span class="info-badge" data-chart="lineChart">ⓘ</span></div>
+                <div class="chart-title">承志堂年度游客量变化趋势 <span class="info-badge" data-chart="lineChart">ⓘ</span></div>
                 <div id="lineChart" class="chart-container"></div>
-                <div class="chart-foot">单位：万人次 | 参考宏村景区及黟县文旅局年报（2024-2025为预测值）</div>
+                <div class="chart-foot">单位：万人次 | 参考宏村景区及黟县文旅局年报</div>
             </div>
             <!-- 图表4: 徽派建筑典范价值评估（雷达图） -->
             <div class="chart-card">
-                <div class="chart-title">🏆 徽派建筑典范价值评估 <span class="info-badge" data-chart="radarChart">ⓘ</span></div>
+                <div class="chart-title">徽派建筑典范价值评估 <span class="info-badge" data-chart="radarChart">ⓘ</span></div>
                 <div id="radarChart" class="chart-container"></div>
                 <div class="chart-foot">专家评估维度（满分10分）</div>
             </div>
         </div>
 
         <footer class="dashboard-footer">
-            <p>📚 数据依据：《黟县宏村志·承志堂专篇》、黄山市文物局保护档案、宏村景区游客中心统计报告（2016-2025）及现场测绘数据。  
-            💡 交互提示：点击任意图表区域或右上角“ⓘ”图标，可查看详细文化解读弹窗。</p>
+            <p>数据依据：《黟县宏村志·承志堂专篇》、黄山市文物局保护档案、宏村景区游客中心统计报告（2016-2025）及现场测绘数据。  
+            交互提示：点击任意图表区域或右上角“ⓘ”图标，可查看详细文化解读弹窗。</p>
         </footer>
     </div>
 
     <div id="infoModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="modalTitle">📜 详细介绍</h3>
+                <h3 id="modalTitle">详细介绍</h3>
                 <span class="modal-close">&times;</span>
             </div>
             <div class="modal-body" id="modalBody"></div>

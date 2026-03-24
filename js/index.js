@@ -7,9 +7,12 @@ import { GLTFLoader } from 'https://unpkg.com/three@0.128.0/examples/jsm/loaders
 // ---------- 原有配置数据（保持不变）----------
 const pageMarkers = {
     1: [],
-    2: [],
-    3: [],
+    2: [
+        { id: "shuju", name: "数据", left: "98%", top: "10%", icon: "../pic/图标/布局.png", className: "large-marker", url: "../html/数据.html" }
+    ],
+   
     4: [
+       
         { id: "fotang", name: "佛堂", left: "37%", top: "62%", icon: "../pic/图标/佛.png" },
         { id: "yutang", name: "鱼塘", left: "33%", top: "72%", icon: "../pic/图标/鱼塘.png" },
         { id: "waiyuan", name: "外院", left: "52%", top: "85%", icon: "../pic/图标/外院.png" },
@@ -165,10 +168,16 @@ function updatePagePosition() {
         const pageIndex = index + 1;
         if (pageIndex === currentPage) {
             section.style.transform = 'translateY(0)';
+            const markersEl = section.querySelector('.page-markers');
+            if (markersEl) markersEl.style.display = 'block';
         } else if (pageIndex < currentPage) {
             section.style.transform = 'translateY(-100vh)';
+            const markersEl = section.querySelector('.page-markers');
+            if (markersEl) markersEl.style.display = 'none';
         } else {
             section.style.transform = 'translateY(100vh)';
+            const markersEl = section.querySelector('.page-markers');
+            if (markersEl) markersEl.style.display = 'none';
         }
     });
 }

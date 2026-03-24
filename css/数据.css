@@ -7,7 +7,10 @@
 
 body {
     font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', sans-serif;
-    background: #ece8e0;
+    background-image: url('../pic/背景/10.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: #2e241f;
     height: 100vh;
     overflow: hidden;
@@ -34,21 +37,21 @@ body {
 }
 
 .title-wrap h1 {
-    font-size: 1.8rem;
+    font-size: 2.2rem;
     font-weight: 600;
     letter-spacing: 1px;
     color: #3b2a21;
 }
 
 .title-wrap .subtitle {
-    font-size: 1rem;
+    font-size: 1.2rem;
     font-weight: normal;
     color: #8b6b4d;
     margin-left: 0.75rem;
 }
 
 .desc {
-    font-size: 0.85rem;
+    font-size: 1rem;
     color: #5e4b36;
     margin-top: 0.4rem;
     line-height: 1.4;
@@ -77,7 +80,7 @@ body {
 }
 
 .kpi-num {
-    font-size: 1.8rem;
+    font-size: 2.2rem;
     font-weight: 700;
     color: #a76f3f;
     display: block;
@@ -85,7 +88,7 @@ body {
 }
 
 .kpi-label {
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     text-transform: uppercase;
     color: #6f543c;
     letter-spacing: 1px;
@@ -118,7 +121,7 @@ body {
 
 .chart-title {
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     color: #4a3522;
     display: flex;
     justify-content: space-between;
@@ -131,12 +134,12 @@ body {
 .info-badge {
     background: #e6d8c8;
     border-radius: 50%;
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.75rem;
+    font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
     color: #735f48;
@@ -156,7 +159,7 @@ body {
 }
 
 .chart-foot {
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     color: #8f7a64;
     text-align: center;
     margin-top: 0.4rem;
@@ -166,7 +169,7 @@ body {
 
 .dashboard-footer {
     flex-shrink: 0;
-    font-size: 0.7rem;
+    font-size: 0.9rem;
     color: #8f7a64;
     background: #f9f3ea;
     border-radius: 20px;
@@ -212,13 +215,13 @@ body {
 }
 
 .modal-header h3 {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     font-weight: 600;
     color: #5e3a22;
 }
 
 .modal-close {
-    font-size: 1.8rem;
+    font-size: 2rem;
     font-weight: bold;
     cursor: pointer;
     color: #aa8866;
@@ -234,7 +237,7 @@ body {
     padding: 1.5rem;
     line-height: 1.55;
     color: #2e241f;
-    font-size: 0.95rem;
+    font-size: 1.1rem;
 }
 
 .modal-body p {
@@ -289,4 +292,38 @@ body {
 ::-webkit-scrollbar-thumb {
     background: #c7af8b;
     border-radius: 10px;
+}
+
+.back-link {
+    position: fixed;
+    top: 1px;
+    left: -15px;
+    z-index: 1000;
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-icon {
+    width: 120px;
+    height: 120px;
+    display: block;
+    transition: transform 0.2s ease;
+    /* 可选：添加轻微阴影增强立体感 */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.back-icon:hover {
+    transform: scale(1.05);
+}
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .back-icon {
+        width: 32px;
+        height: 32px;
+    }
+    .back-link {
+        top: 12px;
+        left: 12px;
+    }
 }
