@@ -410,6 +410,27 @@ body {
     transform: scale(1.05);
 }
 
+/* 玩法介绍样式 */
+.game-tips {
+    background: #fff8ee;
+    border-radius: 24px;
+    padding: 16px 12px;
+    margin-top: 20px;
+    text-align: center;
+    border: 1px dashed #e0c8a4;
+}
+
+.game-tips p {
+    font-size: 1rem;
+    color: #6f4a2c;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.game-tips strong {
+    color: #b47c48;
+}
+
 /* 移动端适配 */
 @media (max-width: 768px) {
     .back-icon {

@@ -28,7 +28,7 @@ const pageMarkers = {
 const popupConfig = {
     fotang: {
         image: "../pic/标记/佛堂.jpg",
-        text: "佛堂：主人长年在外经商，母亲会在此为儿子祈福，祈愿平安顺遂。",
+        text: "佛堂：主人长年在外经商，母亲会为儿子祈福，祈愿平安顺遂。",
         subMarkers: []
     },
     yutang: {
@@ -69,7 +69,7 @@ const popupConfig = {
     },
     tunyunxuan: {
         image: "../pic/标记/吞云轩.jpg",
-        text: "吞云轩：吸鸦片之所，天花板雕刻精美，警示后人远离毒品。",
+        text: "吞云轩：吸鸦片之所，天花板绘制精美，抬头即看花。",
         subMarkers: [
             { text: "天花藻井", url: "../html/涂色游戏.html", left: "50%", top: "30%" }
         ]
@@ -84,10 +84,10 @@ const popupConfig = {
     },
     houting: {
         image: "../pic/标记/后厅.jpg",
-        text: "后厅：家族内眷活动区域。",
+        text: "后厅：长辈起居及接待内亲的场所。",
         subMarkers: [
-            { text: "瓷像", url: "#cixiang", left: "40%", top: "35%", image: "../pic/标记/瓷像.jpg", popupText: "瓷像：后厅中陈列的精美瓷器摆件，多为明清时期的官窑精品，体现了主人的文化品位和财富实力。" },
-            { text: "柱础", url: "#zhuchu", left: "65%", top: "60%", image: "../pic/标记/柱础.jpg", popupText: "柱础：又称柱顶石，是支撑木柱的基石。徽派建筑的柱础多采用青石或花岗岩雕刻而成，造型古朴，雕工精细，既实用又美观。" }
+            { text: "瓷像", url: "#cixiang", left: "40%", top: "35%", image: "../pic/标记/瓷像.jpg", popupText: "瓷像：福星手捧如意寓意“天官赐福”，禄星身着官服象征“加官进禄”，寿星高额长须代表“长寿安康”。三星齐聚，共同寄托了家族福寿双全、绵延昌盛的美好祝愿。" },
+            { text: "柱础", url: "#zhuchu", left: "65%", top: "60%", image: "../pic/标记/柱础.jpg", popupText: "柱础：古人认为“础”是柱子的根基，将“寿”字刻在柱础上，不仅祝愿在此居住的长辈老人“根基稳固”、健康长寿，也象征着整个家族基业像生了根的柱子一样，屹立不倒，福寿绵长。。" }
         ]
     },
     paishange: {
@@ -101,13 +101,9 @@ const popupConfig = {
         text: `
             <div style="text-align:left; padding:10px;">
                 <h3 style="color:#b47c48; margin-bottom:15px; font-size:1.4rem;">汪定贵 · 徽商巨贾</h3>
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>汪定贵</strong>（1804-1875），字静斋，安徽黟县宏村人。清代著名徽商，承志堂建造者。早年家境贫寒，赴江西景德镇经营瓷器生意，凭借诚信经营和敏锐商业眼光，逐步积累财富。后转营盐业、典当业，生意遍布江南各地，成为当地首富。</p>
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>承志堂兴建：</strong>咸丰五年（1855年），汪定贵耗资白银60万两，在家乡宏村修建承志堂。整座建筑占地约2100平方米，建筑面积超过3000平方米，拥有厅堂、厢房、回廊及花园共60余间。建筑采用“前堂后寝”的经典布局，融合徽派建筑精华，被誉为“民间故宫”。</p>
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>商业成就：</strong>汪定贵在盐业和典当业取得巨大成功，其商业网络覆盖安徽、江西、江苏、浙江等地。他注重诚信经营，与各地商贾建立良好关系，生意兴隆。同时，他积极投身公益事业，捐资助学、修桥铺路，造福乡里。</p>
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>社会地位：</strong>汪定贵通过捐资获得二品顶戴，成为朝廷命官，实现“以商入仕，以仕护商”的徽商理想。这一身份既提升了其社会地位，也为商业发展提供了政治保护。尽管身居高位，他始终心系故土，将大部分财富用于家乡建设。</p>
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>建筑艺术：</strong>承志堂内部装饰极为精美，尤以“三雕”艺术著称——木雕、砖雕、石雕。前厅横梁上的“唐肃宗宴官图”、后厅的“百子闹元宵”等木雕作品，人物神态惟妙惟肖，层次分明，堪称清代徽雕的巅峰之作。全宅木雕构件多达1400余件，每一处都凝聚着古代匠人的智慧与心血。</p>
-                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>历史意义：</strong>承志堂不仅是汪定贵个人财富的象征，更是徽商文化和徽派建筑的杰出代表。1988年，承志堂被列为全国重点文物保护单位，如今已成为研究徽州社会经济与建筑文化的珍贵标本。汪定贵的故事，也成为了徽商精神的生动写照。</p>
-                <p style="line-height:1.6; font-style:italic; border-top:1px dashed #cbb27e; padding-top:12px; margin-top:15px; color:#8b6f4c;">“以商入仕，以仕护商” —— 汪定贵捐资得二品顶戴，却始终心系故土，将徽商精神融入宅院每一处雕刻。</p>
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>汪定贵</strong>（1804-1875），字静斋，安徽黟县宏村人。清代著名徽商，承志堂建造者。早年家境贫寒，赴江西景德镇经营瓷器生意，凭借诚信经营和敏锐商业眼光，逐步积累财富。后转营盐业、典当业，生意遍布江南各地，成为<strong class="intro-highlight">当地首富</strong>。</p>
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>商业成就：</strong>汪定贵在<strong class="intro-highlight">盐业和典当业</strong>取得巨大成功，其商业网络覆盖安徽、江西、江苏、浙江等地。他注重诚信经营，与各地商贾建立良好关系，生意兴隆。同时，他积极投身<strong class="intro-highlight">公益事业，捐资助学、修桥铺路，造福乡里。</strong></p>
+                <p style="line-height:1.8; margin-bottom:12px; font-size:1rem;"><strong>社会地位：</strong>汪定贵通过捐资获得二品顶戴，成为朝廷命官，实现<strong class="intro-highlight">“以商入仕，以仕护商”</strong>的徽商理想。这一身份既提升了其社会地位，也为商业发展提供了政治保护。尽管身居高位，他始终<strong class="intro-highlight">心系故土，将大部分财富用于家乡建设。</strong></p>
             </div>
         `,
         subMarkers: []
@@ -132,7 +128,7 @@ const popupConfig = {
 const quizQuestions = [
     { question: "如果你是文臣，你将从哪个门进入？", options: ["左门", "右门", "中门"], correct: "左门", feedback: "✅ 答对！古代文臣走左门。" },
     { question: "如果你是武将，你将从哪个门进入？", options: ["左门", "右门", "中门"], correct: "右门", feedback: "✅ 答对！武将走右门。" },
-    { question: "如果你是地位极高的人（如皇帝），你将从哪个门进入？", options: ["左门", "右门", "中门"], correct: "中门", feedback: "✅ 答对！中门为至尊之门。\n\n 知识点：仪门是古代建筑中体现礼仪等级的重要标志，左文右武，中门仅供帝王或重要贵宾通行，体现了严格的封建礼制。" }
+    { question: "如果你是地位极高的人（如皇帝），你将从哪个门进入？", options: ["左门", "右门", "中门"], correct: "中门", feedback: "✅ 答对！中门为至尊之门。", videoKnowledge: "知识点：仪门是古代建筑中体现礼仪等级的重要标志，左文右武，中门仅供帝王或重要贵宾通行，体现了严格的封建礼制。" }
 ];
 
 // ---------- 全局变量 ----------
@@ -368,9 +364,12 @@ function renderQuiz() {
     if (quizStep >= quizQuestions.length) {
         const finalHtml = `
             <div class="modal-image-container">
-                <img class="modal-image" src="${currentQuizData.config.image}" alt="仪门">
+                <video class="modal-video" controls autoplay>
+                    <source src="../video/贵.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
             </div>
-            <div class="modal-text"> 恭喜您完成仪门礼仪考验！<br><br>${quizQuestions[2].feedback}</div>
+            <div class="modal-text"> 恭喜您完成仪门礼仪考验！<br><br>${quizQuestions[2].videoKnowledge}</div>
             <div class="quiz-option" id="closeQuizBtn" style="background:#b47c48; color:#fff; margin-top:10px;">关闭窗口</div>
         `;
         modalContentDiv.innerHTML = finalHtml;
@@ -380,18 +379,26 @@ function renderQuiz() {
     const q = quizQuestions[quizStep];
     let optionsHtml = '';
     q.options.forEach(opt => {
-        optionsHtml += `<div class="quiz-option" data-option="${opt}">${opt}</div>`;
+        let buttonStyle = '';
+        if (opt === '右门') {
+            buttonStyle = 'left: 14%; top: 65%;';
+        } else if (opt === '中门') {
+            buttonStyle = 'left: 51.5%; top: 65%; transform: translateX(-50%);';
+        } else if (opt === '左门') {
+            buttonStyle = 'left: 70%; top: 65%;';
+        }
+        optionsHtml += `<div class="door-button" data-option="${opt}" style="${buttonStyle}">${opt}</div>`;
     });
     const html = `
         <div class="modal-image-container">
             <img class="modal-image" src="${currentQuizData.config.image}" alt="仪门">
+            ${optionsHtml}
         </div>
         <div class="modal-text" style="font-size: 1.2rem; font-weight: bold;"> ${q.question}</div>
         <div class="quiz-feedback" id="quizFeedback"></div>
-        <div class="sub-markers-area" style="justify-content:center; gap:15px;">${optionsHtml}</div>
     `;
     modalContentDiv.innerHTML = html;
-    document.querySelectorAll('.quiz-option').forEach(opt => {
+    document.querySelectorAll('.door-button').forEach(opt => {
         opt.addEventListener('click', (e) => {
             const selected = opt.getAttribute('data-option');
             const feedbackDiv = document.getElementById('quizFeedback');
@@ -472,7 +479,7 @@ function init3DModel() {
 
         const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
         camera.position.set(0, 1, 3);
-        camera.lookAt(0, 0, 0);
+        camera.lookAt(0, 0.5, 0);
 
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
         renderer.setSize(width, height);
@@ -483,21 +490,24 @@ function init3DModel() {
         controls.dampingFactor = 0.05;
         controls.rotateSpeed = 1.0;
         controls.zoomSpeed = 1.2;
-        controls.enableZoom = true;
+        controls.enableZoom = false;
         controls.enablePan = false;
         controls.target.set(0, 0.5, 0);
         
-        // 限制垂直角度：只能水平旋转（禁止上下翻转）
-        controls.maxPolarAngle = Math.PI / 2;   // 限制最大俯角为水平
-        controls.minPolarAngle = 0;             // 限制最小俯角为水平（实际可由相机初始位置决定）
+        // 限制垂直角度：只能水平旋转（禁止上下旋转）
+        controls.maxPolarAngle = Math.PI / 2;   // 最大俯角为水平
+        controls.minPolarAngle = Math.PI / 2;   // 最小仰角也为水平，固定水平视角
 
         // 光源
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
         scene.add(ambientLight);
-        const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
         dirLight.position.set(2, 5, 3);
         scene.add(dirLight);
-        const backLight = new THREE.DirectionalLight(0xccaa88, 0.5);
+        const topLight = new THREE.DirectionalLight(0xffffff, 1.6);
+        topLight.position.set(0, 8, 0);
+        scene.add(topLight);
+        const backLight = new THREE.DirectionalLight(0xccaa88, 0.6);
         backLight.position.set(-2, 1, -3);
         scene.add(backLight);
 
@@ -564,9 +574,9 @@ function init3DModel() {
 // ---------- 页面加载入口 ----------
 function onPageLoad() {
     initMarkers();
-    initPages();
-    init3DModel();          // 新增：启动3D模型
-    restoreCurrentPage();
+    restoreCurrentPage();    // 先恢复页面位置
+    initPages();            // 再初始化页面
+    init3DModel();          // 初始化3D模型
     const restored = checkReturnFromChild();
     if (!restored) restoreModalState();
 }

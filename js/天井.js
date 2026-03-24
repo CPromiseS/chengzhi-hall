@@ -25,7 +25,7 @@ $('.slideshow').imagesLoaded({ background: true })
     // 设置导航项的位置 (圆形布局)
     navigationItem.each(function(index, elem) {
       TweenMax.set(elem, {
-        left: navigation.width() / 2 - navigationItem.width() / 2 - 10,
+        left: navigation.width() / 2 - navigationItem.width() / 2 - 5,
         rotation: 90 + (index * 360 / navigationItem.length),
         transformOrigin: "50% " + navigation.width() / 2 + "px"
       });

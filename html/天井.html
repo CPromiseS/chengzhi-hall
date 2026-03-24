@@ -106,15 +106,15 @@
       overflow: hidden;
     }
 
-    /* 左侧圆形导航 — 半径缩小至560px，使右侧间距更紧凑 */
+    /* 左侧圆形导航 — 调整位置和大小，显示两个半圆和两个完整圆形 */
     section.slideshow ul.navigation {
       position: absolute;
       display: block;
-      width: 560px;          /* 原 640px，缩小半径以减小右侧竖直间距 */
+      width: 560px;          /* 保持半径大小 */
       height: 560px;
       padding: 0;
       margin: 0;
-      left: -200px;          /* 适当右移，保证左侧露出合适数量 */
+      left: 50px;           /* 调整位置，显示两个半圆和两个完整圆形 */
       top: 50%;
       margin-top: -280px;    /* 高度的一半 */
       z-index: 10;
