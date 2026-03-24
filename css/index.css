@@ -649,8 +649,8 @@ body::-webkit-scrollbar-thumb {
 .layout-title {
     font-size: 3rem;
     font-weight: 600;
-    color: #ffffff;
-    margin-bottom: 10rem;
+    color: #6c4801;
+    margin-bottom: 5rem;
     text-align: center;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
