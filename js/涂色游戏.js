@@ -1,40 +1,45 @@
-// ========== 水墨涂色工具 - 双层画布，连续绘制，保存/打印功能 ==========
+// 文件名：涂色游戏.js
 class ColoringApp {
     constructor() {
-        // DOM 元素
         this.bgCanvas = document.getElementById('backgroundCanvas');
         this.drawCanvas = document.getElementById('drawCanvas');
-        this.bgCtx = this.bgCanvas.getContext('2d');
-        this.drawCtx = this.drawCanvas.getContext('2d');
+        this.bgCtx = this.bgCanvas ? this.bgCanvas.getContext('2d') : null;
+        this.drawCtx = this.drawCanvas ? this.drawCanvas.getContext('2d') : null;
         
-        // 工具状态
-        this.currentTool = 'pencil';   // 'pencil' or 'eraser'
+        this.currentTool = 'pencil';
         this.currentColor = '#FF0000';
         this.brushSize = 8;
-        this.opacity = 1;              // 0-1
+        this.opacity = 1;
         this.isDrawing = false;
         this.lastX = 0;
         this.lastY = 0;
         
-        // 历史记录 (存储绘制层的ImageData)
         this.historyStack = [];
         this.historyIndex = -1;
         this.MAX_HISTORY = 50;
         
-        // 线稿图片 - 使用更可靠的图片源
-        // 请将这三张图片替换为您的实际线稿图片路径
-        this.sketchImages = {
-            1: '../pic/涂色游戏/花1.png',
-            2: '../pic/涂色游戏/花2.png',
+        // 线稿与参考图配置
+        this.sketchConfig = {
+            1: {
+                line: '../pic/涂色游戏/花1.jpg',
+                reference: '../pic/涂色游戏/花原1.jpg'
+            },
+            2: {
+                line: '../pic/涂色游戏/花2.jpg',
+                reference: '../pic/涂色游戏/花原2.jpg'
+            }
         };
         this.currentSketch = 1;
         this.sketchImgElement = new Image();
+        
+        this.originalWidth = 0;
+        this.originalHeight = 0;
+        this.resizeTimer = null;
         
         this.init();
     }
     
     init() {
-        // 绑定 DOM 元素
         this.pencilBtn = document.getElementById('pencil');
         this.eraserBtn = document.getElementById('eraser');
         this.undoBtn = document.getElementById('undo');
@@ -50,21 +55,32 @@ class ColoringApp {
         this.currentColorDiv = document.getElementById('currentColor');
         this.presetColors = document.querySelectorAll('.preset-color');
         this.sketchBtns = document.querySelectorAll('.sketch-btn');
+        this.hoverImage = document.getElementById('hoverImage');
         
-        // 事件监听
+        if (!this.bgCanvas || !this.drawCanvas || !this.bgCtx || !this.drawCtx) {
+            console.error('❌ 画布元素未找到');
+            return;
+        }
+        
         this.bindEvents();
         
-        // 初始化绘制层 (透明)
         this.drawCtx.globalCompositeOperation = 'source-over';
         this.setOpacity(this.opacity);
         this.setColor(this.currentColor);
         
-        // 加载默认线稿
         this.loadSketch(this.currentSketch);
+        
+        window.addEventListener('resize', () => {
+            if (this.resizeTimer) clearTimeout(this.resizeTimer);
+            this.resizeTimer = setTimeout(() => {
+                if (this.originalWidth > 0 && this.originalHeight > 0) {
+                    this.adjustCanvasDisplaySize();
+                }
+            }, 150);
+        });
     }
     
     bindEvents() {
-        // 绘图事件 (鼠标/数位板/触摸)
         this.drawCanvas.addEventListener('mousedown', this.startDraw.bind(this));
         this.drawCanvas.addEventListener('mousemove', this.draw.bind(this));
         this.drawCanvas.addEventListener('mouseup', this.endDraw.bind(this));
@@ -74,7 +90,6 @@ class ColoringApp {
         this.drawCanvas.addEventListener('touchmove', this.handleTouchMove.bind(this));
         this.drawCanvas.addEventListener('touchend', this.endDraw.bind(this));
         
-        // 工具按钮
         this.pencilBtn.addEventListener('click', () => this.setTool('pencil'));
         this.eraserBtn.addEventListener('click', () => this.setTool('eraser'));
         this.undoBtn.addEventListener('click', () => this.undo());
@@ -83,7 +98,6 @@ class ColoringApp {
         this.saveBtn.addEventListener('click', () => this.saveImage());
         this.printBtn.addEventListener('click', () => this.printImage());
         
-        // 画笔设置
         this.brushSizeSlider.addEventListener('input', (e) => {
             this.brushSize = parseInt(e.target.value);
             this.brushSizeValue.innerText = this.brushSize;
@@ -94,7 +108,6 @@ class ColoringApp {
             this.setOpacity(this.opacity);
         });
         
-        // 颜色
         this.colorPicker.addEventListener('input', (e) => this.setColor(e.target.value));
         this.presetColors.forEach(colorDiv => {
             colorDiv.addEventListener('click', () => {
@@ -103,7 +116,6 @@ class ColoringApp {
             });
         });
         
-        // 线稿切换
         this.sketchBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 const sketchId = parseInt(btn.getAttribute('data-sketch'));
@@ -112,14 +124,12 @@ class ColoringApp {
         });
     }
     
-    // 设置画笔透明度
     setOpacity(opacity) {
         if (this.currentTool === 'pencil') {
             this.drawCtx.globalAlpha = opacity;
         }
     }
     
-    // 切换工具
     setTool(tool) {
         this.currentTool = tool;
         if (tool === 'pencil') {
@@ -145,73 +155,134 @@ class ColoringApp {
         }
     }
     
-    // 加载线稿 (背景层)
     loadSketch(sketchId) {
-        const imgUrl = this.sketchImages[sketchId];
-        if (!imgUrl) return;
+        const config = this.sketchConfig[sketchId];
+        if (!config) return;
+        
+        const imgUrl = config.line;
+        const refUrl = config.reference;
+        
+        // 加载显示的原图
+        if (this.hoverImage) {
+            this.hoverImage.alt = '加载中...';
+            this.hoverImage.src = refUrl;
+            this.hoverImage.onerror = () => {
+                console.error(`原图加载失败: ${refUrl}`);
+                this.hoverImage.alt = '原图加载失败';
+            };
+            this.hoverImage.onload = () => {
+                console.log(`原图加载成功: ${refUrl}`);
+            };
+            // 添加点击事件，点击时放大查看
+            this.hoverImage.addEventListener('click', () => {
+                this.showImageModal(refUrl);
+            });
+        }
+        
+        console.log(`加载线稿: ${imgUrl}`);
         
         this.sketchImgElement.onload = () => {
-            // 设置画布尺寸与图片一致
-            this.bgCanvas.width = this.sketchImgElement.width;
-            this.bgCanvas.height = this.sketchImgElement.height;
-            this.drawCanvas.width = this.sketchImgElement.width;
-            this.drawCanvas.height = this.sketchImgElement.height;
+            console.log(`线稿加载成功: ${imgUrl}, 原始尺寸: ${this.sketchImgElement.width}x${this.sketchImgElement.height}`);
+            this.originalWidth = this.sketchImgElement.width;
+            this.originalHeight = this.sketchImgElement.height;
             
-            // 绘制背景线稿
-            this.bgCtx.clearRect(0, 0, this.bgCanvas.width, this.bgCanvas.height);
+            this.bgCanvas.width = this.originalWidth;
+            this.bgCanvas.height = this.originalHeight;
+            this.drawCanvas.width = this.originalWidth;
+            this.drawCanvas.height = this.originalHeight;
+            
+            this.bgCtx.clearRect(0, 0, this.originalWidth, this.originalHeight);
             this.bgCtx.drawImage(this.sketchImgElement, 0, 0);
             
-            // 清空绘制层
-            this.drawCtx.clearRect(0, 0, this.drawCanvas.width, this.drawCanvas.height);
-            // 重置历史
+            this.drawCtx.clearRect(0, 0, this.originalWidth, this.originalHeight);
             this.historyStack = [];
             this.historyIndex = -1;
             this.saveToHistory();
             
-            // 重新设置工具状态
             this.setTool(this.currentTool);
             this.setColor(this.currentColor);
             this.setOpacity(this.opacity);
             
-            // 调整 wrapper 尺寸
-            const wrapper = document.querySelector('.canvas-wrapper');
-            if (wrapper) {
-                wrapper.style.width = this.bgCanvas.width + 'px';
-                wrapper.style.height = this.bgCanvas.height + 'px';
-            }
+            this.adjustCanvasDisplaySize();
         };
         
         this.sketchImgElement.onerror = () => {
-            console.error('线稿加载失败');
-            // 创建默认背景
-            this.bgCanvas.width = 600;
-            this.bgCanvas.height = 400;
-            this.drawCanvas.width = 600;
-            this.drawCanvas.height = 400;
-            this.bgCtx.fillStyle = '#f5f0e0';
-            this.bgCtx.fillRect(0, 0, 600, 400);
-            this.bgCtx.fillStyle = '#8b5a2b';
-            this.bgCtx.font = '20px "Noto Serif SC"';
-            this.bgCtx.textAlign = 'center';
-            this.bgCtx.fillText('线稿加载失败，请检查图片地址', 300, 200);
-            this.drawCtx.clearRect(0, 0, 600, 400);
-            this.saveToHistory();
+            console.error(`❌ 线稿加载失败: ${imgUrl}`);
+            this.originalWidth = 800;
+            this.originalHeight = 600;
+            this.bgCanvas.width = 800;
+            this.bgCanvas.height = 600;
+            this.drawCanvas.width = 800;
+            this.drawCanvas.height = 600;
             
-            const wrapper = document.querySelector('.canvas-wrapper');
-            if (wrapper) {
-                wrapper.style.width = '600px';
-                wrapper.style.height = '400px';
-            }
+            this.bgCtx.fillStyle = '#f5f0e0';
+            this.bgCtx.fillRect(0, 0, 800, 600);
+            this.bgCtx.fillStyle = '#c44';
+            this.bgCtx.font = '18px "Noto Serif SC"';
+            this.bgCtx.textAlign = 'center';
+            this.bgCtx.fillText('❌ 线稿加载失败', 400, 280);
+            this.bgCtx.fillStyle = '#8b5a2b';
+            this.bgCtx.font = '14px monospace';
+            this.bgCtx.fillText(imgUrl, 400, 330);
+            this.bgCtx.fillStyle = '#666';
+            this.bgCtx.font = '12px sans-serif';
+            this.bgCtx.fillText('请检查图片路径是否正确', 400, 380);
+            
+            this.drawCtx.clearRect(0, 0, 800, 600);
+            this.saveToHistory();
+            this.adjustCanvasDisplaySize();
         };
         
         this.sketchImgElement.src = imgUrl;
+    }
+    
+    adjustCanvasDisplaySize() {
+        if (!this.bgCanvas.width || !this.bgCanvas.height) return;
+        
+        const wrapper = document.querySelector('.canvas-wrapper');
+        if (!wrapper) return;
+        
+        // 获取可用区域：canvas-area 的宽高减去内边距
+        const area = wrapper.parentElement;
+        const areaStyle = getComputedStyle(area);
+        const areaWidth = area.clientWidth - parseFloat(areaStyle.paddingLeft) - parseFloat(areaStyle.paddingRight);
+        const areaHeight = area.clientHeight - parseFloat(areaStyle.paddingTop) - parseFloat(areaStyle.paddingBottom);
+        
+        const maxWidth = Math.min(areaWidth, window.innerWidth * 0.9);
+        const maxHeight = Math.min(areaHeight, window.innerHeight * 0.65);
+        
+        const imgW = this.bgCanvas.width;
+        const imgH = this.bgCanvas.height;
+        
+        let displayWidth = imgW;
+        let displayHeight = imgH;
+        
+        if (displayWidth > maxWidth) {
+            const ratio = maxWidth / displayWidth;
+            displayWidth = maxWidth;
+            displayHeight = imgH * ratio;
+        }
+        if (displayHeight > maxHeight) {
+            const ratio = maxHeight / displayHeight;
+            displayHeight = maxHeight;
+            displayWidth = imgW * ratio;
+        }
+        
+        // 设置 CSS 尺寸
+        this.bgCanvas.style.width = `${displayWidth}px`;
+        this.bgCanvas.style.height = `${displayHeight}px`;
+        this.drawCanvas.style.width = `${displayWidth}px`;
+        this.drawCanvas.style.height = `${displayHeight}px`;
+        
+        // 调整 wrapper 尺寸
+        wrapper.style.width = `${displayWidth}px`;
+        wrapper.style.height = `${displayHeight}px`;
     }
     
     switchSketch(sketchId) {
         if (this.currentSketch === sketchId) return;
         this.currentSketch = sketchId;
         this.loadSketch(sketchId);
-        // 更新按钮样式
         this.sketchBtns.forEach(btn => {
             const id = parseInt(btn.getAttribute('data-sketch'));
             if (id === sketchId) btn.classList.add('active');
@@ -219,8 +290,32 @@ class ColoringApp {
         });
     }
     
-    // 绘制连续线条
+    getCanvasCoordinates(e) {
+        const rect = this.drawCanvas.getBoundingClientRect();
+        const canvasRealW = this.drawCanvas.width;
+        const canvasRealH = this.drawCanvas.height;
+        const displayW = rect.width;
+        const displayH = rect.height;
+        const scaleX = canvasRealW / displayW;
+        const scaleY = canvasRealH / displayH;
+        
+        let clientX, clientY;
+        if (e.touches) {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+        } else {
+            clientX = e.clientX;
+            clientY = e.clientY;
+        }
+        let x = (clientX - rect.left) * scaleX;
+        let y = (clientY - rect.top) * scaleY;
+        x = Math.max(0, Math.min(canvasRealW, x));
+        y = Math.max(0, Math.min(canvasRealH, y));
+        return { x, y };
+    }
+    
     startDraw(e) {
+        e.preventDefault();
         this.isDrawing = true;
         const pos = this.getCanvasCoordinates(e);
         this.lastX = pos.x;
@@ -230,11 +325,11 @@ class ColoringApp {
     
     draw(e) {
         if (!this.isDrawing) return;
+        e.preventDefault();
         const pos = this.getCanvasCoordinates(e);
         const x = pos.x;
         const y = pos.y;
         
-        // 在两个点之间绘制线段，实现连续绘制
         const distance = Math.hypot(x - this.lastX, y - this.lastY);
         if (distance > 0.5) {
             const steps = Math.ceil(distance / (this.brushSize / 2));
@@ -252,47 +347,27 @@ class ColoringApp {
         this.lastY = y;
     }
     
-    endDraw() {
-        if (this.isDrawing) {
-            this.isDrawing = false;
-            this.saveToHistory();
-        }
-    }
-    
     drawPoint(x, y) {
         if (this.currentTool === 'pencil') {
             this.drawCtx.fillStyle = this.currentColor;
             this.drawCtx.beginPath();
             this.drawCtx.arc(x, y, this.brushSize / 2, 0, Math.PI * 2);
             this.drawCtx.fill();
-        } else { // 橡皮擦
+        } else {
+            const prevOp = this.drawCtx.globalCompositeOperation;
             this.drawCtx.globalCompositeOperation = 'destination-out';
             this.drawCtx.beginPath();
             this.drawCtx.arc(x, y, this.brushSize / 2, 0, Math.PI * 2);
             this.drawCtx.fill();
-            // 恢复合成模式
-            this.drawCtx.globalCompositeOperation = 'source-over';
+            this.drawCtx.globalCompositeOperation = prevOp;
         }
     }
     
-    // 获取相对于画布的坐标
-    getCanvasCoordinates(e) {
-        const rect = this.drawCanvas.getBoundingClientRect();
-        const scaleX = this.drawCanvas.width / rect.width;
-        const scaleY = this.drawCanvas.height / rect.height;
-        let clientX, clientY;
-        if (e.touches) {
-            clientX = e.touches[0].clientX;
-            clientY = e.touches[0].clientY;
-        } else {
-            clientX = e.clientX;
-            clientY = e.clientY;
+    endDraw() {
+        if (this.isDrawing) {
+            this.isDrawing = false;
+            this.saveToHistory();
         }
-        let x = (clientX - rect.left) * scaleX;
-        let y = (clientY - rect.top) * scaleY;
-        x = Math.max(0, Math.min(this.drawCanvas.width, x));
-        y = Math.max(0, Math.min(this.drawCanvas.height, y));
-        return { x, y };
     }
     
     handleTouchStart(e) {
@@ -305,7 +380,6 @@ class ColoringApp {
         this.draw(e);
     }
     
-    // 历史记录
     saveToHistory() {
         if (this.drawCanvas.width === 0) return;
         this.historyStack = this.historyStack.slice(0, this.historyIndex + 1);
@@ -343,7 +417,6 @@ class ColoringApp {
         this.saveToHistory();
     }
     
-    // 保存图片
     saveImage() {
         const tempCanvas = document.createElement('canvas');
         tempCanvas.width = this.bgCanvas.width;
@@ -358,7 +431,6 @@ class ColoringApp {
         link.click();
     }
     
-    // 打印功能
     printImage() {
         const tempCanvas = document.createElement('canvas');
         tempCanvas.width = this.bgCanvas.width;
@@ -390,7 +462,89 @@ class ColoringApp {
         printWindow.document.close();
     }
     
-    // 辅助：rgb转hex
+    // 显示图片放大模态框
+    showImageModal(imageUrl) {
+        // 创建模态框元素
+        const modal = document.createElement('div');
+        modal.className = 'image-modal';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <img src="${imageUrl}" class="modal-image" alt="放大查看">
+            </div>
+        `;
+        
+        // 添加样式
+        const style = document.createElement('style');
+        style.textContent = `
+            .image-modal {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.9);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                backdrop-filter: blur(5px);
+            }
+            .modal-content {
+                background: #fff;
+                border-radius: 20px;
+                padding: 20px;
+                max-width: 90%;
+                max-height: 90%;
+                position: relative;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            }
+            .modal-close {
+                position: absolute;
+                top: -10px;
+                right: -10px;
+                font-size: 40px;
+                font-weight: bold;
+                color: #fff;
+                cursor: pointer;
+                background: #b47c48;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
+            }
+            .modal-close:hover {
+                background: #9a6234;
+            }
+            .modal-image {
+                max-width: 100%;
+                max-height: 80vh;
+                border-radius: 12px;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // 添加到页面
+        document.body.appendChild(modal);
+        
+        // 添加关闭事件
+        modal.querySelector('.modal-close').addEventListener('click', () => {
+            document.body.removeChild(modal);
+            document.head.removeChild(style);
+        });
+        
+        // 点击背景关闭
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                document.body.removeChild(modal);
+                document.head.removeChild(style);
+            }
+        });
+    }
+    
     rgbToHex(rgb) {
         const result = rgb.match(/\d+/g);
         if (!result) return '#000000';
@@ -401,7 +555,6 @@ class ColoringApp {
     }
 }
 
-// 启动应用
 window.addEventListener('load', () => {
     new ColoringApp();
 });

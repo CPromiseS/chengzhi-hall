@@ -1,3 +1,4 @@
+/* 文件名：涂色游戏.css */
 * {
     margin: 0;
     padding: 0;
@@ -12,8 +13,10 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
-    background-image: radial-gradient(circle at 10% 20%, rgba(180, 140, 100, 0.2) 2%, transparent 2.5%);
-    background-size: 22px 22px;
+    background-image: url('../pic/背景/10.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 
 .app {
@@ -21,7 +24,7 @@ body {
     gap: 24px;
     max-width: 1400px;
     width: 100%;
-    background: #fff9ef;
+    background: rgba(255, 249, 239, 0.95);
     border-radius: 32px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
     padding: 24px;
@@ -188,7 +191,6 @@ input[type="range"]::-webkit-slider-thumb {
     border-color: #9a6234;
 }
 
-
 /* 右侧画布区 */
 .canvas-area {
     flex: 1;
@@ -200,37 +202,47 @@ input[type="range"]::-webkit-slider-thumb {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    position: relative;
 }
 
-.original-preview {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(255, 255, 255, 0.95);
+.canvas-description {
+    background: rgba(255, 255, 255, 0.9);
     border-radius: 16px;
-    padding: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    max-width: 150px;
-    z-index: 10;
-    backdrop-filter: blur(4px);
+    padding: 20px;
+    margin-top: 20px;
+    max-width: 800px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ddc4;
 }
 
-.original-preview h4 {
-    font-size: 0.9rem;
+.canvas-description p {
+    flex: 1;
+    font-size: 1.1rem;
+    line-height: 1.6;
     color: #5e3a22;
-    margin-bottom: 8px;
-    text-align: center;
-    border-bottom: 1px solid #e9ddc4;
-    padding-bottom: 4px;
+    margin: 0;
 }
 
-.original-image {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+.hover-image-container {
+    flex-shrink: 0;
 }
 
+.hover-image {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 1;
+    cursor: pointer;
+    border: 2px solid #e9ddc4;
+}
+
+
+
+/* 画布容器 - 自适应缩放，防止溢出 */
 .canvas-wrapper {
     position: relative;
     display: flex;
@@ -238,10 +250,10 @@ input[type="range"]::-webkit-slider-thumb {
     align-items: center;
     max-width: 100%;
     max-height: 70vh;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-    border-radius: 16px;
-    overflow: hidden;
     background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
 }
 
 .bg-canvas, .draw-canvas {
@@ -249,6 +261,7 @@ input[type="range"]::-webkit-slider-thumb {
     position: absolute;
     top: 0;
     left: 0;
+    box-shadow: none;
 }
 
 .draw-canvas {
@@ -263,10 +276,9 @@ input[type="range"]::-webkit-slider-thumb {
 
 .canvas-wrapper {
     position: relative;
-    display: inline-block;
 }
 
-
+/* 移动端适配 */
 @media (max-width: 900px) {
     .app {
         flex-direction: column;
@@ -278,13 +290,6 @@ input[type="range"]::-webkit-slider-thumb {
     }
     .preset-colors {
         grid-template-columns: repeat(8, 1fr);
-    }
-    .original-preview {
-        max-width: 120px;
-        padding: 8px;
-    }
-    .original-preview h4 {
-        font-size: 0.8rem;
     }
 }
 
@@ -303,7 +308,6 @@ input[type="range"]::-webkit-slider-thumb {
     height: 120px;
     display: block;
     transition: transform 0.2s ease;
-    /* 可选：添加轻微阴影增强立体感 */
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
@@ -311,7 +315,6 @@ input[type="range"]::-webkit-slider-thumb {
     transform: scale(1.05);
 }
 
-/* 移动端适配 */
 @media (max-width: 768px) {
     .back-icon {
         width: 32px;
