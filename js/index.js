@@ -299,6 +299,16 @@ function openModal(type) {
     if (!config) return;
     saveModalState(type);
     saveCurrentPage();
+    
+    const modalContainer = document.querySelector('.modal-container');
+    if (type === 'wangdinggui') {
+        modalContainer.classList.add('wang-modal');
+        modalContainer.classList.remove('normal-modal');
+    } else {
+        modalContainer.classList.remove('wang-modal');
+        modalContainer.classList.add('normal-modal');
+    }
+    
     if (type === 'yimen') {
         quizStep = 0;
         currentQuizData = { type, config };

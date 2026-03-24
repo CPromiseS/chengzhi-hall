@@ -184,6 +184,20 @@ body::-webkit-scrollbar-thumb {
     overflow: visible;
 }
 
+.modal-container.wang-modal {
+    background-image: url('../pic/背景/汪.png');
+}
+
+.modal-container.normal-modal {
+    width: 70%;
+    max-width: 800px;
+    max-height: 85vh;
+}
+
+.modal-container.normal-modal .modal-text {
+    margin: 0 auto;
+}
+
 .active .modal-container {
     transform: scale(1) translateY(0);
 }
@@ -205,7 +219,7 @@ body::-webkit-scrollbar-thumb {
     border-radius: 50%;
     font-size: 32px;
     line-height: 1;
-    color: #6b4c2c;
+    color: #8b7d70;
     cursor: pointer;
     transition: all 0.2s;
     display: flex;
@@ -386,7 +400,7 @@ body::-webkit-scrollbar-thumb {
     border-left: 4px solid #c6a16e;
     border-right: 4px solid #c6a16e;
     width: 70%;
-    margin: 0 auto;
+    margin: 0 0 0 auto;
     backdrop-filter: blur(2px);
 }
 
