@@ -384,7 +384,7 @@ function renderQuiz() {
         const finalHtml = `
             <div class="modal-image-container">
                 <video class="modal-video" controls autoplay>
-                    <source src="../video/贵.mp4" type="video/mp4">
+                    <source src="../video/汪.mp4" type="video/mp4">
                     您的浏览器不支持视频播放。
                 </video>
             </div>
