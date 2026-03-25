@@ -1,14 +1,14 @@
 (function() {
-    // 预设牌库 (牌名、签文、符号)
+    // 预设牌库 (牌名、签文、图片路径)
     const tiles = [
-        { name: "發", message: "徽商之道，财自道生，今日宜洽谈，利见贵人。", symbol: "🀆" },
-        { name: "白板", message: "清白传家，守正出奇，行商有道，心安理得。", symbol: "🀆" },
-        { name: "一筒", message: "一轮明月照徽州，万事圆满，阖家安康。", symbol: "🀇" },
-        { name: "红中", message: "高中及第，百事顺遂，鸿运当头，步步高升。", symbol: "🀄" },
-        { name: "九万", message: "九万里风鹏正举，商路亨通，富贵绵长。", symbol: "🀑" },
-        { name: "五条", message: "五路财神齐相聚，条条大路通徽州，广纳四方财。", symbol: "🀆" },
-        { name: "东风", message: "东风已至，扬帆起航，出门遇贵人，诸事吉昌。", symbol: "🀀" },
-        { name: "西风", message: "西窗剪烛话家常，归乡团圆，和和美美。", symbol: "🀁" }
+        { name: "發", message: "徽商之道，财自道生，今日宜洽谈，利见贵人。", image: "../pic/麻将/发.jpg" },
+        { name: "白板", message: "清白传家，守正出奇，行商有道，心安理得。", image: "../pic/麻将/白.jpg" },
+        { name: "一筒", message: "一轮明月照徽州，万事圆满，阖家安康。", image: "../pic/麻将/一.jpg" },
+        { name: "红中", message: "高中及第，百事顺遂，鸿运当头，步步高升。", image: "../pic/麻将/中.jpg" },
+        { name: "九万", message: "九万里风鹏正举，商路亨通，富贵绵长。", image: "../pic/麻将/九.jpg" },
+        { name: "五条", message: "五路财神齐相聚，条条大路通徽州，广纳四方财。", image: "../pic/麻将/五.jpg" },
+        { name: "东风", message: "东风已至，扬帆起航，出门遇贵人，诸事吉昌。", image: "../pic/麻将/东.png" },
+        { name: "西风", message: "西窗剪烛话家常，归乡团圆，和和美美。", image: "../pic/麻将/西.png" }
     ];
 
     // DOM 元素
@@ -25,10 +25,10 @@
     // 更新正面内容
     function updateFrontContent(tile) {
         const frontDiv = tileFront;
-        frontDiv.innerHTML = `
-            <div class="tile-symbol">${tile.symbol}</div>
-            <div class="tile-name">${tile.name}</div>
-        `;
+        const tileImage = frontDiv.querySelector('.tile-image');
+        
+        tileImage.src = tile.image;
+        tileImage.alt = tile.name;
     }
 
     // 更新签文（带淡入效果）
