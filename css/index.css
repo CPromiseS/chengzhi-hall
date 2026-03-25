@@ -649,14 +649,10 @@ body::-webkit-scrollbar-thumb {
 .layout-title {
     font-size: 3rem;
     font-weight: 600;
-    color: #7a4a2a;
-    margin-bottom: 10rem;
+    color: #6c4801;
+    margin-bottom: 5rem;
     text-align: center;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-    display: inline-block;
-    background: rgba(255, 249, 239, 0.6);
-    padding: 0.4rem 1.2rem;
-    border-radius: 20px;
 }
 
 .layout-sections {

@@ -64,6 +64,16 @@ class ColoringApp {
         
         this.bindEvents();
         
+        // 添加点击事件，点击时放大查看
+        if (this.hoverImage) {
+            this.hoverImage.addEventListener('click', () => {
+                const currentConfig = this.sketchConfig[this.currentSketch];
+                if (currentConfig) {
+                    this.showImageModal(currentConfig.reference);
+                }
+            });
+        }
+        
         this.drawCtx.globalCompositeOperation = 'source-over';
         this.setOpacity(this.opacity);
         this.setColor(this.currentColor);
@@ -173,10 +183,6 @@ class ColoringApp {
             this.hoverImage.onload = () => {
                 console.log(`原图加载成功: ${refUrl}`);
             };
-            // 添加点击事件，点击时放大查看
-            this.hoverImage.addEventListener('click', () => {
-                this.showImageModal(refUrl);
-            });
         }
         
         console.log(`加载线稿: ${imgUrl}`);
