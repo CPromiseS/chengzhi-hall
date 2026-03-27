@@ -255,22 +255,26 @@ function initPages() {
             return;
         }
         
-        const diff = touchStartY - touchEndY;
-        if (Math.abs(diff) > 60) { // 增大滑动距离阈值
+        const diff = touchEndY - touchStartY;
+        console.log('滑动距离:', diff, '当前页:', currentPage);
+        
+        if (Math.abs(diff) > 50) { // 滑动距离阈值
             isScrolling = true;
             
             if (diff > 0) {
-                // 向上滑动，下一页
-                goToPage(currentPage + 1);
-            } else {
-                // 向下滑动，上一页
+                // 手指从屏幕上方滑到下方（向下滑动），回到上一页
+                console.log('向下滑动，去上一页:', currentPage - 1);
                 goToPage(currentPage - 1);
+            } else {
+                // 手指从屏幕下方滑到上方（向上滑动），前往下一页
+                console.log('向上滑动，去下一页:', currentPage + 1);
+                goToPage(currentPage + 1);
             }
             
-            // 设置更长的防抖动时间，确保不会连续触发
+            // 设置防抖动时间
             setTimeout(() => {
                 isScrolling = false;
-            }, 800); // 从600ms增加到800ms
+            }, 700);
         }
     }, { passive: true });
 }
