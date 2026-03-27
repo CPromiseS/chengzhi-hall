@@ -637,13 +637,48 @@ function init3DModel() {
         }
 
         let time = 0;
+        let isMouseDown = false;
+        let mouseX = 0;
+        let mouseY = 0;
+        let rotationSpeed = 0;
+        
+        // 添加鼠标事件监听
+        container.addEventListener('mousedown', (e) => {
+            isMouseDown = true;
+            mouseX = e.clientX;
+        });
+        
+        container.addEventListener('mousemove', (e) => {
+            if (isMouseDown) {
+                const deltaX = e.clientX - mouseX;
+                rotationSpeed = deltaX * 0.01;
+                mouseX = e.clientX;
+            }
+        });
+        
+        container.addEventListener('mouseup', () => {
+            isMouseDown = false;
+            rotationSpeed = 0;
+        });
+        
+        container.addEventListener('mouseleave', () => {
+            isMouseDown = false;
+            rotationSpeed = 0;
+        });
+        
         function animate() {
             requestAnimationFrame(animate);
             time += 0.02;
+            
             if (model) {
-                model.position.y = Math.sin(time) * 0.05; // 上下浮动
-                model.rotation.y = time * 0.1; // 缓慢旋转
+                model.position.y = Math.sin(time) * 0.05; // 保持上下浮动
+                
+                // 如果鼠标正在拖动，根据鼠标移动旋转模型
+                if (isMouseDown) {
+                    model.rotation.y += rotationSpeed;
+                }
             }
+            
             renderer.render(scene, camera);
         }
         animate();
