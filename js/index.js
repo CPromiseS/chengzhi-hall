@@ -340,7 +340,12 @@ function restoreModalState() {
 
 function checkReturnFromChild() {
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('return') === 'true') return restoreModalState();
+    if (urlParams.get('return') === 'true') {
+        // 恢复页面位置
+        restoreCurrentPage();
+        // 恢复弹窗状态
+        return restoreModalState();
+    }
     return false;
 }
 
@@ -698,11 +703,18 @@ function init3DModel() {
 // ---------- 页面加载入口 ----------
 function onPageLoad() {
     initMarkers();
-    restoreCurrentPage();    // 先恢复页面位置
-    initPages();            // 再初始化页面
-    init3DModel();          // 初始化3D模型
+    initPages();            // 先初始化页面
+    
+    // 检查是否从其他页面返回
     const restored = checkReturnFromChild();
-    if (!restored) restoreModalState();
+    
+    if (!restored) {
+        // 如果不是从其他页面返回，恢复页面位置
+        restoreCurrentPage();
+        restoreModalState();
+    }
+    
+    init3DModel();          // 初始化3D模型
 }
 
 onPageLoad();
