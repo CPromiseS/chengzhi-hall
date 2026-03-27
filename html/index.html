@@ -21,10 +21,10 @@
     
     <div class="map-container" id="mapContainer">
         <!-- 第一页：首页（只有图片） -->
-        <div class="page-section" data-page="1" style="background-image: url('../pic/背景/06.png');"></div>
+        <div class="page-section" data-page="1" style="background-image: url('../pic/背景/06.png'); transform: translateY(0);"></div>
         
         <!-- 第二页：简介（右侧模型容器已就位） -->
-        <div class="page-section" data-page="2" style="background-image: url('../pic/背景/简介.png');">
+        <div class="page-section" data-page="2" style="background-image: url('../pic/背景/简介.png'); transform: translateY(100vh);">
             <div class="page-markers" data-page="2"></div>
             <div class="intro-page-content">
                 <!-- 左侧文本区域 -->
@@ -34,6 +34,7 @@
                         <div class="intro-card">
                             <p class="intro-text">
                                 承志堂坐落于安徽省黟县宏村，始建于清咸丰五年（1855年），是清末大盐商汪定贵的私家宅邸。 
+                                “承志”寓意<strong class="intro-highlight">‌继承先人遗志或秉持自身志向‌</strong>，体现主人虽为商人，却希望后代延续家族理想、光大门楣。
                                 整座建筑占地约2100平方米，建筑面积超过3000平方米，拥有厅堂、厢房、回廊及花园共60余间，
                                 被誉为“<strong class="intro-highlight">民间故宫</strong>”，是徽派古民居中规模最大、保存最完整的建筑典范之一。
                             </p>
@@ -59,7 +60,7 @@
         </div>
         
         <!-- 第三页：布局 -->
-        <div class="page-section" data-page="3">
+        <div class="page-section" data-page="3" style="transform: translateY(100vh);">
             <!-- 背景视频 -->
             <video class="page-video" autoplay muted loop playsinline>
                 <source src="../video/bg4.mp4" type="video/mp4">
@@ -125,7 +126,7 @@
         </div>
         
         <!-- 第四页：标记点 -->
-        <div class="page-section" data-page="4" style="background-image: url('../pic/背景/04.png');">
+        <div class="page-section" data-page="4" style="background-image: url('../pic/背景/04.png'); transform: translateY(100vh);">
             <div class="page-markers" data-page="4"></div>
         </div>
     </div>
@@ -145,6 +146,10 @@
     <video id="cameraVideo" style="position: fixed; top: -1000px; left: -1000px; width: 1px; height: 1px;"></video>
     <canvas id="photoCanvas" style="position: fixed; top: -1000px; left: -1000px;"></canvas>
     
-    <script type="module" src="../js/index.js"></script>
+    <!-- 引入Three.js库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <!-- 引入JavaScript文件（非模块方式） -->
+    <script src="../js/index.js"></script>
 </body>
 </html>

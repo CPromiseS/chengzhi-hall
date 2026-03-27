@@ -497,6 +497,17 @@ body::-webkit-scrollbar-thumb {
     background-repeat: no-repeat;
 }
 
+/* 初始状态：第一页显示，其他页面隐藏 */
+.page-section[data-page="1"] {
+    transform: translateY(0);
+}
+
+.page-section[data-page="2"],
+.page-section[data-page="3"],
+.page-section[data-page="4"] {
+    transform: translateY(100vh);
+}
+
 /* 背景视频样式 */
 .page-video {
     position: absolute;

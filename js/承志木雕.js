@@ -31,10 +31,7 @@
         item.addEventListener('click', (e) => {
             e.stopPropagation();
             
-            const titleElem = item.querySelector('.item-caption h3');
-            const descElem = item.querySelector('.item-caption p');
-            const title = titleElem ? titleElem.innerText : '牛腿构件';
-            const desc = descElem ? descElem.innerText : '徽派木雕精品';
+           
 
             // 移除旧提示
             const oldTip = document.querySelector('.niu-tip');

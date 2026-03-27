@@ -1,8 +1,6 @@
 // ========== 承志堂 · 完整交互逻辑 ==========
 // 新增：简介页右侧 3D 模型（可旋转）
-import * as THREE from 'https://unpkg.com/three@0.128.0/build/three.module.js';
-import { OrbitControls } from 'https://unpkg.com/three@0.128.0/examples/jsm/controls/OrbitControls.js';
-import { GLTFLoader } from 'https://unpkg.com/three@0.128.0/examples/jsm/loaders/GLTFLoader.js';
+// 使用全局THREE对象，通过CDN引入
 
 // ---------- 原有配置数据（保持不变）----------
 const pageMarkers = {
@@ -191,26 +189,28 @@ function goToPage(page) {
 
 function initPages() {
     updatePagePosition();
-    document.body.style.overflowY = 'scroll';
+    // 禁用body滚动，让map-container处理滚动
+    document.body.style.overflowY = 'hidden';
     
     let isScrolling = false;
-    let scrollTimeout = null;
+    const mapContainer = document.getElementById('mapContainer');
     
-    document.addEventListener('wheel', (e) => {
-        if (isScrolling) {
-            e.preventDefault();
-            return;
-        }
-        const delta = e.deltaY;
-        const scrollDirection = delta > 0 ? 1 : -1;
-        if (scrollTimeout) clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-            isScrolling = true;
-            if (scrollDirection > 0) goToPage(currentPage + 1);
-            else goToPage(currentPage - 1);
-            setTimeout(() => { isScrolling = false; }, 600);
-        }, 50);
+    // 监听鼠标滚轮事件
+    document.addEventListener('wheel', function(e) {
+        if (isScrolling) return;
+        
         e.preventDefault();
+        isScrolling = true;
+        
+        if (e.deltaY > 0) {
+            goToPage(currentPage + 1);
+        } else {
+            goToPage(currentPage - 1);
+        }
+        
+        setTimeout(function() {
+            isScrolling = false;
+        }, 600);
     }, { passive: false });
     
     document.addEventListener('keydown', (e) => {
@@ -227,6 +227,52 @@ function initPages() {
             setTimeout(() => { isScrolling = false; }, 600);
         }
     });
+
+    // 添加触摸事件处理
+    let touchStartY = 0;
+    let touchEndY = 0;
+    let touchTimeout = null;
+
+    document.addEventListener('touchstart', (e) => {
+        if (isScrolling) {
+            e.preventDefault();
+            return;
+        }
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+        if (isScrolling) {
+            e.preventDefault();
+            return;
+        }
+        touchEndY = e.changedTouches[0].screenY;
+    }, { passive: false });
+
+    document.addEventListener('touchend', (e) => {
+        if (isScrolling) {
+            e.preventDefault();
+            return;
+        }
+        
+        const diff = touchStartY - touchEndY;
+        if (Math.abs(diff) > 60) { // 增大滑动距离阈值
+            isScrolling = true;
+            
+            if (diff > 0) {
+                // 向上滑动，下一页
+                goToPage(currentPage + 1);
+            } else {
+                // 向下滑动，上一页
+                goToPage(currentPage - 1);
+            }
+            
+            // 设置更长的防抖动时间，确保不会连续触发
+            setTimeout(() => {
+                isScrolling = false;
+            }, 800); // 从600ms增加到800ms
+        }
+    }, { passive: true });
 }
 
 // ---------- 标记点初始化 ----------
@@ -476,16 +522,20 @@ modalCloseBtn.addEventListener('click', closeModal);
 
 // ---------- 新增：3D 模型初始化（带尺寸等待和 fallback）----------
 function init3DModel() {
+    console.log('开始初始化3D模型');
     const container = document.getElementById('model-container');
     if (!container) {
         console.error('未找到模型容器 #model-container');
         return;
     }
+    console.log('找到模型容器，尺寸:', container.clientWidth, 'x', container.clientHeight);
 
     function startWhenVisible() {
         const width = container.clientWidth;
         const height = container.clientHeight;
+        console.log('容器尺寸:', width, 'x', height);
         if (width === 0 || height === 0) {
+            console.log('容器尺寸为0，等待中...');
             setTimeout(startWhenVisible, 100);
             return;
         }
@@ -493,29 +543,27 @@ function init3DModel() {
     }
 
     function startThree(width, height) {
+        console.log('开始创建Three.js场景');
+        console.log('THREE对象:', THREE);
+        console.log('THREE.Scene:', THREE.Scene);
+        console.log('THREE.PerspectiveCamera:', THREE.PerspectiveCamera);
+        console.log('THREE.WebGLRenderer:', THREE.WebGLRenderer);
+        
         const scene = new THREE.Scene();
         scene.background = null; // 透明背景
+        console.log('创建场景成功');
 
         const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
         camera.position.set(0, 1, 3);
         camera.lookAt(0, 0.5, 0);
+        console.log('创建相机成功');
 
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
         renderer.setSize(width, height);
         container.appendChild(renderer.domElement);
+        console.log('创建渲染器成功，已添加到容器');
 
-        const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.05;
-        controls.rotateSpeed = 1.0;
-        controls.zoomSpeed = 1.2;
-        controls.enableZoom = false;
-        controls.enablePan = false;
-        controls.target.set(0, 0.5, 0);
-        
-        // 限制垂直角度：只能水平旋转（禁止上下旋转）
-        controls.maxPolarAngle = Math.PI / 2;   // 最大俯角为水平
-        controls.minPolarAngle = Math.PI / 2;   // 最小仰角也为水平，固定水平视角
+        // 不使用OrbitControls，使用简单的旋转动画
 
         // 光源
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
@@ -537,34 +585,52 @@ function init3DModel() {
         gridHelper.material.opacity = 0.05;   // 更透明，减少存在感
         scene.add(gridHelper);
 
+        // 创建一个简单的立方体测试Three.js是否正常工作
         let model = null;
-        const loader = new GLTFLoader();
-        const modelUrl = '../module/承志堂.glb';  // 请确认路径
-        loader.load(modelUrl,
-            (gltf) => {
-                model = gltf.scene;
-                // 自动缩放模型（增大缩放比例使模型更大）
-                const box = new THREE.Box3().setFromObject(model);
-                const center = box.getCenter(new THREE.Vector3());
-                const size = box.getSize(new THREE.Vector3());
-                const maxDim = Math.max(size.x, size.y, size.z);
-                const scale = 2.5 / maxDim;      // 原为 1.2，改为 1.8，模型更大
-                model.scale.set(scale, scale, scale);
-                model.position.set(-center.x * scale, -center.y * scale + 5, -center.z * scale);
-                scene.add(model);
-            },
-            undefined,
-            (error) => {
-                console.error('模型加载失败:', error);
-                // 加载失败时显示一个立方体占位
-                const geometry = new THREE.BoxGeometry(1, 1, 1);
-                const material = new THREE.MeshStandardMaterial({ color: 0xb47c48 });
-                const fallback = new THREE.Mesh(geometry, material);
-                fallback.position.y = 0.5;
-                scene.add(fallback);
-                model = fallback;
-            }
-        );
+        const geometry = new THREE.BoxGeometry(1, 1, 1);
+        const material = new THREE.MeshStandardMaterial({ color: 0xb47c48 });
+        model = new THREE.Mesh(geometry, material);
+        model.position.y = 0.5;
+        scene.add(model);
+        console.log('已添加立方体到场景');
+        
+        // 尝试使用THREE.GLTFLoader
+        if (THREE.GLTFLoader) {
+            console.log('找到THREE.GLTFLoader');
+            const loader = new THREE.GLTFLoader();
+            const modelUrl = '../module/承志堂.glb';
+            console.log('开始加载模型:', modelUrl);
+            
+            loader.load(modelUrl,
+                (gltf) => {
+                    console.log('模型加载成功:', gltf);
+                    // 移除立方体
+                    scene.remove(model);
+                    // 添加真实模型
+                    model = gltf.scene;
+                    // 自动缩放模型
+                    const box = new THREE.Box3().setFromObject(model);
+                    const center = box.getCenter(new THREE.Vector3());
+                    const size = box.getSize(new THREE.Vector3());
+                    console.log('模型尺寸:', size.x, size.y, size.z);
+                    const maxDim = Math.max(size.x, size.y, size.z);
+                    const scale = 2.5 / maxDim;
+                    model.scale.set(scale, scale, scale);
+                    model.position.set(-center.x * scale, -center.y * scale + 5, -center.z * scale);
+                    scene.add(model);
+                    console.log('真实模型已添加到场景');
+                },
+                (progress) => {
+                    console.log('模型加载进度:', (progress.loaded / progress.total * 100).toFixed(2) + '%');
+                },
+                (error) => {
+                    console.error('模型加载失败:', error);
+                    console.log('继续显示立方体');
+                }
+            );
+        } else {
+            console.log('THREE.GLTFLoader未定义，暂时只显示立方体');
+        }
 
         let time = 0;
         function animate() {
@@ -572,8 +638,8 @@ function init3DModel() {
             time += 0.02;
             if (model) {
                 model.position.y = Math.sin(time) * 0.05; // 上下浮动
+                model.rotation.y = time * 0.1; // 缓慢旋转
             }
-            controls.update();
             renderer.render(scene, camera);
         }
         animate();
