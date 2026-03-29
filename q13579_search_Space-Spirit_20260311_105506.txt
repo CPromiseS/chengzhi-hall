@@ -1,0 +1,689 @@
+文件搜索报告
+生成时间: 2026-03-11 10:55:06
+搜索文件名: Space-Spirit
+搜索目录: C:\Users\20876\OneDrive\Desktop\q13579
+找到文件数量: 3
+读取文件数量: 3
+============================================================
+
+所有找到的文件 (3 个):
+[  1] C:\Users\20876\OneDrive\Desktop\q13579\css\Space-Spirit.css (1.8 KB)
+[  2] C:\Users\20876\OneDrive\Desktop\q13579\html\Space-Spirit.html (2.3 KB)
+[  3] C:\Users\20876\OneDrive\Desktop\q13579\js\Space-Spirit.js (14.9 KB)
+
+============================================================
+选中的文件内容 (3 个):
+============================================================
+
+文件 [1/3]: C:\Users\20876\OneDrive\Desktop\q13579\css\Space-Spirit.css
+--------------------------------------------------------------------------------
+     1: /* 通用页面样式 */
+     2: body,
+     3: html {
+     4:   margin: 0;
+     5:   padding: 0;
+     6:   overflow: hidden;
+     7:   font-family: "Microsoft YaHei", sans-serif;
+     8: }
+     9: 
+    10: h1 {
+    11:   margin-bottom: 0.5em;
+    12:   font-size: 1.5rem;
+    13:   color: #2c3e50;
+    14: }
+    15: 
+    16: #overlay-controls {
+    17:   position: absolute;
+    18:   top: 10px;
+    19:   left: 10px;
+    20:   background: rgba(255, 255, 255, 0.9);
+    21:   padding: 15px 20px;
+    22:   border-radius: 12px;
+    23:   backdrop-filter: blur(5px);
+    24:   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    25:   z-index: 10;
+    26:   width: 260px;
+    27: }
+    28: 
+    29: .slider-group {
+    30:   display: flex;
+    31:   flex-direction: column;
+    32:   margin-bottom: 15px;
+    33: }
+    34: 
+    35: .slider-group label {
+    36:   font-size: 14px;
+    37:   font-weight: 600;
+    38:   color: #2c3e50;
+    39:   margin-bottom: 5px;
+    40: }
+    41: 
+    42: .slider-group input {
+    43:   width: 100%;
+    44:   cursor: pointer;
+    45: }
+    46: 
+    47: #feedback-panel {
+    48:   position: absolute;
+    49:   top: 10px;
+    50:   right: 10px;
+    51:   padding: 15px 20px;
+    52:   background: rgba(255, 255, 255, 0.9);
+    53:   border-radius: 12px;
+    54:   backdrop-filter: blur(5px);
+    55:   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    56:   text-align: right;
+    57:   font-size: 14px;
+    58:   z-index: 10;
+    59:   min-width: 180px;
+    60: }
+    61: 
+    62: #feedback-panel p {
+    63:   margin: 8px 0;
+    64:   color: #2c3e50;
+    65: }
+    66: 
+    67: #feedback-panel span {
+    68:   font-weight: bold;
+    69:   color: #e67e22;
+    70: }
+    71: 
+    72: #cultural-text {
+    73:   position: absolute;
+    74:   bottom: 10px;
+    75:   left: 10px;
+    76:   background: rgba(255, 255, 255, 0.8);
+    77:   padding: 12px 18px;
+    78:   font-size: 14px;
+    79:   border-radius: 8px;
+    80:   backdrop-filter: blur(5px);
+    81:   color: #2c3e50;
+    82:   z-index: 10;
+    83:   line-height: 1.6;
+    84:   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    85: }
+    86: 
+    87: #canvas-container {
+    88:   width: 100vw;
+    89:   height: 100vh;
+    90:   background: #aaccff; /* 淡蓝色天空背景 */
+    91: }
+    92: 
+    93: /* 移动端适配 */
+    94: @media (max-width: 700px) {
+    95:   #overlay-controls,
+    96:   #feedback-panel {
+    97:     width: auto;
+    98:     font-size: 12px;
+    99:     padding: 10px;
+   100:   }
+   101:   h1 {
+   102:     font-size: 1.2rem;
+   103:   }
+   104: }
+   105: 
+
+文件总行数: 105
+--------------------------------------------------------------------------------
+
+文件 [2/3]: C:\Users\20876\OneDrive\Desktop\q13579\html\Space-Spirit.html
+--------------------------------------------------------------------------------
+     1: <!doctype html>
+     2: <html lang="zh-CN">
+     3:   <head>
+     4:     <meta charset="UTF-8" />
+     5:     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     6:     <title>徽州天井交互模拟 · 四水归堂</title>
+     7:     <link rel="stylesheet" href="../css/Space-Spirit.css" />
+     8:   </head>
+     9:   <body>
+    10:     <div id="overlay-controls">
+    11:       <h1>天井交互模拟</h1>
+    12:       <div class="slider-group">
+    13:         <label>
+    14:           宽深比 (Aspect Ratio): <span id="aspectRatio-value">1.0</span>
+    15:           <input
+    16:             id="aspectRatio"
+    17:             type="range"
+    18:             min="0.5"
+    19:             max="3.0"
+    20:             step="0.1"
+    21:             value="1.0"
+    22:           />
+    23:         </label>
+    24:       </div>
+    25:       <div class="slider-group">
+    26:         <label>
+    27:           建筑旋转 (Rotation): <span id="rotation-value">0°</span>
+    28:           <input
+    29:             id="rotation"
+    30:             type="range"
+    31:             min="0"
+    32:             max="360"
+    33:             step="1"
+    34:             value="0"
+    35:           />
+    36:         </label>
+    37:       </div>
+    38:       <div class="slider-group">
+    39:         <label>
+    40:           季节 (Season): <span id="season-value">春</span>
+    41:           <input id="season" type="range" min="0" max="3" step="1" value="0" />
+    42:         </label>
+    43:       </div>
+    44:       <div class="slider-group">
+    45:         <label>
+    46:           时刻 (Hour): <span id="hourOfDay-value">12</span>
+    47:           <input
+    48:             id="hourOfDay"
+    49:             type="range"
+    50:             min="0"
+    51:             max="24"
+    52:             step="1"
+    53:             value="12"
+    54:           />
+    55:         </label>
+    56:       </div>
+    57:     </div>
+    58: 
+    59:     <div id="feedback-panel">
+    60:       <p>夏季通风效率: <span id="ventilation-efficiency">中等</span></p>
+    61:       <p>冬季日照覆盖率: <span id="sunlight-coverage">--%</span></p>
+    62:     </div>
+    63: 
+    64:     <div id="cultural-text">
+    65:       <p>四水归堂 (Si Shui Gui Tang) – 财富如雨水向内流淌</p>
+    66:       <p>肥水不流外人田 – 聚气生财</p>
+    67:     </div>
+    68: 
+    69:     <div id="canvas-container">
+    70:       <canvas id="simulation-canvas"></canvas>
+    71:     </div>
+    72: 
+    73:     <!-- 使用 CDN 引入 Three.js 核心库和轨道控制器 -->
+    74:     <script defer src="../js/libs/three.min.js"></script>
+    75:     <script defer src="../js/libs/OrbitControls.min.js"></script>
+    76:     <script defer src="../js/Space-Spirit.js"></script>
+    77:   </body>
+    78: </html>
+    79: 
+
+文件总行数: 79
+--------------------------------------------------------------------------------
+
+文件 [3/3]: C:\Users\20876\OneDrive\Desktop\q13579\js\Space-Spirit.js
+--------------------------------------------------------------------------------
+     1: // ========== 初始化场景、相机、渲染器 ==========
+     2: const canvasContainer = document.getElementById("canvas-container");
+     3: const scene = new THREE.Scene();
+     4: scene.background = new THREE.Color(0xaaccff); // 与CSS背景一致
+     5: 
+     6: const camera = new THREE.PerspectiveCamera(
+     7:   60,
+     8:   window.innerWidth / window.innerHeight,
+     9:   0.1,
+    10:   1000,
+    11: );
+    12: camera.position.set(8, 10, 18);
+    13: camera.lookAt(0, 2, 0);
+    14: 
+    15: const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    16: renderer.setSize(window.innerWidth, window.innerHeight);
+    17: renderer.shadowMap.enabled = true; // 开启阴影
+    18: renderer.shadowMap.type = THREE.PCFSoftShadowMap; // 柔和阴影
+    19: canvasContainer.appendChild(renderer.domElement);
+    20: 
+    21: // 轨道控制器
+    22: const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    23: controls.target.set(0, 2, 0);
+    24: controls.enableDamping = true;
+    25: controls.dampingFactor = 0.05;
+    26: controls.maxPolarAngle = Math.PI / 2; // 限制角度，避免看到地底
+    27: 
+    28: // ========== 光照系统 ==========
+    29: // 环境光
+    30: const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    31: scene.add(ambientLight);
+    32: 
+    33: // 主光源（太阳），初始位置随意，后续由滑块控制
+    34: const sunLight = new THREE.DirectionalLight(0xfff5d1, 1.5);
+    35: sunLight.castShadow = true;
+    36: sunLight.shadow.mapSize.width = 1024;
+    37: sunLight.shadow.mapSize.height = 1024;
+    38: const d = 15;
+    39: sunLight.shadow.camera.left = -d;
+    40: sunLight.shadow.camera.right = d;
+    41: sunLight.shadow.camera.top = d;
+    42: sunLight.shadow.camera.bottom = -d;
+    43: sunLight.shadow.camera.near = 1;
+    44: sunLight.shadow.camera.far = 30;
+    45: scene.add(sunLight);
+    46: 
+    47: // 辅助地面网格（可选，用于参考）
+    48: const gridHelper = new THREE.GridHelper(20, 20, 0x888888, 0x444444);
+    49: gridHelper.position.y = 0;
+    50: scene.add(gridHelper);
+    51: 
+    52: // ========== 全局变量 ==========
+    53: const skywell = new THREE.Group(); // 整个天井建筑组
+    54: scene.add(skywell);
+    55: 
+    56: let walls = []; // 存储墙的Mesh，用于光线遮挡检测
+    57: let roofPieces = []; // 存储屋顶片，同样用于遮挡检测
+    58: let gridPoints = []; // 地面采样点（用于日照分析）
+    59: let rainParticles = null; // 雨水粒子系统
+    60: let rainGeometry, rainPositions;
+    61: 
+    62: // 季节对应的参数（影响光照颜色、降水强度等）
+    63: const seasonNames = ["春", "夏", "秋", "冬"];
+    64: const seasonColors = [0xffeedd, 0xffaa66, 0xccaa88, 0xaaccff]; // 环境光色调
+    65: const rainIntensity = [0.3, 0.8, 0.4, 0.1]; // 季节降水概率/强度因子
+    66: 
+    67: // 当前状态
+    68: let currentSeason = 0; // 0春 1夏 2秋 3冬
+    69: let currentHour = 12;
+    70: let currentRotation = 0;
+    71: let currentAspect = 1.0;
+    72: 
+    73: // ========== 构建天井模型 ==========
+    74: function rebuildSkywell(aspect = 1.0) {
+    75:   // 清空原有建筑
+    76:   while (skywell.children.length > 0) {
+    77:     skywell.remove(skywell.children[0]);
+    78:   }
+    79:   walls = [];
+    80:   roofPieces = [];
+    81: 
+    82:   // 基础尺寸：深度固定为 10，宽度根据 aspect 调整
+    83:   const depth = 10;
+    84:   const width = depth * aspect;
+    85:   const wallHeight = 6;
+    86:   const wallThick = 0.5;
+    87:   const roofOverhang = 1.2; // 屋檐挑出
+    88: 
+    89:   // 地面（青石板效果）
+    90:   const groundMat = new THREE.MeshStandardMaterial({
+    91:     color: 0x7a8c8d,
+    92:     roughness: 0.7,
+    93:     metalness: 0.1,
+    94:   });
+    95:   const ground = new THREE.Mesh(
+    96:     new THREE.PlaneGeometry(width + 2, depth + 2),
+    97:     groundMat,
+    98:   );
+    99:   ground.rotation.x = -Math.PI / 2;
+   100:   ground.position.y = 0;
+   101:   ground.receiveShadow = true;
+   102:   skywell.add(ground);
+   103: 
+   104:   // 中心天井水池（青石围边，中间水）
+   105:   const poolMat = new THREE.MeshStandardMaterial({
+   106:     color: 0x335577,
+   107:     emissive: 0x112233,
+   108:     transparent: true,
+   109:     opacity: 0.8,
+   110:   });
+   111:   const pool = new THREE.Mesh(new THREE.CircleGeometry(1.8, 32), poolMat);
+   112:   pool.rotation.x = -Math.PI / 2;
+   113:   pool.position.y = 0.02;
+   114:   pool.receiveShadow = true;
+   115:   skywell.add(pool);
+   116: 
+   117:   // 围墙材质（白墙黛瓦）
+   118:   const wallMat = new THREE.MeshStandardMaterial({
+   119:     color: 0xeeeeee,
+   120:     roughness: 0.6,
+   121:   });
+   122:   const roofMat = new THREE.MeshStandardMaterial({
+   123:     color: 0x333333,
+   124:     roughness: 0.8,
+   125:     emissive: 0x111111,
+   126:   });
+   127: 
+   128:   // 四面墙（带门洞或窗户效果，这里简化为完整墙，但为了采样准确，墙体需遮挡光线）
+   129:   const wallPositions = [
+   130:     {
+   131:       x: 0,
+   132:       z: depth / 2 + wallThick / 2,
+   133:       w: width,
+   134:       h: wallHeight,
+   135:       d: wallThick,
+   136:     }, // 后
+   137:     {
+   138:       x: 0,
+   139:       z: -depth / 2 - wallThick / 2,
+   140:       w: width,
+   141:       h: wallHeight,
+   142:       d: wallThick,
+   143:     }, // 前
+   144:     {
+   145:       x: width / 2 + wallThick / 2,
+   146:       z: 0,
+   147:       w: wallThick,
+   148:       h: wallHeight,
+   149:       d: depth,
+   150:     }, // 右
+   151:     {
+   152:       x: -width / 2 - wallThick / 2,
+   153:       z: 0,
+   154:       w: wallThick,
+   155:       h: wallHeight,
+   156:       d: depth,
+   157:     }, // 左
+   158:   ];
+   159: 
+   160:   wallPositions.forEach((pos) => {
+   161:     const wall = new THREE.Mesh(
+   162:       new THREE.BoxGeometry(pos.w, pos.h, pos.d),
+   163:       wallMat,
+   164:     );
+   165:     wall.position.set(pos.x, pos.h / 2, pos.z);
+   166:     wall.castShadow = true;
+   167:     wall.receiveShadow = true;
+   168:     skywell.add(wall);
+   169:     walls.push(wall);
+   170:   });
+   171: 
+   172:   // 屋顶（四面坡，简化为倾斜的平板）
+   173:   const roofLength = depth + roofOverhang * 2;
+   174:   const roofWidth = width + roofOverhang * 2;
+   175:   const roofSlope = 0.4; // 斜率
+   176: 
+   177:   // 前坡（倾斜）
+   178:   const roofFront = new THREE.Mesh(
+   179:     new THREE.BoxGeometry(roofWidth, 0.2, roofLength / 2),
+   180:     roofMat,
+   181:   );
+   182:   roofFront.position.set(0, wallHeight + 0.5, depth / 4 + roofOverhang / 2);
+   183:   roofFront.rotation.x = -Math.PI / 6; // 倾斜
+   184:   roofFront.castShadow = true;
+   185:   roofFront.receiveShadow = true;
+   186:   skywell.add(roofFront);
+   187:   roofPieces.push(roofFront);
+   188: 
+   189:   // 后坡
+   190:   const roofBack = new THREE.Mesh(
+   191:     new THREE.BoxGeometry(roofWidth, 0.2, roofLength / 2),
+   192:     roofMat,
+   193:   );
+   194:   roofBack.position.set(0, wallHeight + 0.5, -depth / 4 - roofOverhang / 2);
+   195:   roofBack.rotation.x = Math.PI / 6;
+   196:   roofBack.castShadow = true;
+   197:   roofBack.receiveShadow = true;
+   198:   skywell.add(roofBack);
+   199:   roofPieces.push(roofBack);
+   200: 
+   201:   // 左坡
+   202:   const roofLeft = new THREE.Mesh(
+   203:     new THREE.BoxGeometry(roofLength / 2, 0.2, roofWidth),
+   204:     roofMat,
+   205:   );
+   206:   roofLeft.position.set(-width / 4 - roofOverhang / 2, wallHeight + 0.5, 0);
+   207:   roofLeft.rotation.z = Math.PI / 6;
+   208:   roofLeft.castShadow = true;
+   209:   roofLeft.receiveShadow = true;
+   210:   skywell.add(roofLeft);
+   211:   roofPieces.push(roofLeft);
+   212: 
+   213:   // 右坡
+   214:   const roofRight = new THREE.Mesh(
+   215:     new THREE.BoxGeometry(roofLength / 2, 0.2, roofWidth),
+   216:     roofMat,
+   217:   );
+   218:   roofRight.position.set(width / 4 + roofOverhang / 2, wallHeight + 0.5, 0);
+   219:   roofRight.rotation.z = -Math.PI / 6;
+   220:   roofRight.castShadow = true;
+   221:   roofRight.receiveShadow = true;
+   222:   skywell.add(roofRight);
+   223:   roofPieces.push(roofRight);
+   224: }
+   225: 
+   226: // ========== 创建日照分析网格点 ==========
+   227: function createSunlightGrid() {
+   228:   // 清除旧的网格点
+   229:   gridPoints.forEach((p) => scene.remove(p));
+   230:   gridPoints = [];
+   231: 
+   232:   const gridMat = new THREE.MeshStandardMaterial({
+   233:     color: 0xffaa00,
+   234:     emissive: 0x442200,
+   235:   });
+   236:   const spacing = 0.8;
+   237:   // 在天井内部区域采样，范围比墙内略小
+   238:   for (let x = -4; x <= 4; x += spacing) {
+   239:     for (let z = -4; z <= 4; z += spacing) {
+   240:       const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8), gridMat);
+   241:       sphere.position.set(x, 0.1, z);
+   242:       sphere.castShadow = false;
+   243:       sphere.receiveShadow = false;
+   244:       gridPoints.push(sphere);
+   245:       scene.add(sphere);
+   246:     }
+   247:   }
+   248: }
+   249: 
+   250: // ========== 更新太阳位置和网格点颜色（基于时刻和季节） ==========
+   251: function updateSunPosition(hour, season) {
+   252:   // 简化太阳高度角模型：正午12点最高，早晚在地平线
+   253:   // 纬度假设为北纬30°（徽州地区）
+   254:   const latitude = (30 * Math.PI) / 180;
+   255:   // 季节影响太阳赤纬：春秋分0°，夏至+23.5°，冬至-23.5°
+   256:   let declination = 0;
+   257:   if (season === 0)
+   258:     declination = 0; // 春分
+   259:   else if (season === 1)
+   260:     declination = 23.5; // 夏至
+   261:   else if (season === 2)
+   262:     declination = 0; // 秋分
+   263:   else if (season === 3) declination = -23.5; // 冬至
+   264:   const declRad = (declination * Math.PI) / 180;
+   265: 
+   266:   // 时角：正午为0，每小时15°，上午负，下午正
+   267:   const hourAngle = ((hour - 12) * 15 * Math.PI) / 180;
+   268: 
+   269:   // 计算太阳高度角 (elevation)
+   270:   const sinElev =
+   271:     Math.sin(latitude) * Math.sin(declRad) +
+   272:     Math.cos(latitude) * Math.cos(declRad) * Math.cos(hourAngle);
+   273:   const elevation = Math.asin(Math.max(-1, Math.min(1, sinElev)));
+   274: 
+   275:   // 计算太阳方位角 (azimuth) 从北顺时针
+   276:   let azimuth;
+   277:   if (Math.cos(elevation) < 1e-6) {
+   278:     azimuth = 0; // 太阳在天顶，方位任意
+   279:   } else {
+   280:     const cosAz =
+   281:       (Math.sin(declRad) - Math.sin(latitude) * sinElev) /
+   282:       (Math.cos(latitude) * Math.cos(elevation));
+   283:     const sinAz =
+   284:       (Math.cos(declRad) * Math.sin(hourAngle)) / Math.cos(elevation);
+   285:     azimuth = Math.atan2(sinAz, cosAz);
+   286:   }
+   287: 
+   288:   // 将方位角转换为Three.js坐标系：Three.js中Y轴向上，X右，Z向里（北？通常摄像机看向-Z为北，这里设定初始建筑朝向使+Z为北，需要验证）
+   289:   // 简单起见，我们让建筑旋转由滑块控制，太阳方向相对于世界固定？更合理的是太阳相对于世界固定，建筑旋转影响阴影。
+   290:   // 但这里为了简化，让太阳方向随建筑旋转？不，我们保持太阳在世界空间，建筑旋转时阴影会自然变化。
+   291:   // 设定世界坐标系：+X东，+Z北（这样方位角从北顺时针）
+   292:   const sunDir = new THREE.Vector3(
+   293:     Math.sin(azimuth) * Math.cos(elevation),
+   294:     Math.sin(elevation),
+   295:     Math.cos(azimuth) * Math.cos(elevation),
+   296:   ).normalize();
+   297: 
+   298:   // 太阳光位置设置在足够远的地方，方向指向原点
+   299:   sunLight.position.copy(sunDir.clone().multiplyScalar(30));
+   300:   sunLight.target.position.set(0, 0, 0);
+   301:   scene.add(sunLight.target);
+   302: 
+   303:   // 根据季节调整光源颜色/强度
+   304:   if (season === 1)
+   305:     sunLight.color.setHex(0xffdd99); // 夏偏白
+   306:   else if (season === 3)
+   307:     sunLight.color.setHex(0xffccaa); // 冬偏暖
+   308:   else sunLight.color.setHex(0xfff5d1);
+   309: 
+   310:   // 环境光也随季节微调
+   311:   ambientLight.color.setHex(seasonColors[season]);
+   312: 
+   313:   // 更新网格点颜色：被遮挡的变暗，未遮挡的亮黄
+   314:   updateGridIllumination();
+   315: }
+   316: 
+   317: function updateGridIllumination() {
+   318:   // 使用光线投射检测每个点是否被墙或屋顶遮挡
+   319:   const raycaster = new THREE.Raycaster();
+   320:   const sunDir = sunLight.position.clone().normalize(); // 光线方向从点指向太阳？其实是反的，应该是从点向光源方向发射射线检测遮挡
+   321:   // 正确的射线方向是从点指向光源位置
+   322:   const lightPos = sunLight.position.clone();
+   323: 
+   324:   gridPoints.forEach((point) => {
+   325:     const direction = lightPos.clone().sub(point.position).normalize();
+   326:     raycaster.set(point.position, direction);
+   327:     // 检测与墙和屋顶的交点
+   328:     const obstacles = walls.concat(roofPieces);
+   329:     const intersects = raycaster.intersectObjects(obstacles);
+   330:     // 如果有交点且交点距离小于到光源的距离，说明被遮挡
+   331:     if (intersects.length > 0) {
+   332:       const distToLight = point.position.distanceTo(lightPos);
+   333:       const firstIntersect = intersects[0];
+   334:       if (firstIntersect.distance < distToLight - 0.1) {
+   335:         point.material.color.setHex(0x444444); // 阴影中灰色
+   336:       } else {
+   337:         point.material.color.setHex(0xffaa00); // 阳光下橙色
+   338:       }
+   339:     } else {
+   340:       point.material.color.setHex(0xffaa00);
+   341:     }
+   342:   });
+   343: 
+   344:   // 计算日照覆盖率（用于反馈面板）
+   345:   const total = gridPoints.length;
+   346:   const lit = gridPoints.filter(
+   347:     (p) => p.material.color.getHex() === 0xffaa00,
+   348:   ).length;
+   349:   const coverage = total > 0 ? ((lit / total) * 100).toFixed(1) : 0;
+   350:   document.getElementById("sunlight-coverage").innerText = coverage + "%";
+   351: 
+   352:   // 通风效率简单模拟：夏季且上午/下午为“良好”，冬季为“差”，春秋为“中等”
+   353:   let vent = "中等";
+   354:   if (currentSeason === 1 && currentHour > 8 && currentHour < 18) vent = "良好";
+   355:   else if (currentSeason === 3) vent = "差";
+   356:   else if (currentSeason === 0 || currentSeason === 2) vent = "中等";
+   357:   document.getElementById("ventilation-efficiency").innerText = vent;
+   358: }
+   359: 
+   360: // ========== 雨水粒子系统 ==========
+   361: function createRain(season) {
+   362:   if (rainParticles) scene.remove(rainParticles);
+   363: 
+   364:   const intensity = rainIntensity[season] || 0.3;
+   365:   if (intensity === 0) return;
+   366: 
+   367:   const count = Math.floor(800 * intensity);
+   368:   rainGeometry = new THREE.BufferGeometry();
+   369:   rainPositions = new Float32Array(count * 3);
+   370:   for (let i = 0; i < count; i++) {
+   371:     // 随机在屋顶上方区域内生成
+   372:     rainPositions[i * 3] = (Math.random() - 0.5) * 15;
+   373:     rainPositions[i * 3 + 1] = Math.random() * 12 + 4; // 高度范围
+   374:     rainPositions[i * 3 + 2] = (Math.random() - 0.5) * 15;
+   375:   }
+   376:   rainGeometry.setAttribute(
+   377:     "position",
+   378:     new THREE.BufferAttribute(rainPositions, 3),
+   379:   );
+   380: 
+   381:   const rainMat = new THREE.PointsMaterial({
+   382:     color: 0x88ccff,
+   383:     size: 0.15,
+   384:     transparent: true,
+   385:     opacity: 0.6 * intensity,
+   386:     blending: THREE.AdditiveBlending,
+   387:   });
+   388:   rainParticles = new THREE.Points(rainGeometry, rainMat);
+   389:   scene.add(rainParticles);
+   390: }
+   391: 
+   392: function updateRain() {
+   393:   if (!rainParticles) return;
+   394:   const positions = rainParticles.geometry.attributes.position.array;
+   395:   const count = positions.length / 3;
+   396:   for (let i = 0; i < count; i++) {
+   397:     positions[i * 3 + 1] -= 0.1; // 下落速度
+   398:     if (positions[i * 3 + 1] < 0) {
+   399:       // 重置到屋顶上方
+   400:       positions[i * 3] = (Math.random() - 0.5) * 15;
+   401:       positions[i * 3 + 1] = Math.random() * 12 + 4;
+   402:       positions[i * 3 + 2] = (Math.random() - 0.5) * 15;
+   403:     }
+   404:   }
+   405:   rainParticles.geometry.attributes.position.needsUpdate = true;
+   406: }
+   407: 
+   408: // ========== 滑块事件绑定 ==========
+   409: function initControls() {
+   410:   const aspectSlider = document.getElementById("aspectRatio");
+   411:   const rotationSlider = document.getElementById("rotation");
+   412:   const seasonSlider = document.getElementById("season");
+   413:   const hourSlider = document.getElementById("hourOfDay");
+   414: 
+   415:   aspectSlider.addEventListener("input", (e) => {
+   416:     currentAspect = parseFloat(e.target.value);
+   417:     document.getElementById("aspectRatio-value").innerText =
+   418:       currentAspect.toFixed(1);
+   419:     rebuildSkywell(currentAspect);
+   420:     updateSunPosition(currentHour, currentSeason); // 重建后重新计算遮挡
+   421:   });
+   422: 
+   423:   rotationSlider.addEventListener("input", (e) => {
+   424:     currentRotation = parseInt(e.target.value);
+   425:     document.getElementById("rotation-value").innerText = currentRotation + "°";
+   426:     skywell.rotation.y = (currentRotation * Math.PI) / 180;
+   427:     // 建筑旋转后，重新计算网格点遮挡
+   428:     updateSunPosition(currentHour, currentSeason);
+   429:   });
+   430: 
+   431:   seasonSlider.addEventListener("input", (e) => {
+   432:     currentSeason = parseInt(e.target.value);
+   433:     document.getElementById("season-value").innerText =
+   434:       seasonNames[currentSeason];
+   435:     createRain(currentSeason);
+   436:     updateSunPosition(currentHour, currentSeason);
+   437:   });
+   438: 
+   439:   hourSlider.addEventListener("input", (e) => {
+   440:     currentHour = parseInt(e.target.value);
+   441:     document.getElementById("hourOfDay-value").innerText = currentHour;
+   442:     updateSunPosition(currentHour, currentSeason);
+   443:   });
+   444: 
+   445:   // 初始调用
+   446:   rebuildSkywell(currentAspect);
+   447:   createSunlightGrid();
+   448:   createRain(currentSeason);
+   449:   updateSunPosition(currentHour, currentSeason);
+   450: }
+   451: 
+   452: // ========== 窗口自适应 ==========
+   453: window.addEventListener("resize", onWindowResize, false);
+   454: function onWindowResize() {
+   455:   camera.aspect = window.innerWidth / window.innerHeight;
+   456:   camera.updateProjectionMatrix();
+   457:   renderer.setSize(window.innerWidth, window.innerHeight);
+   458: }
+   459: 
+   460: // ========== 动画循环 ==========
+   461: function animate() {
+   462:   requestAnimationFrame(animate);
+   463:   controls.update(); // 用于阻尼效果
+   464:   updateRain();
+   465:   renderer.render(scene, camera);
+   466: }
+   467: 
+   468: // 启动一切
+   469: initControls();
+   470: animate();
+   471: 
+
+文件总行数: 471
+--------------------------------------------------------------------------------
